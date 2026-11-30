@@ -6,9 +6,10 @@
 
    CE QU'IL FAUT SAVOIR POUR INTERVENIR
    -----------------------------------
-   · La palette est quatre familles de cinq échelons sur une seule échelle de
-     clarté. À échelon égal, les familles portent le même contraste : c'est
-     l'échelon qui fait la classe, pas la teinte.
+   · La palette : trois familles de huit échelons (six tons pleins, du plus
+     sombre au plus clair, puis deux tons éteints), le jaune (ses accents puis
+     ses papiers) et la rampe neutre. À échelon égal, les familles portent la
+     même encre : c'est l'échelon qui fait la classe, pas la teinte.
    · Deux registres typographiques, deux ratios, et ils ne se mélangent pas :
      l'interface sur la quarte juste, l'éditorial sur le nombre d'or. Trois
      barreaux seulement leur sont communs — 16, 33 et 68.
@@ -32,7 +33,7 @@
    équivalences : `--vert-nuit` et `--terre-brune`. */
 :root {
   --roots-vert: var(--vert-e2);
-  --roots-rouge: var(--rouge-e3);
+  --roots-rouge: var(--rouge-e4);
   --roots-terracotta: var(--terre-e3);
   --roots-jaune: var(--jaune-e2);
   --roots-noir: var(--noir);
@@ -44,41 +45,62 @@
 /* ---------- 1. LES QUATRE RAMPES ---------- */
 
 :root {
-  /* rampe vert — é1 → é5, clarté croissante */
-  --vert-e1: #062C15;       /* nuit · L*=14.9 */
+  /* rampe vert — é1 → é9 */
+  --vert-e1: #001D06;       /* nuit · L*=8.1 */
   --vert-e2: #005B22;       /* Roots · L*=33.1 */
   --vert-e3: #12853F;       /* Garvey · L*=48.6 */
-  --vert-e4: #14B34F;       /* clair · L*=64.1 */
-  --vert-e5: #30E173;       /* vif · L*=79.5 */
-  /* rampe rouge — é1 → é5, clarté croissante */
-  --rouge-e1: #550012;      /* bordeaux · L*=15.4 */
-  --rouge-e2: #9B1524;      /* bourgogne · L*=33.2 */
-  --rouge-e3: #E31B23;      /* UNIA · L*=48.6 */
-  --rouge-e4: #EF777B;      /* clair · L*=64.1 */
-  --rouge-e5: #F6B4B7;      /* rosé · L*=79.4 */
-  /* rampe terre — é1 → é5, clarté croissante */
-  --terre-e1: #411B00;      /* cacao · L*=15.0 */
+  --vert-e4: #59C14B;       /* herbe · L*=70.0 */
+  --vert-e5: #30E173;       /* électrique · L*=79.5 */
+  --vert-e6: #9AD661;       /* feuille · L*=79.5 */
+  --vert-e7: #D5E7BB;       /* tilleul · L*=89.3 */
+  --vert-e8: #3E533A;       /* mousse · L*=33.0 */
+  --vert-e9: #95BC6E;       /* pistache · L*=71.9 */
+  /* rampe rouge — é1 → é9 */
+  --rouge-e1: #3C0000;      /* bordeaux · L*=8.7 */
+  --rouge-e2: #7C0419;      /* bourgogne · L*=25.1 */
+  --rouge-e3: #A8061E;      /* carmin · L*=35.1 */
+  --rouge-e4: #E31B23;      /* UNIA · L*=48.6 */
+  --rouge-e5: #FD420C;      /* feu · L*=56.9 */
+  --rouge-e6: #FF5E4B;      /* capucine · L*=61.5 */
+  --rouge-e7: #FBDAD3;      /* pétale · L*=89.6 */
+  --rouge-e8: #664544;      /* acajou · L*=32.9 */
+  --rouge-e9: #EA9B9C;      /* vieux rose · L*=71.8 */
+  /* rampe terre — é1 → é9 */
+  --terre-e1: #291200;      /* cacao · L*=8.2 */
   --terre-e2: #7E3B04;      /* brique cuite · L*=33.1 */
   --terre-e3: #B7590C;      /* terracotta · L*=48.6 */
-  --terre-e4: #EC7E2E;      /* argile · L*=64.1 */
-  --terre-e5: #F7B790;      /* sable rosé · L*=79.4 */
-  /* rampe jaune — é1 → é5, clarté croissante */
+  --terre-e4: #F18008;      /* mandarine · L*=65.1 */
+  --terre-e5: #D86504;      /* cuivre · L*=56.0 */
+  --terre-e6: #EF965D;      /* abricot · L*=70.1 */
+  --terre-e7: #FBDBC7;      /* pêche · L*=89.5 */
+  --terre-e8: #634838;      /* tabac · L*=33.1 */
+  --terre-e9: #E3A17A;      /* grès · L*=71.7 */
+  /* rampe jaune — é1 → é9 */
   --jaune-e1: #FFB000;      /* jaune pur · L*=77.5 */
   --jaune-e2: #FFC840;      /* Jaune Roots · L*=83.4 */
-  --jaune-e3: #FFDE8B;      /* paille · L*=89.6 */
-  --jaune-e4: #FFF0C9;      /* voile · L*=95.1 */
-  --jaune-e5: #FFF7E6;      /* lait · L*=97.4 */
-  /* rampe neutre — é1 → é5, clarté croissante */
+  --jaune-e3: #F9DD1B;      /* soleil · L*=87.9 */
+  --jaune-e4: #FFDE8B;      /* paille · L*=89.6 */
+  --jaune-e5: #FFF0C9;      /* beurre · L*=95.1 */
+  --jaune-e6: #F8EDDA;      /* crème · L*=94.1 */
+  --jaune-e7: #FFF7E6;      /* lait · L*=97.4 */
+  --jaune-e8: #FDFBF6;      /* blanc cassé · L*=98.6 */
+  --jaune-e9: #FFFFFF;      /* blanc · L*=100.0 */
+  /* rampe neutre — é1 → é9 */
   --neutre-e1: #070707;     /* noir Roots · L*=1.9 */
-  --neutre-e2: #737373;     /* cendre · L*=48.4 */
-  --neutre-e3: #9B9B9B;     /* poussière · L*=64.0 */
-  --neutre-e4: #C5C5C5;     /* calcaire · L*=79.5 */
+  --neutre-e2: #1B1916;     /* suie · L*=8.9 */
+  --neutre-e3: #36322D;     /* fusain · L*=21.0 */
+  --neutre-e4: #737373;     /* cendre · L*=48.4 */
   --neutre-e5: #E4E1DA;     /* îlot · L*=89.6 */
+  --neutre-e6: #C5C5C5;     /* calcaire · L*=79.5 */
+  --neutre-e7: #B2BDC3;     /* argent · L*=75.9 */
+  --neutre-e8: #4E4E4E;     /* ardoise · L*=33.2 */
+  --neutre-e9: #A7ACB0;     /* étain · L*=70.1 */
 
   /* Neutres — hors rampe. Le gris 500 est le seul gris d'encre ; l'îlot est le
      seul gris de surface. */
   --noir: #070707;          /* L*=1.9 */
   --creme: #F8EDDA;         /* L*=94.1 */
+  --lait: #FFF7E6;          /* L*=97.4 */
   --blanc-casse: #FDFBF6;   /* L*=98.6 */
   --blanc: #FFFFFF;         /* L*=100.0 */
 
@@ -92,28 +114,75 @@
   --vert-nuit: var(--vert-e1);
   --vert-roots: var(--vert-e2);
   --vert-garvey: var(--vert-e3);
-  --vert-clair: var(--vert-e4);
-  --vert-vif: var(--vert-e5);
+  --vert-herbe: var(--vert-e4);
+  --vert-electrique: var(--vert-e5);
+  --vert-feuille: var(--vert-e6);
+  --vert-tilleul: var(--vert-e7);
+  --vert-mousse: var(--vert-e8);
+  --vert-pistache: var(--vert-e9);
   --rouge-bordeaux: var(--rouge-e1);
   --rouge-bourgogne: var(--rouge-e2);
-  --rouge-unia: var(--rouge-e3);
-  --rouge-clair: var(--rouge-e4);
-  --rouge-rose: var(--rouge-e5);
+  --rouge-carmin: var(--rouge-e3);
+  --rouge-unia: var(--rouge-e4);
+  --rouge-feu: var(--rouge-e5);
+  --rouge-capucine: var(--rouge-e6);
+  --rouge-petale: var(--rouge-e7);
+  --rouge-acajou: var(--rouge-e8);
+  --rouge-vieux-rose: var(--rouge-e9);
   --terre-cacao: var(--terre-e1);
   --terre-brique-cuite: var(--terre-e2);
   --terre-terracotta: var(--terre-e3);
-  --terre-argile: var(--terre-e4);
-  --terre-sable-rose: var(--terre-e5);
+  --terre-mandarine: var(--terre-e4);
+  --terre-cuivre: var(--terre-e5);
+  --terre-abricot: var(--terre-e6);
+  --terre-pêche: var(--terre-e7);
+  --terre-tabac: var(--terre-e8);
+  --terre-gres: var(--terre-e9);
   --jaune-jaune-pur: var(--jaune-e1);
   --jaune-jaune-roots: var(--jaune-e2);
-  --jaune-paille: var(--jaune-e3);
-  --jaune-voile: var(--jaune-e4);
-  --jaune-lait: var(--jaune-e5);
+  --jaune-soleil: var(--jaune-e3);
+  --jaune-paille: var(--jaune-e4);
+  --jaune-beurre: var(--jaune-e5);
+  --jaune-creme: var(--jaune-e6);
+  --jaune-lait: var(--jaune-e7);
+  --jaune-blanc-casse: var(--jaune-e8);
+  --jaune-blanc: var(--jaune-e9);
   --neutre-noir-roots: var(--neutre-e1);
-  --neutre-cendre: var(--neutre-e2);
-  --neutre-poussiere: var(--neutre-e3);
-  --neutre-calcaire: var(--neutre-e4);
+  --neutre-suie: var(--neutre-e2);
+  --neutre-fusain: var(--neutre-e3);
+  --neutre-cendre: var(--neutre-e4);
   --neutre-îlot: var(--neutre-e5);
+  --neutre-calcaire: var(--neutre-e6);
+  --neutre-argent: var(--neutre-e7);
+  --neutre-ardoise: var(--neutre-e8);
+  --neutre-etain: var(--neutre-e9);
+  --rouge-obscur: var(--rouge-e1);
+  --rouge-profond: var(--rouge-e2);
+  --rouge-pur: var(--rouge-e3);
+  --rouge-lumineux: var(--rouge-e4);
+  --rouge-vif: var(--rouge-e5);
+  --rouge-clair: var(--rouge-e6);
+  --rouge-pâle: var(--rouge-e7);
+  --rouge-terni: var(--rouge-e8);
+  --rouge-doux: var(--rouge-e9);
+  --terre-obscur: var(--terre-e1);
+  --terre-profond: var(--terre-e2);
+  --terre-pur: var(--terre-e3);
+  --terre-lumineux: var(--terre-e4);
+  --terre-vif: var(--terre-e5);
+  --terre-clair: var(--terre-e6);
+  --terre-pâle: var(--terre-e7);
+  --terre-terni: var(--terre-e8);
+  --terre-doux: var(--terre-e9);
+  --vert-obscur: var(--vert-e1);
+  --vert-profond: var(--vert-e2);
+  --vert-pur: var(--vert-e3);
+  --vert-lumineux: var(--vert-e4);
+  --vert-vif: var(--vert-e5);
+  --vert-clair: var(--vert-e6);
+  --vert-pâle: var(--vert-e7);
+  --vert-terni: var(--vert-e8);
+  --vert-doux: var(--vert-e9);
 
   /* Encre de texte sur fond clair, et sa version discrète. */
   --encre: var(--vert-e1);
@@ -127,33 +196,54 @@
      `rgba(var(--jeton-rgb), .06)` — jamais en trois nombres écrits à la main,
      et un contre-exemple ne se donne pas non plus en clair : une couleur citée
      dans un commentaire circule comme une couleur. */
-  --vert-e1-rgb: 6, 44, 21;
+  --vert-e1-rgb: 0, 29, 6;
   --vert-e2-rgb: 0, 91, 34;
   --vert-e3-rgb: 18, 133, 63;
-  --vert-e4-rgb: 20, 179, 79;
+  --vert-e4-rgb: 89, 193, 75;
   --vert-e5-rgb: 48, 225, 115;
-  --rouge-e1-rgb: 85, 0, 18;
-  --rouge-e2-rgb: 155, 21, 36;
-  --rouge-e3-rgb: 227, 27, 35;
-  --rouge-e4-rgb: 239, 119, 123;
-  --rouge-e5-rgb: 246, 180, 183;
-  --terre-e1-rgb: 65, 27, 0;
+  --vert-e6-rgb: 154, 214, 97;
+  --vert-e7-rgb: 213, 231, 187;
+  --vert-e8-rgb: 62, 83, 58;
+  --vert-e9-rgb: 149, 188, 110;
+  --rouge-e1-rgb: 60, 0, 0;
+  --rouge-e2-rgb: 124, 4, 25;
+  --rouge-e3-rgb: 168, 6, 30;
+  --rouge-e4-rgb: 227, 27, 35;
+  --rouge-e5-rgb: 253, 66, 12;
+  --rouge-e6-rgb: 255, 94, 75;
+  --rouge-e7-rgb: 251, 218, 211;
+  --rouge-e8-rgb: 102, 69, 68;
+  --rouge-e9-rgb: 234, 155, 156;
+  --terre-e1-rgb: 41, 18, 0;
   --terre-e2-rgb: 126, 59, 4;
   --terre-e3-rgb: 183, 89, 12;
-  --terre-e4-rgb: 236, 126, 46;
-  --terre-e5-rgb: 247, 183, 144;
+  --terre-e4-rgb: 241, 128, 8;
+  --terre-e5-rgb: 216, 101, 4;
+  --terre-e6-rgb: 239, 150, 93;
+  --terre-e7-rgb: 251, 219, 199;
+  --terre-e8-rgb: 99, 72, 56;
+  --terre-e9-rgb: 227, 161, 122;
   --jaune-e1-rgb: 255, 176, 0;
   --jaune-e2-rgb: 255, 200, 64;
-  --jaune-e3-rgb: 255, 222, 139;
-  --jaune-e4-rgb: 255, 240, 201;
-  --jaune-e5-rgb: 255, 247, 230;
+  --jaune-e3-rgb: 249, 221, 27;
+  --jaune-e4-rgb: 255, 222, 139;
+  --jaune-e5-rgb: 255, 240, 201;
+  --jaune-e6-rgb: 248, 237, 218;
+  --jaune-e7-rgb: 255, 247, 230;
+  --jaune-e8-rgb: 253, 251, 246;
+  --jaune-e9-rgb: 255, 255, 255;
   --neutre-e1-rgb: 7, 7, 7;
-  --neutre-e2-rgb: 115, 115, 115;
-  --neutre-e3-rgb: 155, 155, 155;
-  --neutre-e4-rgb: 197, 197, 197;
+  --neutre-e2-rgb: 27, 25, 22;
+  --neutre-e3-rgb: 54, 50, 45;
+  --neutre-e4-rgb: 115, 115, 115;
   --neutre-e5-rgb: 228, 225, 218;
+  --neutre-e6-rgb: 197, 197, 197;
+  --neutre-e7-rgb: 178, 189, 195;
+  --neutre-e8-rgb: 78, 78, 78;
+  --neutre-e9-rgb: 167, 172, 176;
   --noir-rgb: 7, 7, 7;
   --creme-rgb: 248, 237, 218;
+  --lait-rgb: 255, 247, 230;
   --blanc-casse-rgb: 253, 251, 246;
   --blanc-rgb: 255, 255, 255;
   --gris-500-rgb: 99, 94, 83;
@@ -373,18 +463,19 @@
                                  297 / 210 = 1,4143, et √2 = 1,4142. L'interligne du papier
                                  reprend donc la proportion de la page qui le porte. */
 
-  /* FORMES DU DIALECTE A. Aucune norme ne régit
-     le rayon de coin. Un cran par famille de composants : champ, module, carte,
-     pilule. ⚠ Les rayons emboîtés se dérivent : rayon intérieur = rayon
+  /* FORMES DU PUBLIC CLIENTÈLE. Rayons de Bootstrap 6 : --btn-input-border-radius
+     pour le champ, --card-border-radius pour la carte et le module.
+     ⚠ Les rayons emboîtés se dérivent : rayon intérieur = rayon
      extérieur moins le remplissage. Déplacer l'un sans l'autre casse
      l'emboîtement. */
   --rayon-pilule: 999px;      /* pilule — convention, hors suite par nature */
-  --rayon-carte: 26px;        /* barreau 26 — inchangé */
-  --rayon-module: 16px;       /* barreau 16 — proposé, était 17 */
-  --rayon-champ: 12px;        /* barreau 12 — proposé, était 13 */
+  --rayon-carte: 12px;        /* Bootstrap 6 --radius-7 */
+  --rayon-module: 12px;       /* Bootstrap 6 --radius-7 */
+  --rayon-champ: 8px;         /* Bootstrap 6 --radius-5 */
+  --rayon-bouton: 8px;        /* Bootstrap 6 --radius-5 */
 
-  /* Dialecte B — rayon nul, tuiles jointives. */
-  --rayon-tuile: 0;
+  /* Public équipe — rayon nul, touches jointives. */
+  --rayon-equipe: 0;
   --tuile-gouttiere: 4px; --tuile-pas: 96px; --tuile-lisere-etat: 3px;
 
   /* MOUVEMENT. Le principe qui gouverne l'échelle : la durée suit la distance
@@ -543,7 +634,7 @@
   --statut-en-attente: var(--jaune-e1);
   --statut-en-preparation: var(--terre-e3);
   --statut-confirme: var(--vert-e3);
-  --statut-annule: var(--rouge-e3);
+  --statut-annule: var(--rouge-e4);
   --statut-termine: var(--gris-500);
   /* Encre de statut : celle du jaune sur le jaune, blanche sur les trois autres. */
   --encre-statut: var(--blanc);
@@ -561,10 +652,10 @@
 
 /* ---------- 4. TABLE D'ENCRE — DIALECTE B ----------
    Elle n'est pas une liste de cas : c'est une FONCTION DE L'ÉCHELON, vérifiée
-   sur les vingt valeurs à la composition, qui refuse d'écrire si une famille
+   sur toutes les valeurs à la composition, qui refuse d'écrire si une famille
    dévie.
-     é1 · é2 → encre claire      é3 → blanc pur, et rien d'autre
-     é4 · é5 → encre noire
+     é1 · é2 · é7 → encre claire      é3 → blanc pur, et rien d'autre
+     é4 · é5 · é6 · é8 → encre noire
    ⚠ Ce que cette table dit et qu'il faut entendre : **aucun aplat d'échelon 3
    ne porte de texte courant au niveau AAA**, quelle que soit l'encre — le
    meilleur cas est 4,72 avec du blanc pur. L'échelon 3 est l'échelon vif, donc
@@ -573,30 +664,72 @@
 :root {
   /* Encre d'aplat — FONCTION DE L'ÉCHELON, calculée, pas choisie.
      Le contrôle refuse d'écrire ce fichier si une famille dévie. */
-  /* Encre d'aplat — FONCTION DE L'ÉCHELON sur les TROIS FAMILLES
-     SOMBRES : vert, rouge, terre cuite. Calculée, pas choisie, et le
-     contrôle refuse d'écrire si une famille dévie. */
-  --encre-e1: var(--blanc-casse); /* pire cas des trois familles sombres : 14.56 */
-  --encre-e2: var(--blanc-casse); /* pire cas des trois familles sombres : 8.04 */
+  /* Encre commune à un échelon des trois familles sombres : celle dont
+     le pire contraste est le plus haut, jamais sous AA. L'encre d'un
+     aplat se lit plutôt dans --encre-<famille>-eN, calculée par valeur. */
+  --encre-e1: var(--blanc-casse); /* pire cas des trois familles sombres : 17.03 */
+  --encre-e2: var(--blanc-casse); /* pire cas des trois familles sombres : 8.06 */
   --encre-e3: var(--blanc);       /* pire cas des trois familles sombres : 4.72 */
-  --encre-e4: var(--noir);        /* pire cas des trois familles sombres : 7.28 */
-  --encre-e5: var(--noir);        /* pire cas des trois familles sombres : 11.64 */
+  --encre-e5: var(--noir);        /* pire cas des trois familles sombres : 5.55 */
+  --encre-e6: var(--noir);        /* pire cas des trois familles sombres : 6.67 */
+  --encre-e7: var(--noir);        /* pire cas des trois familles sombres : 15.33 */
+  --encre-e8: var(--blanc-casse); /* pire cas des trois familles sombres : 8.08 */
+  --encre-e9: var(--noir);        /* pire cas des trois familles sombres : 9.25 */
 
   /* LE JAUNE N'A PAS DE BASCULE — loi 3 de la pièce actée : « la famille
      jaune porte toujours le noir, jamais le blanc. Pas de bascule, pas de
-     zone morte. » Sa rampe ne descend pas : de L*64 à L*95, quand les trois
-     autres vont de L*18 à L*79. C'est la lumière qui casse la profondeur
-     des autres — donc une seule encre, sur les cinq échelons. */
-  --encre-jaune: var(--noir);     /* pire cas des cinq échelons : 10.99 */
+     zone morte. » Sa rampe ne descend pas : ses accents puis ses papiers,
+     puis le blanc. C'est la lumière qui casse la profondeur des autres
+     — donc une seule encre, sur tous ses échelons. */
+  --encre-jaune: var(--noir);     /* pire cas de la rampe : 10.99 */
 
-  /* LA RAMPE NEUTRE PREND SON ENCRE ÉCHELON PAR ÉCHELON : elle traverse
-     la zone où l'encre de marque perd sa marge. Chaque encre est calculée
-     pour son aplat, et l'écriture refuse sous AA. */
+  /* RAMPE VERT — encre calculée pour chaque valeur ; l'écriture
+     refuse sous AA. */
+  --encre-vert-e1: var(--blanc-casse);/* 17.23 */
+  --encre-vert-e2: var(--blanc-casse);/* 8.06 */
+  --encre-vert-e3: var(--blanc);  /* 4.72 */
+  --encre-vert-e4: var(--noir);   /* 8.78 */
+  --encre-vert-e5: var(--noir);   /* 11.65 */
+  --encre-vert-e6: var(--noir);   /* 11.67 */
+  --encre-vert-e7: var(--noir);   /* 15.33 */
+  --encre-vert-e8: var(--blanc-casse);/* 8.11 */
+  --encre-vert-e9: var(--noir);   /* 9.30 */
+
+  /* RAMPE ROUGE — encre calculée pour chaque valeur ; l'écriture
+     refuse sous AA. */
+  --encre-rouge-e1: var(--blanc-casse);/* 17.03 */
+  --encre-rouge-e2: var(--blanc-casse);/* 10.75 */
+  --encre-rouge-e3: var(--blanc-casse);/* 7.49 */
+  --encre-rouge-e4: var(--blanc); /* 4.72 */
+  --encre-rouge-e5: var(--noir);  /* 5.72 */
+  --encre-rouge-e6: var(--noir);  /* 6.67 */
+  --encre-rouge-e7: var(--noir);  /* 15.42 */
+  --encre-rouge-e8: var(--blanc-casse);/* 8.12 */
+  --encre-rouge-e9: var(--noir);  /* 9.27 */
+
+  /* RAMPE TERRE — encre calculée pour chaque valeur ; l'écriture
+     refuse sous AA. */
+  --encre-terre-e1: var(--blanc-casse);/* 17.20 */
+  --encre-terre-e2: var(--blanc-casse);/* 8.08 */
+  --encre-terre-e3: var(--blanc); /* 4.72 */
+  --encre-terre-e4: var(--noir);  /* 7.51 */
+  --encre-terre-e5: var(--noir);  /* 5.55 */
+  --encre-terre-e6: var(--noir);  /* 8.82 */
+  --encre-terre-e7: var(--noir);  /* 15.40 */
+  --encre-terre-e8: var(--blanc-casse);/* 8.08 */
+  --encre-terre-e9: var(--noir);  /* 9.25 */
+
+  /* RAMPE NEUTRE — encre calculée pour chaque valeur ; l'écriture
+     refuse sous AA. */
   --encre-neutre-e1: var(--blanc-casse);/* 19.48 */
-  --encre-neutre-e2: var(--blanc);/* 4.74 */
-  --encre-neutre-e3: var(--noir); /* 7.25 */
-  --encre-neutre-e4: var(--noir); /* 11.67 */
+  --encre-neutre-e2: var(--blanc-casse);/* 16.96 */
+  --encre-neutre-e3: var(--blanc-casse);/* 12.30 */
+  --encre-neutre-e4: var(--blanc);/* 4.74 */
   --encre-neutre-e5: var(--noir); /* 15.43 */
+  --encre-neutre-e6: var(--noir); /* 11.67 */
+  --encre-neutre-e7: var(--noir); /* 10.51 */
+  --encre-neutre-e8: var(--blanc-casse);/* 8.05 */
+  --encre-neutre-e9: var(--noir); /* 8.80 */
 }
 
 .a-vert-1 { background: var(--vert-e1); color: var(--blanc-casse); }
@@ -604,26 +737,46 @@
 .a-vert-3 { background: var(--vert-e3); color: var(--blanc); }
 .a-vert-4 { background: var(--vert-e4); color: var(--noir); }
 .a-vert-5 { background: var(--vert-e5); color: var(--noir); }
+.a-vert-6 { background: var(--vert-e6); color: var(--noir); }
+.a-vert-7 { background: var(--vert-e7); color: var(--noir); }
+.a-vert-8 { background: var(--vert-e8); color: var(--blanc-casse); }
+.a-vert-9 { background: var(--vert-e9); color: var(--noir); }
 .a-rouge-1 { background: var(--rouge-e1); color: var(--blanc-casse); }
 .a-rouge-2 { background: var(--rouge-e2); color: var(--blanc-casse); }
-.a-rouge-3 { background: var(--rouge-e3); color: var(--blanc); }
-.a-rouge-4 { background: var(--rouge-e4); color: var(--noir); }
+.a-rouge-3 { background: var(--rouge-e3); color: var(--blanc-casse); }
+.a-rouge-4 { background: var(--rouge-e4); color: var(--blanc); }
 .a-rouge-5 { background: var(--rouge-e5); color: var(--noir); }
+.a-rouge-6 { background: var(--rouge-e6); color: var(--noir); }
+.a-rouge-7 { background: var(--rouge-e7); color: var(--noir); }
+.a-rouge-8 { background: var(--rouge-e8); color: var(--blanc-casse); }
+.a-rouge-9 { background: var(--rouge-e9); color: var(--noir); }
 .a-terre-1 { background: var(--terre-e1); color: var(--blanc-casse); }
 .a-terre-2 { background: var(--terre-e2); color: var(--blanc-casse); }
 .a-terre-3 { background: var(--terre-e3); color: var(--blanc); }
 .a-terre-4 { background: var(--terre-e4); color: var(--noir); }
 .a-terre-5 { background: var(--terre-e5); color: var(--noir); }
+.a-terre-6 { background: var(--terre-e6); color: var(--noir); }
+.a-terre-7 { background: var(--terre-e7); color: var(--noir); }
+.a-terre-8 { background: var(--terre-e8); color: var(--blanc-casse); }
+.a-terre-9 { background: var(--terre-e9); color: var(--noir); }
 .a-jaune-1 { background: var(--jaune-e1); color: var(--noir); }
 .a-jaune-2 { background: var(--jaune-e2); color: var(--noir); }
 .a-jaune-3 { background: var(--jaune-e3); color: var(--noir); }
 .a-jaune-4 { background: var(--jaune-e4); color: var(--noir); }
 .a-jaune-5 { background: var(--jaune-e5); color: var(--noir); }
+.a-jaune-6 { background: var(--jaune-e6); color: var(--noir); }
+.a-jaune-7 { background: var(--jaune-e7); color: var(--noir); }
+.a-jaune-8 { background: var(--jaune-e8); color: var(--noir); }
+.a-jaune-9 { background: var(--jaune-e9); color: var(--noir); }
 .a-neutre-1 { background: var(--neutre-e1); color: var(--blanc-casse); }
-.a-neutre-2 { background: var(--neutre-e2); color: var(--blanc); }
-.a-neutre-3 { background: var(--neutre-e3); color: var(--noir); }
-.a-neutre-4 { background: var(--neutre-e4); color: var(--noir); }
+.a-neutre-2 { background: var(--neutre-e2); color: var(--blanc-casse); }
+.a-neutre-3 { background: var(--neutre-e3); color: var(--blanc-casse); }
+.a-neutre-4 { background: var(--neutre-e4); color: var(--blanc); }
 .a-neutre-5 { background: var(--neutre-e5); color: var(--noir); }
+.a-neutre-6 { background: var(--neutre-e6); color: var(--noir); }
+.a-neutre-7 { background: var(--neutre-e7); color: var(--noir); }
+.a-neutre-8 { background: var(--neutre-e8); color: var(--blanc-casse); }
+.a-neutre-9 { background: var(--neutre-e9); color: var(--noir); }
 
 /* ---------- 5. COMPOSANTS — DIALECTE A (rond / ambiant · PUBLIC) ---------- */
 
@@ -778,7 +931,7 @@
 .tuile {
   display: flex; flex-direction: column; align-items: flex-start;
   justify-content: space-between; gap: var(--esp-2); padding: var(--esp-3);
-  border: none; border-radius: var(--rayon-tuile);
+  border: none; border-radius: var(--rayon-equipe);
   min-width: var(--tuile-action-min); min-height: var(--tuile-action-min);
   background: var(--tuile-fond); color: var(--encre-bouton);
   font-family: var(--font-corps); font-weight: 700;
@@ -805,7 +958,7 @@
    dans la tuile ou à côté d'elle. La tuile qui porte un statut prend donc une
    surface neutre. La forme ronde de la pastille traverse les deux dialectes. */
 .carte-statut { background: var(--gris-ilot); color: var(--encre);
-                 border-radius: var(--rayon-tuile); padding: var(--esp-3);
+                 border-radius: var(--rayon-equipe); padding: var(--esp-3);
                  cursor: default; }
 /* ⚠ `.carte-statut` n'est PAS un bouton et ne doit pas en devenir un. En
    dialecte B
@@ -815,9 +968,9 @@
    n'a pas été déclaré opérationnel. Un dispositif que l'on croit opérationnel
    sans qu'il le soit est plus dangereux que son absence. */
 .tuile-secours {
-  --tuile-fond: var(--rouge-e3);
+  --tuile-fond: var(--rouge-e4);
   background: var(--tuile-fond); color: var(--encre-bouton);
-  border: none; border-radius: var(--rayon-tuile); min-height: 160px; width: 100%;
+  border: none; border-radius: var(--rayon-equipe); min-height: 160px; width: 100%;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: var(--esp-3); font-family: var(--font-corps); font-weight: 800;
   font-size: var(--t-h2); cursor: pointer; transition: none;
@@ -827,27 +980,27 @@
 .tuile-secours[data-demo="true"]::after {
   content: "DÉMO"; font-size: var(--t-label); letter-spacing: 0.12em;
   background: var(--noir); color: var(--blanc-casse);
-  padding: 2px var(--esp-2); border-radius: var(--rayon-tuile);
+  padding: 2px var(--esp-2); border-radius: var(--rayon-equipe);
 }
 
 .compteur-gros { display: flex; align-items: stretch; gap: var(--tuile-gouttiere); }
 .compteur-gros button {
   width: var(--tuile-action-min); min-height: var(--tuile-action-min);
-  border: none; border-radius: var(--rayon-tuile);
+  border: none; border-radius: var(--rayon-equipe);
   background: var(--noir); color: var(--blanc);
   font-size: var(--t-h2); font-weight: 800; cursor: pointer; transition: none;
 }
 .compteur-gros output {
   flex: 1; display: flex; align-items: center; justify-content: center;
-  background: var(--gris-ilot); border-radius: var(--rayon-tuile);
+  background: var(--gris-ilot); border-radius: var(--rayon-equipe);
   font-family: var(--font-chiffres); font-size: var(--t-h1); color: var(--encre);
 }
 
 .carte-b { background: var(--blanc); border: 2px solid var(--noir);
-           border-radius: var(--rayon-tuile); padding: var(--esp-4); }
+           border-radius: var(--rayon-equipe); padding: var(--esp-4); }
 .btn-b {
   background: var(--noir); color: var(--blanc);
-  border: none; border-radius: var(--rayon-tuile);
+  border: none; border-radius: var(--rayon-equipe);
   padding: var(--esp-4) var(--esp-6); font-family: var(--font-corps);
   font-weight: 700; font-size: var(--t-body); min-height: var(--cible-min);
   cursor: pointer; transition: none;
@@ -897,7 +1050,7 @@
 .puce-statut.en-attente { background: var(--jaune-e1); color: var(--encre-statut-jaune); }
 .puce-statut.en-preparation { background: var(--terre-e3); color: var(--encre-statut); }
 .puce-statut.confirme { background: var(--vert-e3); color: var(--encre-statut); }
-.puce-statut.annule { background: var(--rouge-e3); color: var(--encre-statut); }
+.puce-statut.annule { background: var(--rouge-e4); color: var(--encre-statut); }
 .puce-statut.termine { background: var(--gris-500); color: var(--blanc); }
 
 /* ---------- 6 bis. LE SOCLE TRANSVERSE ----------
@@ -928,7 +1081,7 @@
   --univers-e1: var(--vert-e1);
   --univers-e3: var(--vert-e3);
   --univers-e4: var(--vert-e4);
-  --univers-e5: var(--vert-e5);
+  --univers-e5: var(--vert-e6);
 
   /* DÉGAGEMENT DU FOCUS — SC 2.4.11 (AA). Un pied ou un en-tête collant peut
      recouvrir entièrement l'élément qui reçoit le focus ; la parade est le
@@ -1000,7 +1153,7 @@ body {
   /* L'ETEINT — une paire, nommee, la meme dans les deux dialectes et dans les
      trois univers. Elle se mesure une fois : 3,63. */
   --eteint-fond: var(--neutre-e5);
-  --eteint-encre: var(--neutre-e2);
+  --eteint-encre: var(--neutre-e4);
 
   /* L'aplat de la tuile porte un nom : le foyer et l'eteint le reprennent au
      lieu de le remplacer, et le controle des couples peut le resoudre. */
@@ -1051,27 +1204,43 @@ body[data-surface="ambiante"] {
   .a-vert-2:hover { background: var(--vert-e3); color: var(--blanc); }
   .a-vert-3:hover { background: var(--vert-e4); color: var(--noir); }
   .a-vert-4:hover { background: var(--vert-e5); color: var(--noir); }
-  .a-vert-5:hover { background: var(--vert-e4); color: var(--noir); }
+  .a-vert-5:hover { background: var(--vert-e6); color: var(--noir); }
+  .a-vert-6:hover { background: var(--vert-e7); color: var(--noir); }
+  .a-vert-7:hover { background: var(--vert-e6); color: var(--noir); }
+  .a-vert-8:hover { background: var(--vert-e2); color: var(--blanc-casse); }
+  .a-vert-9:hover { background: var(--vert-e4); color: var(--noir); }
   .a-rouge-1:hover { background: var(--rouge-e2); color: var(--blanc-casse); }
-  .a-rouge-2:hover { background: var(--rouge-e3); color: var(--blanc); }
-  .a-rouge-3:hover { background: var(--rouge-e4); color: var(--noir); }
+  .a-rouge-2:hover { background: var(--rouge-e3); color: var(--blanc-casse); }
+  .a-rouge-3:hover { background: var(--rouge-e4); color: var(--blanc); }
   .a-rouge-4:hover { background: var(--rouge-e5); color: var(--noir); }
-  .a-rouge-5:hover { background: var(--rouge-e4); color: var(--noir); }
+  .a-rouge-5:hover { background: var(--rouge-e6); color: var(--noir); }
+  .a-rouge-6:hover { background: var(--rouge-e7); color: var(--noir); }
+  .a-rouge-7:hover { background: var(--rouge-e6); color: var(--noir); }
+  .a-rouge-8:hover { background: var(--rouge-e3); color: var(--blanc-casse); }
+  .a-rouge-9:hover { background: var(--rouge-e6); color: var(--noir); }
   .a-terre-1:hover { background: var(--terre-e2); color: var(--blanc-casse); }
   .a-terre-2:hover { background: var(--terre-e3); color: var(--blanc); }
   .a-terre-3:hover { background: var(--terre-e4); color: var(--noir); }
   .a-terre-4:hover { background: var(--terre-e5); color: var(--noir); }
-  .a-terre-5:hover { background: var(--terre-e4); color: var(--noir); }
+  .a-terre-5:hover { background: var(--terre-e6); color: var(--noir); }
+  .a-terre-6:hover { background: var(--terre-e7); color: var(--noir); }
+  .a-terre-7:hover { background: var(--terre-e6); color: var(--noir); }
+  .a-terre-8:hover { background: var(--terre-e2); color: var(--blanc-casse); }
+  .a-terre-9:hover { background: var(--terre-e6); color: var(--noir); }
   .a-jaune-1:hover { background: var(--jaune-e2); color: var(--noir); }
   .a-jaune-2:hover { background: var(--jaune-e3); color: var(--noir); }
   .a-jaune-3:hover { background: var(--jaune-e4); color: var(--noir); }
   .a-jaune-4:hover { background: var(--jaune-e5); color: var(--noir); }
   .a-jaune-5:hover { background: var(--jaune-e4); color: var(--noir); }
-  .a-neutre-1:hover { background: var(--neutre-e2); color: var(--blanc); }
-  .a-neutre-2:hover { background: var(--neutre-e3); color: var(--noir); }
-  .a-neutre-3:hover { background: var(--neutre-e4); color: var(--noir); }
+  .a-neutre-1:hover { background: var(--neutre-e2); color: var(--blanc-casse); }
+  .a-neutre-2:hover { background: var(--neutre-e3); color: var(--blanc-casse); }
+  .a-neutre-3:hover { background: var(--neutre-e4); color: var(--blanc); }
   .a-neutre-4:hover { background: var(--neutre-e5); color: var(--noir); }
-  .a-neutre-5:hover { background: var(--neutre-e4); color: var(--noir); }
+  .a-neutre-5:hover { background: var(--neutre-e6); color: var(--noir); }
+  .a-neutre-6:hover { background: var(--neutre-e7); color: var(--noir); }
+  .a-neutre-7:hover { background: var(--neutre-e8); color: var(--blanc-casse); }
+  .a-neutre-8:hover { background: var(--neutre-e9); color: var(--noir); }
+  .a-neutre-9:hover { background: var(--neutre-e8); color: var(--blanc-casse); }
 }
 
 /* ---------- 6 ter. LES COMPOSANTS DE FORMULAIRE ET D'ÉTAT ----------
@@ -1107,7 +1276,7 @@ body[data-surface="ambiante"] {
   padding: var(--esp-2) var(--esp-3);
   background: var(--blanc); color: var(--encre);
   border: var(--limite-ep-b) solid var(--noir);   /* 16,81 — franc, dialecte B */
-  border-radius: var(--rayon-tuile);
+  border-radius: var(--rayon-equipe);
   font-family: var(--font-corps); font-size: var(--t-16);
   transition: border-color var(--mvt-etat) var(--courbe-etat);
 }
@@ -1165,7 +1334,7 @@ body[data-surface="ambiante"] {
 }
 .pave-num button {
   min-height: var(--tuile-action-min); border: none;
-  border-radius: var(--rayon-tuile);
+  border-radius: var(--rayon-equipe);
   background: var(--gris-ilot); color: var(--encre);
   font-family: var(--font-chiffres); font-size: var(--t-h1);
   font-variant-numeric: tabular-nums; cursor: pointer;
@@ -1209,8 +1378,8 @@ body[data-surface="ambiante"] {
 .controle-choix input[type="radio"]:checked::after { --marque-cochee: var(--marque-point); }
 .controle-choix input[type="checkbox"]:checked::after { --marque-cochee: var(--marque-coche); }
 /* Dialecte B : mêmes règles, angle nul et trait franc. */
-.dialecte-b .controle-choix input { border-color: var(--noir); border-radius: var(--rayon-tuile); }
-.dialecte-b .controle-choix input:checked { --coche-fond: var(--noir); border-color: var(--noir); }
+[data-public="equipe"] .controle-choix input { border-color: var(--noir); border-radius: var(--rayon-equipe); }
+[data-public="equipe"] .controle-choix input:checked { --coche-fond: var(--noir); border-color: var(--noir); }
 
 /* Liste déroulante — le `select` NATIF, habillé. On ne réécrit pas un select :
    le natif porte le clavier, la recherche à la frappe et le sélecteur du
@@ -1223,9 +1392,9 @@ body[data-surface="ambiante"] {
   border-radius: var(--rayon-champ);
   font-family: var(--font-corps); font-size: var(--t-16);
 }
-.dialecte-b .liste-choix {
+[data-public="equipe"] .liste-choix {
   border-width: var(--limite-ep-b); border-color: var(--noir);
-  border-radius: var(--rayon-tuile);
+  border-radius: var(--rayon-equipe);
 }
 
 /* 9.6 ÉTATS D'ÉCRAN — VIDE · CHARGEMENT · HORS LIGNE.
@@ -1252,7 +1421,7 @@ body[data-surface="ambiante"] {
 .etat-ecran .titre { font-size: var(--t-h3); font-weight: var(--w-bold); }
 .etat-ecran .aide { font-size: var(--t-14); color: var(--gris-500); max-width: 46ch; }
 .etat-ecran .ic { width: var(--t-38); height: var(--t-38); stroke-width: var(--trait-icone); }
-.dialecte-b .etat-ecran { border-radius: var(--rayon-tuile); background: var(--gris-ilot); }
+[data-public="equipe"] .etat-ecran { border-radius: var(--rayon-equipe); background: var(--gris-ilot); }
 
 /* Chargement — barre DÉTERMINÉE quand la durée est connue, mot toujours. */
 .chargement-barre {
@@ -1293,7 +1462,7 @@ body[data-surface="ambiante"] {
 .recap-erreurs h2 { font-size: var(--t-h3); margin: 0 0 var(--esp-2); }
 .recap-erreurs ul { margin: 0; padding-left: var(--esp-4); }
 .recap-erreurs a { color: inherit; text-underline-offset: 3px; }
-.dialecte-b .recap-erreurs { border-radius: var(--rayon-tuile); }
+[data-public="equipe"] .recap-erreurs { border-radius: var(--rayon-equipe); }
 
 /* 9.8 PANNEAU DE CONFIRMATION.
    ⚠ NE PAS ÉCRIRE DE COMPOSANT NEUF : `Roots.modale` existe au dépôt, avec son
@@ -1316,13 +1485,13 @@ body[data-surface="ambiante"] {
 .panneau-confirmation .secondaire {
   background: transparent; color: var(--encre);
   border: var(--limite-ep-b) solid var(--limite-controle);
-  border-radius: var(--rayon-pilule); padding: var(--esp-4);
+  border-radius: var(--rayon-bouton); padding: var(--esp-4);
   font-family: var(--font-corps); font-weight: var(--w-bold);
   min-height: var(--cible-min); cursor: pointer;
 }
-.dialecte-b .panneau-confirmation { border-radius: var(--rayon-tuile); }
-.dialecte-b .panneau-confirmation .secondaire {
-  border-radius: var(--rayon-tuile); border-color: var(--noir);
+[data-public="equipe"] .panneau-confirmation { border-radius: var(--rayon-equipe); }
+[data-public="equipe"] .panneau-confirmation .secondaire {
+  border-radius: var(--rayon-equipe); border-color: var(--noir);
 }
 
 /* 9.9 LES MARQUES DE COCHE — tracées, pas dessinées.
@@ -1377,8 +1546,8 @@ html.au-clavier .controle-choix input:focus-visible {
   /* Le dialecte B ne quitte pas sa famille : son aplat est neutre, il monte
      et descend sur la rampe neutre. Un bouton de console qui virerait au vert
      au survol changerait de dialecte sous le doigt. */
-  .btn-b:hover { background: var(--neutre-e2); }
-  .chip:hover { background: var(--terre-e5); }
+  .btn-b:hover { background: var(--neutre-e4); }
+  .chip:hover { background: var(--terre-e6); }
   .module-a:hover { background: var(--univers-e5); }
   .puce-filtre:hover { background: var(--univers-e5); }
   .tuile:hover { --tuile-fond: var(--univers-e3); }
@@ -1387,7 +1556,7 @@ html.au-clavier .controle-choix input:focus-visible {
   background: var(--univers-e1);
 }
 .btn-b:active { background: var(--noir);
-                box-shadow: inset 0 0 0 var(--foyer-lisere) var(--neutre-e2); }
+                box-shadow: inset 0 0 0 var(--foyer-lisere) var(--neutre-e4); }
 .chip:active { background: var(--terre-e4); }
 .module-a:active, .puce-filtre:active { background: var(--univers-e4); }
 /* Le dialecte B est plat : il ne s'enfonce pas par une ombre, il descend d'un

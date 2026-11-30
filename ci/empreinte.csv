@@ -51,8 +51,11 @@ jeton,rang,valeur
 --encre-e1,0,var(--blanc-casse)
 --encre-e2,0,var(--blanc-casse)
 --encre-e3,0,var(--blanc)
---encre-e4,0,var(--noir)
 --encre-e5,0,var(--noir)
+--encre-e6,0,var(--noir)
+--encre-e7,0,var(--noir)
+--encre-e8,0,var(--blanc-casse)
+--encre-e9,0,var(--noir)
 --encre-jaune,0,var(--noir)
 --encre-ll-chapo,0,var(--vert-e3)
 --encre-ll-h1,0,var(--encre)
@@ -62,12 +65,43 @@ jeton,rang,valeur
 --encre-ll-h5,0,var(--encre)
 --encre-ll-h6,0,var(--vert-e3)
 --encre-neutre-e1,0,var(--blanc-casse)
---encre-neutre-e2,0,var(--blanc)
---encre-neutre-e3,0,var(--noir)
---encre-neutre-e4,0,var(--noir)
+--encre-neutre-e2,0,var(--blanc-casse)
+--encre-neutre-e3,0,var(--blanc-casse)
+--encre-neutre-e4,0,var(--blanc)
 --encre-neutre-e5,0,var(--noir)
+--encre-neutre-e6,0,var(--noir)
+--encre-neutre-e7,0,var(--noir)
+--encre-neutre-e8,0,var(--blanc-casse)
+--encre-neutre-e9,0,var(--noir)
+--encre-rouge-e1,0,var(--blanc-casse)
+--encre-rouge-e2,0,var(--blanc-casse)
+--encre-rouge-e3,0,var(--blanc-casse)
+--encre-rouge-e4,0,var(--blanc)
+--encre-rouge-e5,0,var(--noir)
+--encre-rouge-e6,0,var(--noir)
+--encre-rouge-e7,0,var(--noir)
+--encre-rouge-e8,0,var(--blanc-casse)
+--encre-rouge-e9,0,var(--noir)
 --encre-statut,0,var(--blanc)
 --encre-statut-jaune,0,var(--encre-jaune)
+--encre-terre-e1,0,var(--blanc-casse)
+--encre-terre-e2,0,var(--blanc-casse)
+--encre-terre-e3,0,var(--blanc)
+--encre-terre-e4,0,var(--noir)
+--encre-terre-e5,0,var(--noir)
+--encre-terre-e6,0,var(--noir)
+--encre-terre-e7,0,var(--noir)
+--encre-terre-e8,0,var(--blanc-casse)
+--encre-terre-e9,0,var(--noir)
+--encre-vert-e1,0,var(--blanc-casse)
+--encre-vert-e2,0,var(--blanc-casse)
+--encre-vert-e3,0,var(--blanc)
+--encre-vert-e4,0,var(--noir)
+--encre-vert-e5,0,var(--noir)
+--encre-vert-e6,0,var(--noir)
+--encre-vert-e7,0,var(--noir)
+--encre-vert-e8,0,var(--blanc-casse)
+--encre-vert-e9,0,var(--noir)
 --entete-h,0,68px
 --esp-1,0,4px
 --esp-2,0,8px
@@ -77,7 +111,7 @@ jeton,rang,valeur
 --esp-6,0,24px
 --esp-7,0,28px
 --esp-8,0,32px
---eteint-encre,0,var(--neutre-e2)
+--eteint-encre,0,var(--neutre-e4)
 --eteint-fond,0,var(--neutre-e5)
 --focus-degagement-bas,0,calc(var(--barre-h) + var(--esp-3))
 --focus-degagement-haut,0,calc(var(--entete-h) + var(--esp-3))
@@ -109,21 +143,35 @@ jeton,rang,valeur
 --gris-filet,0,var(--gris-ilot)
 --gris-ilot,0,var(--neutre-e5)
 --gris-service,0,var(--gris-ilot)
+--jaune-beurre,0,var(--jaune-e5)
+--jaune-blanc,0,var(--jaune-e9)
+--jaune-blanc-casse,0,var(--jaune-e8)
+--jaune-creme,0,var(--jaune-e6)
 --jaune-e1,0,#FFB000
 --jaune-e1-rgb,0,255, 176, 0
 --jaune-e2,0,#FFC840
 --jaune-e2-rgb,0,255, 200, 64
---jaune-e3,0,#FFDE8B
---jaune-e3-rgb,0,255, 222, 139
---jaune-e4,0,#FFF0C9
---jaune-e4-rgb,0,255, 240, 201
---jaune-e5,0,#FFF7E6
---jaune-e5-rgb,0,255, 247, 230
+--jaune-e3,0,#F9DD1B
+--jaune-e3-rgb,0,249, 221, 27
+--jaune-e4,0,#FFDE8B
+--jaune-e4-rgb,0,255, 222, 139
+--jaune-e5,0,#FFF0C9
+--jaune-e5-rgb,0,255, 240, 201
+--jaune-e6,0,#F8EDDA
+--jaune-e6-rgb,0,248, 237, 218
+--jaune-e7,0,#FFF7E6
+--jaune-e7-rgb,0,255, 247, 230
+--jaune-e8,0,#FDFBF6
+--jaune-e8-rgb,0,253, 251, 246
+--jaune-e9,0,#FFFFFF
+--jaune-e9-rgb,0,255, 255, 255
 --jaune-jaune-pur,0,var(--jaune-e1)
 --jaune-jaune-roots,0,var(--jaune-e2)
---jaune-lait,0,var(--jaune-e5)
---jaune-paille,0,var(--jaune-e3)
---jaune-voile,0,var(--jaune-e4)
+--jaune-lait,0,var(--jaune-e7)
+--jaune-paille,0,var(--jaune-e4)
+--jaune-soleil,0,var(--jaune-e3)
+--lait,0,#FFF7E6
+--lait-rgb,0,255, 247, 230
 --lettrage-bas-de-casse,0,normal
 --lettrage-capitales,0,0.07em
 --lettrage-capitales-petites,0,0.1em
@@ -172,20 +220,32 @@ jeton,rang,valeur
 --mvt-long,0,400ms
 --mvt-moyen,0,150ms
 --mvt-parcours,0,var(--mvt-long)
---neutre-calcaire,0,var(--neutre-e4)
---neutre-cendre,0,var(--neutre-e2)
+--neutre-ardoise,0,var(--neutre-e8)
+--neutre-argent,0,var(--neutre-e7)
+--neutre-calcaire,0,var(--neutre-e6)
+--neutre-cendre,0,var(--neutre-e4)
 --neutre-e1,0,#070707
 --neutre-e1-rgb,0,7, 7, 7
---neutre-e2,0,#737373
---neutre-e2-rgb,0,115, 115, 115
---neutre-e3,0,#9B9B9B
---neutre-e3-rgb,0,155, 155, 155
---neutre-e4,0,#C5C5C5
---neutre-e4-rgb,0,197, 197, 197
+--neutre-e2,0,#1B1916
+--neutre-e2-rgb,0,27, 25, 22
+--neutre-e3,0,#36322D
+--neutre-e3-rgb,0,54, 50, 45
+--neutre-e4,0,#737373
+--neutre-e4-rgb,0,115, 115, 115
 --neutre-e5,0,#E4E1DA
 --neutre-e5-rgb,0,228, 225, 218
+--neutre-e6,0,#C5C5C5
+--neutre-e6-rgb,0,197, 197, 197
+--neutre-e7,0,#B2BDC3
+--neutre-e7-rgb,0,178, 189, 195
+--neutre-e8,0,#4E4E4E
+--neutre-e8-rgb,0,78, 78, 78
+--neutre-e9,0,#A7ACB0
+--neutre-e9-rgb,0,167, 172, 176
+--neutre-etain,0,var(--neutre-e9)
+--neutre-fusain,0,var(--neutre-e3)
 --neutre-noir-roots,0,var(--neutre-e1)
---neutre-poussiere,0,var(--neutre-e3)
+--neutre-suie,0,var(--neutre-e2)
 --noir,0,#070707
 --noir-rgb,0,7, 7, 7
 --ombre-ambiante,0,0 18px 44px rgba(var(--ombre-teinte), .14)
@@ -196,34 +256,55 @@ jeton,rang,valeur
 --ombre-teinte,0,var(--vert-e1-rgb)
 --puce-active,0,#FDF0EB
 --puce-active-rgb,0,253, 240, 235
---rayon-carte,0,26px
---rayon-champ,0,12px
---rayon-module,0,16px
+--rayon-bouton,0,8px
+--rayon-carte,0,12px
+--rayon-champ,0,8px
+--rayon-equipe,0,0
+--rayon-module,0,12px
 --rayon-pilule,0,999px
---rayon-tuile,0,0
 --roots-jaune,0,var(--jaune-e2)
 --roots-noir,0,var(--noir)
---roots-rouge,0,var(--rouge-e3)
+--roots-rouge,0,var(--rouge-e4)
 --roots-terracotta,0,var(--terre-e3)
 --roots-vert,0,var(--vert-e2)
+--rouge-acajou,0,var(--rouge-e8)
 --rouge-bordeaux,0,var(--rouge-e1)
 --rouge-bourgogne,0,var(--rouge-e2)
---rouge-clair,0,var(--rouge-e4)
---rouge-e1,0,#550012
---rouge-e1-rgb,0,85, 0, 18
---rouge-e2,0,#9B1524
---rouge-e2-rgb,0,155, 21, 36
---rouge-e3,0,#E31B23
---rouge-e3-rgb,0,227, 27, 35
---rouge-e4,0,#EF777B
---rouge-e4-rgb,0,239, 119, 123
---rouge-e5,0,#F6B4B7
---rouge-e5-rgb,0,246, 180, 183
+--rouge-capucine,0,var(--rouge-e6)
+--rouge-carmin,0,var(--rouge-e3)
+--rouge-clair,0,var(--rouge-e6)
+--rouge-doux,0,var(--rouge-e9)
+--rouge-e1,0,#3C0000
+--rouge-e1-rgb,0,60, 0, 0
+--rouge-e2,0,#7C0419
+--rouge-e2-rgb,0,124, 4, 25
+--rouge-e3,0,#A8061E
+--rouge-e3-rgb,0,168, 6, 30
+--rouge-e4,0,#E31B23
+--rouge-e4-rgb,0,227, 27, 35
+--rouge-e5,0,#FD420C
+--rouge-e5-rgb,0,253, 66, 12
+--rouge-e6,0,#FF5E4B
+--rouge-e6-rgb,0,255, 94, 75
+--rouge-e7,0,#FBDAD3
+--rouge-e7-rgb,0,251, 218, 211
+--rouge-e8,0,#664544
+--rouge-e8-rgb,0,102, 69, 68
+--rouge-e9,0,#EA9B9C
+--rouge-e9-rgb,0,234, 155, 156
+--rouge-feu,0,var(--rouge-e5)
 --rouge-lavure,0,#FBEAE7
 --rouge-lavure-rgb,0,251, 234, 231
---rouge-rose,0,var(--rouge-e5)
---rouge-unia,0,var(--rouge-e3)
---statut-annule,0,var(--rouge-e3)
+--rouge-lumineux,0,var(--rouge-e4)
+--rouge-obscur,0,var(--rouge-e1)
+--rouge-petale,0,var(--rouge-e7)
+--rouge-profond,0,var(--rouge-e2)
+--rouge-pur,0,var(--rouge-e3)
+--rouge-terni,0,var(--rouge-e8)
+--rouge-unia,0,var(--rouge-e4)
+--rouge-vieux-rose,0,var(--rouge-e9)
+--rouge-vif,0,var(--rouge-e5)
+--statut-annule,0,var(--rouge-e4)
 --statut-confirme,0,var(--vert-e3)
 --statut-en-attente,0,var(--jaune-e1)
 --statut-en-preparation,0,var(--terre-e3)
@@ -315,27 +396,46 @@ jeton,rang,valeur
 --teinte-ombre-flottante-rgb,0,10, 25, 14
 --teinte-ombre-posee,0,#3C321E
 --teinte-ombre-posee-rgb,0,60, 50, 30
---terre-argile,0,var(--terre-e4)
+--terre-abricot,0,var(--terre-e6)
 --terre-brique-cuite,0,var(--terre-e2)
 --terre-brune,0,var(--terre-e1)
 --terre-cacao,0,var(--terre-e1)
---terre-e1,0,#411B00
---terre-e1-rgb,0,65, 27, 0
+--terre-clair,0,var(--terre-e6)
+--terre-cuivre,0,var(--terre-e5)
+--terre-doux,0,var(--terre-e9)
+--terre-e1,0,#291200
+--terre-e1-rgb,0,41, 18, 0
 --terre-e2,0,#7E3B04
 --terre-e2-rgb,0,126, 59, 4
 --terre-e3,0,#B7590C
 --terre-e3-rgb,0,183, 89, 12
---terre-e4,0,#EC7E2E
---terre-e4-rgb,0,236, 126, 46
---terre-e5,0,#F7B790
---terre-e5-rgb,0,247, 183, 144
---terre-sable-rose,0,var(--terre-e5)
+--terre-e4,0,#F18008
+--terre-e4-rgb,0,241, 128, 8
+--terre-e5,0,#D86504
+--terre-e5-rgb,0,216, 101, 4
+--terre-e6,0,#EF965D
+--terre-e6-rgb,0,239, 150, 93
+--terre-e7,0,#FBDBC7
+--terre-e7-rgb,0,251, 219, 199
+--terre-e8,0,#634838
+--terre-e8-rgb,0,99, 72, 56
+--terre-e9,0,#E3A17A
+--terre-e9-rgb,0,227, 161, 122
+--terre-gres,0,var(--terre-e9)
+--terre-lumineux,0,var(--terre-e4)
+--terre-mandarine,0,var(--terre-e4)
+--terre-obscur,0,var(--terre-e1)
+--terre-profond,0,var(--terre-e2)
+--terre-pur,0,var(--terre-e3)
+--terre-tabac,0,var(--terre-e8)
+--terre-terni,0,var(--terre-e8)
 --terre-terracotta,0,var(--terre-e3)
+--terre-vif,0,var(--terre-e5)
 --trait-icone,0,2
 --trait-logo,0,1
 --tuile-action-min,0,96px
 --tuile-fond,0,var(--gris-ilot)
---tuile-fond,1,var(--rouge-e3)
+--tuile-fond,1,var(--rouge-e4)
 --tuile-fond,2,var(--vert-e2)
 --tuile-fond,3,var(--univers-e3)
 --tuile-fond,4,var(--univers-e1)
@@ -346,24 +446,44 @@ jeton,rang,valeur
 --univers-e1,0,var(--vert-e1)
 --univers-e3,0,var(--vert-e3)
 --univers-e4,0,var(--vert-e4)
---univers-e5,0,var(--vert-e5)
---vert-clair,0,var(--vert-e4)
---vert-e1,0,#062C15
---vert-e1-rgb,0,6, 44, 21
+--univers-e5,0,var(--vert-e6)
+--vert-clair,0,var(--vert-e6)
+--vert-doux,0,var(--vert-e9)
+--vert-e1,0,#001D06
+--vert-e1-rgb,0,0, 29, 6
 --vert-e2,0,#005B22
 --vert-e2-rgb,0,0, 91, 34
 --vert-e3,0,#12853F
 --vert-e3-rgb,0,18, 133, 63
---vert-e4,0,#14B34F
---vert-e4-rgb,0,20, 179, 79
+--vert-e4,0,#59C14B
+--vert-e4-rgb,0,89, 193, 75
 --vert-e5,0,#30E173
 --vert-e5-rgb,0,48, 225, 115
+--vert-e6,0,#9AD661
+--vert-e6-rgb,0,154, 214, 97
+--vert-e7,0,#D5E7BB
+--vert-e7-rgb,0,213, 231, 187
+--vert-e8,0,#3E533A
+--vert-e8-rgb,0,62, 83, 58
+--vert-e9,0,#95BC6E
+--vert-e9-rgb,0,149, 188, 110
+--vert-electrique,0,var(--vert-e5)
+--vert-feuille,0,var(--vert-e6)
 --vert-garvey,0,var(--vert-e3)
+--vert-herbe,0,var(--vert-e4)
 --vert-lavure,0,#E4EFE7
 --vert-lavure-rgb,0,228, 239, 231
+--vert-lumineux,0,var(--vert-e4)
+--vert-mousse,0,var(--vert-e8)
 --vert-nuit,0,var(--vert-e1)
+--vert-obscur,0,var(--vert-e1)
+--vert-pistache,0,var(--vert-e9)
+--vert-profond,0,var(--vert-e2)
+--vert-pur,0,var(--vert-e3)
 --vert-roots,0,var(--vert-e2)
 --vert-selection,0,rgba(var(--vert-e2-rgb), .08)
+--vert-terni,0,var(--vert-e8)
+--vert-tilleul,0,var(--vert-e7)
 --vert-vif,0,var(--vert-e5)
 --voile-video-teinte,0,8, 34, 20
 --w-a-corps,0,var(--w-medium)

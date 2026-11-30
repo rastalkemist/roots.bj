@@ -340,7 +340,7 @@ html{overflow-x:hidden;overflow-x:clip}
    plein. Ce qui ne fait ni l'un ni l'autre est un lien.
    Les deux couples sont ceux du deploiement : plein 8,36 sur son papier,
    contour 8,36 en encre sur papier. Changer l'un des jetons casse le rapport. */
-.bouton-plein,.bouton-contour{display:inline-flex;align-items:center;justify-content:center;gap:var(--esp-2);min-height:var(--cible-min);padding:0 var(--esp-5);border-radius:var(--rayon-pilule);font-family:var(--font-corps);font-weight:var(--w-bold);font-size:var(--t-body);text-decoration:none;cursor:pointer}
+.bouton-plein,.bouton-contour{display:inline-flex;align-items:center;justify-content:center;gap:var(--esp-2);min-height:var(--cible-min);padding:0 var(--esp-5);border-radius:var(--rayon-bouton);font-family:var(--font-corps);font-weight:var(--w-bold);font-size:var(--t-body);text-decoration:none;cursor:pointer}
 .bouton-plein{background:var(--univers);color:var(--blanc);border:none}
 .bouton-contour{background:var(--blanc);color:var(--univers);border:var(--limite-ep) solid var(--univers)}
 /* ---- LA GRAMMAIRE D'ETATS, appliquee aux deux boutons publics. L'aplat monte
@@ -756,7 +756,7 @@ a.bouton-confirmer{display:flex;align-items:center;justify-content:center;text-d
 .consent:empty{display:none}
 .consent-lien{margin:var(--air-i2) 2px;text-align:center}
 .consent-lien a{text-underline-offset:3px;text-decoration:underline;padding:0 var(--esp-2);color:var(--encre-discrete);font-size:var(--t-note)}
-.bouton-confirmer{border:none;border-radius:var(--rayon-pilule);min-height:52px;cursor:pointer;background:var(--univers);padding:var(--esp-4);font-size:var(--t-body);font-weight:var(--w-medium);font-family:var(--font-eclat);width:100%;color:var(--blanc)}
+.bouton-confirmer{border:none;border-radius:var(--rayon-bouton);min-height:52px;cursor:pointer;background:var(--univers);padding:var(--esp-4);font-size:var(--t-body);font-weight:var(--w-medium);font-family:var(--font-eclat);width:100%;color:var(--blanc)}
 .bouton-confirmer:disabled{cursor:not-allowed;opacity:.35}
 .bouton-confirmer.occupe{cursor:progress;opacity:.7}
 /* Retirer du flux sans retirer du document. Le JS qui revele pose toujours
@@ -1125,7 +1125,7 @@ html.page-figee,body.page-figee{overflow:hidden}
 /* Les deux gestes du code. Ce sont des actions secondaires : un seul bouton
    plein par ecran, et il est ailleurs. La cible tient le plancher de 44. */
 .gestes-code{display:flex;gap:var(--esp-2);justify-content:center;margin-top:var(--air-i3);flex-wrap:wrap}
-.geste-code{min-height:var(--cible-min);padding:0 var(--esp-4);border:2px solid var(--gris-ilot);border-radius:var(--rayon-pilule);background:transparent;color:var(--encre);font-family:var(--font-corps);font-size:var(--t-sm);font-weight:var(--w-bold);cursor:pointer}
+.geste-code{min-height:var(--cible-min);padding:0 var(--esp-4);border:2px solid var(--gris-ilot);border-radius:var(--rayon-bouton);background:transparent;color:var(--encre);font-family:var(--font-corps);font-size:var(--t-sm);font-weight:var(--w-bold);cursor:pointer}
 
 /* Le code et ses deux gestes sur UNE ligne : le trait des icones se lit a
    80 % de la hauteur VISIBLE des signes du code, centre sur leur axe ; la
@@ -1217,7 +1217,7 @@ html.page-figee,body.page-figee{overflow:hidden}
 :where(body.p-accueil, body.p-roam) .confirmation .apres{margin-top:var(--air-i2)}
 :where(body.p-accueil) .voile-doux{background:rgba(var(--ombre-teinte),.22)}
 :where(body.p-accueil) .drawer-pied{display:flex;align-items:center;justify-content:flex-end;margin-top:var(--air-i3);padding:0 var(--esp-1)}
-:where(#dialogue) .mini-btn{display:flex;align-items:center;gap:var(--esp-2);background:var(--gris-ilot);border:none;border-radius:var(--rayon-pilule);padding:var(--esp-2) var(--esp-3);font-family:var(--font-corps);font-weight:700;font-size:var(--t-sm);color:var(--encre);cursor:pointer}
+:where(#dialogue) .mini-btn{display:flex;align-items:center;gap:var(--esp-2);background:var(--gris-ilot);border:none;border-radius:var(--rayon-bouton);padding:var(--esp-2) var(--esp-3);font-family:var(--font-corps);font-weight:700;font-size:var(--t-sm);color:var(--encre);cursor:pointer}
 :where(#dialogue) .mini-btn svg{width:15px;height:15px}
 html:where(:has(body.p-accueil)){background:var(--vert-nuit)}
 :where(body.p-accueil) .marque-wrap{display:flex;align-items:center;gap:var(--esp-2)}
@@ -1354,9 +1354,9 @@ html:where(:has(body.p-accueil)){background:var(--vert-nuit)}
    se lisait de travers. On ne centre que sur cet ecran — .aide-champ est
    partagee et reste alignee a gauche partout ailleurs. */
 :where(body.p-retrouver) #codeFormat{text-align:center}
-:where(body.p-retrouver) .principal{width:100%;min-height:52px;border:none;border-radius:var(--rayon-pilule);background:var(--univers);color:var(--blanc);font-family:var(--font-corps);font-weight:700;font-size:var(--t-body);cursor:pointer;margin-top:var(--air-i3)}
+:where(body.p-retrouver) .principal{width:100%;min-height:52px;border:none;border-radius:var(--rayon-bouton);background:var(--univers);color:var(--blanc);font-family:var(--font-corps);font-weight:700;font-size:var(--t-body);cursor:pointer;margin-top:var(--air-i3)}
 :where(body.p-retrouver) .principal[disabled]{opacity:.35;cursor:not-allowed}
-:where(body.p-retrouver) .secondaire{width:100%;min-height:var(--cible-min);display:flex;align-items:center;justify-content:center;text-decoration:none;border:2px solid var(--gris-ilot);border-radius:var(--rayon-pilule);background:transparent;color:var(--encre-discrete);font-family:var(--font-corps);font-weight:700;font-size:var(--t-sm);cursor:pointer;margin-top:var(--air-i2)}
+:where(body.p-retrouver) .secondaire{width:100%;min-height:var(--cible-min);display:flex;align-items:center;justify-content:center;text-decoration:none;border:2px solid var(--gris-ilot);border-radius:var(--rayon-bouton);background:transparent;color:var(--encre-discrete);font-family:var(--font-corps);font-weight:700;font-size:var(--t-sm);cursor:pointer;margin-top:var(--air-i2)}
 :where(body.p-retrouver) .danger{border-color:var(--rouge-e2);color:var(--rouge-e2)}
 :where(body.p-retrouver) .danger.arme{background:var(--roots-rouge);color:var(--blanc);border-color:var(--rouge-e2)}
 :where(body.p-retrouver) .erreur{margin-top:var(--air-i2)}
@@ -1485,11 +1485,11 @@ html:where(:has(body.p-accueil)){background:var(--vert-nuit)}
 :where(body.p-paiement) .canal .canal-dit{margin:0;font-size:var(--t-sm);line-height:var(--lh-14);color:var(--encre)}
 :where(body.p-paiement) .canal .adresse{display:block;margin-top:var(--air-i1);font-weight:var(--w-bold);overflow-wrap:anywhere}
 :where(body.p-paiement) .canal .consent{text-align:left;margin:var(--air-i3) 0 0;color:var(--encre)}
-:where(body.p-paiement) .canal-bouton{width:100%;min-height:var(--cible-min);margin-top:var(--air-i3);border:2px solid var(--vert-e2);border-radius:var(--rayon-pilule);background:var(--blanc);color:var(--vert-e2);font-family:var(--font-corps);font-weight:var(--w-bold);font-size:var(--t-body);line-height:var(--lh-16);padding:var(--esp-3) var(--esp-4);cursor:pointer}
+:where(body.p-paiement) .canal-bouton{width:100%;min-height:var(--cible-min);margin-top:var(--air-i3);border:2px solid var(--vert-e2);border-radius:var(--rayon-bouton);background:var(--blanc);color:var(--vert-e2);font-family:var(--font-corps);font-weight:var(--w-bold);font-size:var(--t-body);line-height:var(--lh-16);padding:var(--esp-3) var(--esp-4);cursor:pointer}
 :where(body.p-paiement) .canal-bouton[disabled]{opacity:.35;cursor:not-allowed}
 :where(body.p-paiement) .canal-issue{margin:var(--air-i3) 0 0;font-size:var(--t-sm);line-height:var(--lh-14);color:var(--encre)}
 /* Un seul bouton plein par ecran (DS 3.1) ; le secondaire est un lien. */
-:where(body.p-paiement, body.p-payer) .principal{width:100%;min-height:var(--cible-min);border:none;border-radius:var(--rayon-pilule);background:var(--vert-e2);color:var(--encre-bouton);font-family:var(--font-corps);font-weight:var(--w-bold);font-size:var(--t-body);line-height:var(--lh-16);padding:var(--esp-3) var(--esp-6);cursor:pointer}
+:where(body.p-paiement, body.p-payer) .principal{width:100%;min-height:var(--cible-min);border:none;border-radius:var(--rayon-bouton);background:var(--vert-e2);color:var(--encre-bouton);font-family:var(--font-corps);font-weight:var(--w-bold);font-size:var(--t-body);line-height:var(--lh-16);padding:var(--esp-3) var(--esp-6);cursor:pointer}
 :where(body.p-paiement, body.p-payer) .principal[disabled]{opacity:.35;cursor:not-allowed}
 :where(body.p-paiement, body.p-payer) .lien-second{display:inline-block;margin-top:var(--air-i3);color:var(--encre);font-size:var(--t-sm);line-height:var(--lh-14);font-weight:var(--w-bold)}
 
@@ -1567,7 +1567,7 @@ html:where(:has(body.p-accueil)){background:var(--vert-nuit)}
 :where(body.p-facture) .lien-verif{display:inline-flex;align-items:center;min-height:var(--cible-min);margin-top:var(--air-i1);color:var(--encre);font-size:var(--t-sm);line-height:var(--lh-14);font-weight:var(--w-bold)}
 :where(body.p-facture) .erreur{margin:0 0 var(--air-i3)}
 :where(body.p-facture) a.consent-lien{display:flex;justify-content:center;align-items:center;min-height:var(--cible-min)}
-:where(body.p-facture) .principal{width:100%;min-height:var(--cible-min);border:none;border-radius:var(--rayon-pilule);background:var(--vert-e2);color:var(--encre-bouton);font-family:var(--font-corps);font-weight:var(--w-bold);font-size:var(--t-body);line-height:var(--lh-16);padding:var(--esp-3) var(--esp-6);cursor:pointer}
+:where(body.p-facture) .principal{width:100%;min-height:var(--cible-min);border:none;border-radius:var(--rayon-bouton);background:var(--vert-e2);color:var(--encre-bouton);font-family:var(--font-corps);font-weight:var(--w-bold);font-size:var(--t-body);line-height:var(--lh-16);padding:var(--esp-3) var(--esp-6);cursor:pointer}
 :where(body.p-facture) .principal[disabled]{opacity:.35;cursor:not-allowed}
 :where(body.p-facture) .lien-second{display:inline-flex;align-items:center;min-height:var(--cible-min);margin-top:var(--air-i2);color:var(--encre);font-size:var(--t-sm);line-height:var(--lh-14);font-weight:var(--w-bold)}
 @media print{
