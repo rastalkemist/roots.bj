@@ -800,12 +800,12 @@
             font-family: var(--font-corps); color: var(--encre); }
 .module-a.actif { border-color: var(--vert-e2); background: var(--module-actif); }
 
-.chip { background: var(--creme); border: 2px solid transparent;
+.jeton-choix { background: var(--creme); border: 2px solid transparent;
         border-radius: var(--rayon-pilule); padding: 9px 15px;
         font-family: var(--font-corps); font-size: var(--t-sm);
         color: var(--encre);
         cursor: pointer; min-height: var(--cible-min); }
-.chip.actif { border-color: var(--terre-e3); background: var(--puce-active); }
+.jeton-choix.actif { border-color: var(--terre-e3); background: var(--puce-active); }
 
 .champ-saisie {
   background: var(--creme); border: 1.5px solid transparent;
@@ -1547,7 +1547,7 @@ html.au-clavier .controle-choix input:focus-visible {
      et descend sur la rampe neutre. Un bouton de console qui virerait au vert
      au survol changerait de dialecte sous le doigt. */
   .btn-b:hover { background: var(--neutre-e4); }
-  .chip:hover { background: var(--terre-e6); }
+  .jeton-choix:hover { background: var(--terre-e6); }
   .module-a:hover { background: var(--univers-e5); }
   .puce-filtre:hover { background: var(--univers-e5); }
   .tuile:hover { --tuile-fond: var(--univers-e3); }
@@ -1557,7 +1557,7 @@ html.au-clavier .controle-choix input:focus-visible {
 }
 .btn-b:active { background: var(--noir);
                 box-shadow: inset 0 0 0 var(--foyer-lisere) var(--neutre-e4); }
-.chip:active { background: var(--terre-e4); }
+.jeton-choix:active { background: var(--terre-e4); }
 .module-a:active, .puce-filtre:active { background: var(--univers-e4); }
 /* Le dialecte B est plat : il ne s'enfonce pas par une ombre, il descend d'un
    cran et prend un lisere interieur. */
@@ -1567,7 +1567,7 @@ html.au-clavier .controle-choix input:focus-visible {
 /* L'ETEINT — un aplat nomme, la meme image partout, mesuree une fois.
    ⚠ Un element eteint est exempte du plancher de contraste par SC 1.4.3 ;
    celui-ci le tient quand meme, a 4,94. */
-:where(.pastille-flottante, .chip, .module-a, .btn-b,
+:where(.pastille-flottante, .jeton-choix, .module-a, .btn-b,
        .puce-filtre, .tuile, .compteur-gros button, .pave-num button):disabled,
 :where(.tuile, .btn-b)[disabled] {
   background: var(--eteint-fond) !important;

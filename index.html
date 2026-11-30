@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-zq8VBJJwdYBKfEemUSbHzbOJ8W43mw9ygKAfrEr3tzU=' 'sha256-CiCpWtczroGTN87/Jca3XwIeXMTQDJ8AQw6Ozg/TbFs=' 'sha256-Pj9ou4kA1BBhHCBaZXUy6cbQi/9XylHhny7c9OKLzCw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://xrqorebcgnixcbqqeoll.supabase.co; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-zq8VBJJwdYBKfEemUSbHzbOJ8W43mw9ygKAfrEr3tzU=' 'sha256-CiCpWtczroGTN87/Jca3XwIeXMTQDJ8AQw6Ozg/TbFs=' 'sha256-JknRG1HH4tI57NtWc2/nRK8/gIQHAulZvy3pkEzsR9k='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://xrqorebcgnixcbqqeoll.supabase.co; manifest-src 'self'">
 <title>Roots Bénin - Terre-Mère, terre du futur</title>
 <meta name="description" content="Terre-Mère, terre du futur">
 <link rel="canonical" href="https://roots.bj/">
@@ -47,7 +47,7 @@
         <span class="mot" id="motMode">Mi</span>
         <span class="reste">
           <span class="sub">(solo)</span>
-          <span class="switch" id="switchMode" aria-label="Basculer Mi / NU" data-al-chrome="mode"><span class="knob"></span></span>
+          <span class="bascule" id="switchMode" aria-label="Basculer Mi / NU" data-al-chrome="mode"><span class="knob"></span></span>
           <span class="sub">(social)</span>
           <span class="nu">NU</span>
         </span>
@@ -312,7 +312,7 @@
           <div class="rangee-chips" id="chipsCreneaux"></div></div>
         <div class="groupe col-personnes groupe-personnes" style="display:none">
           <span class="etiquette" data-t="etPersonnes">Combien serez-vous ?</span>
-          <div class="stepper">
+          <div class="pas-a-pas">
             <button type="button" class="personnes-moins" aria-label="Moins" data-al-chrome="moins"><svg class="i"><use href="#i-minus"/></svg></button>
             <span class="personnes-valeur">1</span>
             <button type="button" class="personnes-plus" aria-label="Plus" data-al-chrome="plus"><svg class="i"><use href="#i-plus"/></svg></button>
@@ -366,10 +366,10 @@
     <div id="vueEvt">
       <div class="groupe"><span class="etiquette" id="etNature" data-t="etNature">Quelle occasion ?</span>
         <div class="rangee-chips" role="group" aria-labelledby="etNature">
-          <button type="button" class="chip actif" data-nature="evenement" data-t="natEvenement">Événement privé</button>
-          <button type="button" class="chip" data-nature="soiree" data-t="natSoiree">Soirée / Chill</button>
-          <button type="button" class="chip" data-nature="atelier" data-t="natAtelier">Atelier art / artisanat</button>
-          <button type="button" class="chip" data-nature="autre" data-t="natAutre">Autre</button>
+          <button type="button" class="jeton-choix actif" data-nature="evenement" data-t="natEvenement">Événement privé</button>
+          <button type="button" class="jeton-choix" data-nature="soiree" data-t="natSoiree">Soirée / Chill</button>
+          <button type="button" class="jeton-choix" data-nature="atelier" data-t="natAtelier">Atelier art / artisanat</button>
+          <button type="button" class="jeton-choix" data-nature="autre" data-t="natAutre">Autre</button>
         </div></div>
       <!-- Le recit vient tout de suite apres l'occasion. Facultatif, sauf sur
            « Autre » : ce choix ne dit rien par lui-meme, le message est alors
@@ -507,7 +507,7 @@
         <span class="etape-valeur" id="valQui" data-t="eQuiVide">Ajouter des voyageurs</span>
       </button>
       <div class="etape-corps rangee-qui" id="corpsQui" hidden>
-        <div class="stepper" role="group" aria-labelledby="etQui">
+        <div class="pas-a-pas" role="group" aria-labelledby="etQui">
           <button type="button" class="personnes-moins" aria-label="Moins" data-al-chrome="moins"><svg class="i"><use href="#i-minus"/></svg></button>
           <span class="personnes-valeur">1</span>
           <button type="button" class="personnes-plus" aria-label="Plus" data-al-chrome="plus"><svg class="i"><use href="#i-plus"/></svg></button>
@@ -614,7 +614,7 @@
   <div class="tete"><button class="fermer" id="fermerMenu" aria-label="Fermer" data-al-chrome="fermer"><svg class="i"><use href="#i-x"/></svg></button></div>
   <div id="sections"></div>
 </div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="avis" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function () {
@@ -2534,9 +2534,9 @@
     l.textContent = t()[cle];
   }
 
-  document.querySelectorAll('#ct-evenement .chip').forEach(function (c) {
+  document.querySelectorAll('#ct-evenement .jeton-choix').forEach(function (c) {
     c.addEventListener('click', function () {
-      document.querySelectorAll('#ct-evenement .chip').forEach(function (x) {
+      document.querySelectorAll('#ct-evenement .jeton-choix').forEach(function (x) {
         x.classList.toggle('actif', x === c);
       });
       evt.nature = c.dataset.nature;
@@ -2724,7 +2724,7 @@
     liste.forEach(function (c) {
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'chip' + (resa.creneau === c ? ' actif' : '');
+      b.className = 'jeton-choix' + (resa.creneau === c ? ' actif' : '');
       b.setAttribute('aria-pressed', resa.creneau === c ? 'true' : 'false');
       /* La pastille porte le creneau, pas son prix : a trois par ligne elle
          reste lisible, et le total s'affiche des qu'un creneau est choisi. */
@@ -3094,7 +3094,7 @@
     ['sur_place', 'emporter'].forEach(function (s) {
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'chip' + (cmd.service === s ? ' actif' : '');
+      b.className = 'jeton-choix' + (cmd.service === s ? ' actif' : '');
       b.setAttribute('aria-pressed', cmd.service === s ? 'true' : 'false');
       b.textContent = t()[s];
       b.addEventListener('click', function () { cmd.service = s; dessinerService(); });
