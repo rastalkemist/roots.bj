@@ -1644,6 +1644,7 @@ html:where(:has(body.p-accueil)){background:var(--vert-nuit)}
 :where(body.p-caisse) .total-lecture{display:flex;align-items:baseline;justify-content:space-between;gap:var(--esp-3);margin-top:var(--air-i4);padding:var(--esp-4);background:var(--gris-aplat)}
 :where(body.p-caisse) .total-lecture .somme{font-family:var(--font-chiffres);font-size:var(--t-h1);line-height:var(--lh-38);font-variant-numeric:tabular-nums;font-weight:var(--w-bold)}
 :where(body.p-caisse) .du{padding:var(--esp-6) var(--esp-4);background:var(--noir);color:var(--blanc);text-align:center}
+:where(body.p-caisse) .du .etiquette{color:var(--neutre-e6)}
 :where(body.p-caisse) .du .somme{display:block;font-family:var(--font-chiffres);font-size:var(--t-display);line-height:var(--lh-68);font-variant-numeric:tabular-nums;font-weight:var(--w-bold)}
 /* La monnaie a rendre s'affiche COUPURE PAR COUPURE : c'est le geste qu'on
    retire a l'operateur, et la premiere cause d'ecart honnete. */

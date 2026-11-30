@@ -998,13 +998,6 @@
 
 .carte-b { background: var(--blanc); border: 2px solid var(--noir);
            border-radius: var(--rayon-equipe); padding: var(--esp-4); }
-.btn-b {
-  background: var(--noir); color: var(--blanc);
-  border: none; border-radius: var(--rayon-equipe);
-  padding: var(--esp-4) var(--esp-6); font-family: var(--font-corps);
-  font-weight: 700; font-size: var(--t-body); min-height: var(--cible-min);
-  cursor: pointer; transition: none;
-}
 
 /* 7.3 LA PASTILLE DE STATUT — la seule façon d'afficher un statut, dans les
    DEUX dialectes. Ronde : c'est la forme du dialecte A, empruntée exprès.
@@ -1267,30 +1260,7 @@ body[data-surface="ambiante"] {
   --ecran-gouttiere: var(--esp-2);
 }
 
-/* 9.1 CHAMP DE SAISIE — DIALECTE B. Franc, plat, rayon nul.
-   ⚠ Le corps ne descend pas sous 16 : sous ce seuil Safari iOS agrandit la page à
-   l'entrée dans le champ, et l'autre correctif — `maximum-scale=1` — viole
-   SC 1.4.4 (AA). 16 est le seul correctif accessible. */
-.champ-b {
-  width: 100%; min-height: var(--cible-min);
-  padding: var(--esp-2) var(--esp-3);
-  background: var(--blanc); color: var(--encre);
-  border: var(--limite-ep-b) solid var(--noir);   /* 16,81 — franc, dialecte B */
-  border-radius: var(--rayon-equipe);
-  font-family: var(--font-corps); font-size: var(--t-16);
-  transition: border-color var(--mvt-etat) var(--courbe-etat);
-}
-.champ-b::placeholder { color: var(--gris-500); }   /* 6,45 — lisible, pas décoratif */
-.champ-b:disabled { background: var(--gris-ilot); color: var(--gris-500); cursor: not-allowed; }
-.champ-b.faux { border-color: var(--rouge-e2); }
-.zone-texte-b { min-height: calc(var(--cible-min) * 2); resize: vertical; }
 
-/* 9.2 BARRE DE RECHERCHE — DIALECTE B.
-   ⚠ CE N'EST PAS UN COMPOSANT NEUF, et le déclarer tel serait une faute : c'est
-   un champ B, une icône et un bouton d'effacement. Une classe de disposition
-   suffit ; inventer un composant ici multiplierait les états à tenir. */
-.recherche-b { display: flex; align-items: stretch; gap: var(--tuile-gouttiere); }
-.recherche-b .champ-b { flex: 1; }
 
 /* 9.3 TABLEAU — DIALECTE B.
    Aucune norme ne régit la densité. Deux critères s'appliquent quand même :
@@ -1543,10 +1513,6 @@ html.au-clavier .controle-choix input:focus-visible {
   .pastille-flottante:hover {
     background: var(--univers-e3);
   }
-  /* Le dialecte B ne quitte pas sa famille : son aplat est neutre, il monte
-     et descend sur la rampe neutre. Un bouton de console qui virerait au vert
-     au survol changerait de dialecte sous le doigt. */
-  .btn-b:hover { background: var(--neutre-e4); }
   .jeton-choix:hover { background: var(--terre-e6); }
   .module-a:hover { background: var(--univers-e5); }
   .puce-filtre:hover { background: var(--univers-e5); }
@@ -1555,8 +1521,6 @@ html.au-clavier .controle-choix input:focus-visible {
 .pastille-flottante:active {
   background: var(--univers-e1);
 }
-.btn-b:active { background: var(--noir);
-                box-shadow: inset 0 0 0 var(--foyer-lisere) var(--neutre-e4); }
 .jeton-choix:active { background: var(--terre-e4); }
 .module-a:active, .puce-filtre:active { background: var(--univers-e4); }
 /* Le dialecte B est plat : il ne s'enfonce pas par une ombre, il descend d'un
@@ -1567,9 +1531,9 @@ html.au-clavier .controle-choix input:focus-visible {
 /* L'ETEINT — un aplat nomme, la meme image partout, mesuree une fois.
    ⚠ Un element eteint est exempte du plancher de contraste par SC 1.4.3 ;
    celui-ci le tient quand meme, a 4,94. */
-:where(.pastille-flottante, .jeton-choix, .module-a, .btn-b,
+:where(.pastille-flottante, .jeton-choix, .module-a,
        .puce-filtre, .tuile, .compteur-gros button, .pave-num button):disabled,
-:where(.tuile, .btn-b)[disabled] {
+:where(.tuile)[disabled] {
   background: var(--eteint-fond) !important;
   color: var(--eteint-encre) !important;
   border-color: var(--eteint-fond) !important;
