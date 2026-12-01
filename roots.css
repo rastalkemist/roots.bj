@@ -2282,3 +2282,43 @@ body.p-site #sections .pied-politique{border-top:none;margin-top:0;padding-top:v
    portent ce meme repli : une surface qui ne la publie pas rend l'etat de
    depart, jamais un vide. */
 :root{--part-rouge:0}
+/* ======================================================================== ECRAN — bons de marche (public equipe) ==========================
+   La forme vient de Bootstrap ; ces regles ne posent que la disposition de
+   l'ecran et sa barre. */
+:where(body.p-bons){background:var(--blanc-casse);color:var(--encre);font-family:var(--font-corps)}
+:where(body.p-bons) .barre-bons{background:var(--noir);color:var(--blanc);padding:var(--esp-3) 0}
+:where(body.p-bons) .barre-bons .poste{font-size:var(--t-16);font-weight:var(--w-bold);letter-spacing:.06em;text-transform:uppercase}
+:where(body.p-bons) .barre-bons .btn-link{color:var(--blanc);padding:0 var(--esp-2);min-height:var(--cible-min)}
+:where(body.p-bons) main{padding-bottom:var(--esp-8)}
+:where(body.p-bons) h1{font-weight:var(--w-bold);margin:var(--air-i4) 0 var(--air-i3)}
+:where(body.p-bons) h2{font-weight:var(--w-bold);margin:var(--air-i4) 0 var(--air-i3)}
+:where(body.p-bons) .aide{font-size:var(--t-14);line-height:var(--lh-14);color:var(--gris-500);margin:0 0 var(--air-i3)}
+:where(body.p-bons) .duo{display:grid;grid-template-columns:1fr 1fr;gap:var(--esp-3)}
+:where(body.p-bons) .catalogue{display:grid;grid-template-columns:1fr;gap:var(--tuile-gouttiere);margin-top:var(--air-i3)}
+@media(min-width:641px){:where(body.p-bons) .catalogue{grid-template-columns:repeat(2,1fr)}}
+:where(body.p-bons) .catalogue .famille{grid-column:1/-1;margin:var(--air-i3) 0 0}
+:where(body.p-bons) .catalogue .article{display:flex;justify-content:space-between;align-items:center;gap:var(--esp-2);text-align:left}
+:where(body.p-bons) .catalogue .unite{font-weight:var(--w-regular);color:inherit}
+:where(body.p-bons) .ligne-bon{border-top:var(--limite-ep-b) solid var(--noir);padding:var(--esp-3) 0;margin-top:var(--air-i3)}
+:where(body.p-bons) .ligne-bon .tete{display:flex;justify-content:space-between;align-items:center;gap:var(--esp-2);font-weight:var(--w-bold)}
+:where(body.p-bons) .pied-bon{position:sticky;bottom:0;background:var(--blanc-casse);border-top:var(--limite-ep-b) solid var(--noir);padding:var(--esp-3) 0;margin-top:var(--air-i4)}
+:where(body.p-bons) .somme{display:flex;justify-content:space-between;align-items:baseline;gap:var(--esp-3)}
+:where(body.p-bons) .somme output{font-family:var(--font-chiffres);font-size:var(--t-h2);font-weight:var(--w-bold);font-variant-numeric:tabular-nums}
+:where(body.p-bons) .grand{font-family:var(--font-chiffres);font-size:var(--t-display);line-height:var(--lh-68);font-weight:var(--w-bold);margin:0 0 var(--air-i3)}
+:where(body.p-bons) .message-bon{white-space:pre-wrap;font-family:var(--font-corps);font-size:var(--t-16);background:var(--blanc);padding:var(--esp-3);margin:var(--air-i3) 0}
+:where(body.p-bons) #fait{padding-top:var(--air-i4)}
+/* Paiement mobile : le reseau, le numero, l'envoi. */
+:where(body.p-payer) .reseaux{border:0;margin:0 0 var(--air-i3);padding:0;text-align:left}
+:where(body.p-payer) .etiquette{text-align:left}
+:where(body.p-payer) .choix-reseau{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--esp-2)}
+:where(body.p-payer) .reseau{min-height:var(--cible-min);border:2px solid var(--neutre-e4);border-radius:var(--rayon-bouton);background:var(--blanc);color:var(--encre);font-family:var(--font-corps);font-weight:var(--w-bold);font-size:var(--t-body);cursor:pointer}
+:where(body.p-payer) .reseau[aria-pressed="true"]{border-color:var(--vert-e2);background:var(--vert-e2);color:var(--blanc)}
+:where(body.p-payer) .champ-tel{display:flex;align-items:stretch;border:2px solid var(--neutre-e4);border-radius:var(--rayon-champ);background:var(--blanc);overflow:hidden}
+:where(body.p-payer) .champ-tel:focus-within{border-color:var(--vert-e2)}
+:where(body.p-payer) .indicatif{display:flex;align-items:center;padding:0 var(--esp-3);background:var(--gris-ilot);color:var(--encre);font-weight:var(--w-bold);font-size:var(--t-16)}
+:where(body.p-payer) .champ-tel input{flex:1;min-width:0;min-height:var(--cible-min);border:0;padding:0 var(--esp-3);font-family:var(--font-corps);font-size:var(--t-16);color:var(--encre);background:transparent;outline:none;letter-spacing:.04em}
+:where(body.p-payer) .aide-champ{text-align:left;font-size:var(--t-14);line-height:var(--lh-14);color:var(--gris-500);margin:var(--air-i1) 0 0}
+:where(body.p-payer) .erreur{text-align:left;color:var(--rouge-e3);font-weight:var(--w-bold);margin:var(--air-i2) 0 0}
+:where(body.p-payer) .principal{width:100%;min-height:52px;border:none;border-radius:var(--rayon-bouton);background:var(--vert-e2);color:var(--blanc);font-family:var(--font-corps);font-weight:var(--w-bold);font-size:var(--t-body);cursor:pointer;margin-top:var(--air-i3)}
+:where(body.p-payer) .principal[disabled]{opacity:.35;cursor:not-allowed}
+:where(body.p-payer) button.lien-second{border:0;background:none;font:inherit;cursor:pointer;text-decoration:underline;margin-top:var(--air-i2)}
