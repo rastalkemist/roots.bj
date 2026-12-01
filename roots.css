@@ -1579,7 +1579,12 @@ html:where(:has(body.p-accueil)){background:var(--vert-nuit)}
   :where(body.p-facture) .lien-verif{display:none}
   :where(body.p-facture) .scene{max-width:none;width:100%;padding:0}
   :where(body.p-facture) .panneau{box-shadow:none;border-radius:0;padding:0}
+  :where(body.p-facture) .sep-doc{break-after:avoid}
+  :where(body.p-facture) .securite-doc{break-inside:avoid;break-before:avoid}
 }
+/* La facture s'imprime sur A4, quel que soit le format par defaut de
+   l'appareil ; une marge courte garde la piece sur une seule page. */
+@page{size:A4;margin:10mm}
 
 /* ======================================================================== LA BANDE — un seul mecanisme de largeur, trois tailles d'ecran ========================================================================
    Ce qui manquait, et dont l'absence forcait a improviser une largeur par
