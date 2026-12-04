@@ -305,7 +305,7 @@ html{overflow-x:hidden;overflow-x:clip}
    doit a son texte, pas a son remplissage. */
 @media(max-height:599px){.g-appel{padding-block:var(--air-i3)}}
 
-.bloc,:where(body.p-roam) .bloc-sejour,:where(body.p-roam) .rubrique{padding-inline:var(--marge)}
+.bloc,:where(body.p-benin) .bloc-sejour,:where(body.p-benin) .rubrique{padding-inline:var(--marge)}
 /* Deux garanties, une seule raison : la part ne se reconduit qu'UNE fois.
    Un bloc dans un bloc ne se repadde pas — deux applications mangeraient la
    moitie de la piste, trois la totalite. Un bloc DANS UNE FEUILLE non plus :
@@ -893,49 +893,49 @@ html.page-figee,body.page-figee{overflow:hidden}
    la teinte d'un autre univers mentirait sur l'ecran qu'elle sert. Toute
    couleur d'une piece qui voyage entre univers se declare en jeton d'univers,
    jamais en valeur figee. */
-:where(body.p-space){--plein-appui-fond:var(--univers);--plein-appui-encre:var(--encre-bouton)}
-:where(body.p-roam){--univers:var(--rouge-e2);--univers-rgb:var(--rouge-e2-rgb);--encre:var(--roots-noir);--univers-e1:var(--rouge-e1);--univers-e1-rgb:var(--rouge-e1-rgb);--univers-e3:var(--rouge-e3);--univers-e3-rgb:var(--rouge-e3-rgb);--univers-e4:var(--rouge-e4);--univers-e5:var(--rouge-e5);--ombre-teinte:var(--rouge-e1-rgb);--encre-ll-h1:var(--encre);--encre-ll-h3:var(--encre);--encre-ll-h5:var(--encre);--encre-ll-h2:var(--univers-e3);--encre-ll-h4:var(--univers-e3);--encre-ll-h6:var(--univers-e3);--encre-ll-chapo:var(--univers-e3)}
-:where(body.p-roam) .entete-sejour{background:var(--univers);border-radius:var(--rayon-carte);padding:var(--esp-6);margin:0 0 var(--air-i4);text-align:left}
-:where(body.p-roam) .entete-sejour h1{margin:0 0 var(--air-i2);color:var(--blanc)}
-:where(body.p-roam) .entete-sejour .sous-titre{margin:0;color:var(--blanc);font-size:var(--t-sm);line-height:var(--lh-14)}
-:where(body.p-roam) .bloc-sejour{margin:0 0 var(--air-i4)}
-:where(body.p-roam) .bloc-sejour > .etiquette{display:block;margin-bottom:var(--air-i2);font-weight:700;color:var(--encre-discrete);font-size:var(--t-sm)}
+:where(body.p-manajam){--plein-appui-fond:var(--univers);--plein-appui-encre:var(--encre-bouton)}
+:where(body.p-benin){--univers:var(--rouge-e2);--univers-rgb:var(--rouge-e2-rgb);--encre:var(--roots-noir);--univers-e1:var(--rouge-e1);--univers-e1-rgb:var(--rouge-e1-rgb);--univers-e3:var(--rouge-e3);--univers-e3-rgb:var(--rouge-e3-rgb);--univers-e4:var(--rouge-e4);--univers-e5:var(--rouge-e5);--ombre-teinte:var(--rouge-e1-rgb);--encre-ll-h1:var(--encre);--encre-ll-h3:var(--encre);--encre-ll-h5:var(--encre);--encre-ll-h2:var(--univers-e3);--encre-ll-h4:var(--univers-e3);--encre-ll-h6:var(--univers-e3);--encre-ll-chapo:var(--univers-e3)}
+:where(body.p-benin) .entete-sejour{background:var(--univers);border-radius:var(--rayon-carte);padding:var(--esp-6);margin:0 0 var(--air-i4);text-align:left}
+:where(body.p-benin) .entete-sejour h1{margin:0 0 var(--air-i2);color:var(--blanc)}
+:where(body.p-benin) .entete-sejour .sous-titre{margin:0;color:var(--blanc);font-size:var(--t-sm);line-height:var(--lh-14)}
+:where(body.p-benin) .bloc-sejour{margin:0 0 var(--air-i4)}
+:where(body.p-benin) .bloc-sejour > .etiquette{display:block;margin-bottom:var(--air-i2);font-weight:700;color:var(--encre-discrete);font-size:var(--t-sm)}
 /* Les lieux de la flotte. Un lieu ouvert est un lien qui mene au geste ; un
    lieu a venir est une carte muette, sans etat interactif — un statut n'est
    pas une action. Le blanc pur les detache du sol blanc casse. */
-:where(body.p-roam) .cartes-lieux{display:grid;gap:var(--esp-3)}
-:where(body.p-roam) .carte-lieu{display:block;background:var(--blanc);border:1.5px solid var(--gris-ilot);border-radius:var(--rayon-carte);padding:var(--esp-4);color:var(--encre);text-decoration:none}
-:where(body.p-roam) .carte-lieu .tete{display:flex;justify-content:space-between;align-items:baseline;gap:var(--esp-3);flex-wrap:wrap}
-:where(body.p-roam) .carte-lieu .nom{font-size:var(--t-body);line-height:var(--lh-16);font-weight:700}
-:where(body.p-roam) .carte-lieu .ou{font-size:var(--t-sm);line-height:var(--lh-14);color:var(--encre-discrete)}
-:where(body.p-roam) .carte-lieu .dit{display:block;margin-top:var(--air-i2);font-size:var(--t-sm);line-height:var(--lh-14);color:var(--encre-discrete)}
-:where(body.p-roam) .carte-lieu .geste{display:inline-flex;align-items:center;min-height:var(--cible-min);margin-top:var(--air-i1);font-size:var(--t-sm);line-height:var(--lh-14);font-weight:700;color:var(--univers)}
-:where(body.p-roam) .carte-lieu.ouverte{border-color:var(--univers)}
-:where(body.p-roam) .carte-lieu .avenir{display:block;margin-top:var(--air-i2);font-size:var(--t-note);line-height:var(--lh-12);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--encre-discrete)}
-:where(body.p-roam) .cartes-logement{display:grid;gap:var(--esp-3)}
-:where(body.p-roam) .carte-logement{display:block;width:100%;text-align:left;background:var(--gris-ilot);border:1.5px solid var(--limite-controle);border-radius:var(--rayon-carte);padding:var(--esp-4);cursor:pointer;font-family:var(--font-corps);color:var(--encre);min-height:var(--cible-min)}
-:where(body.p-roam) .carte-logement .nom{display:block;font-size:var(--t-body);line-height:var(--lh-16);font-weight:700}
-:where(body.p-roam) .carte-logement .infos{display:flex;justify-content:space-between;gap:var(--esp-3);margin-top:var(--air-i1)}
-:where(body.p-roam) .carte-logement .cap{font-size:var(--t-sm);line-height:var(--lh-14);color:var(--encre-discrete)}
-:where(body.p-roam) .carte-logement .nuitee{font-size:var(--t-sm);line-height:var(--lh-14);color:var(--encre);font-family:var(--font-chiffres)}
-:where(body.p-roam) .carte-logement.choisi{background:rgba(var(--univers-rgb), .07);border-color:var(--univers)}
+:where(body.p-benin) .cartes-lieux{display:grid;gap:var(--esp-3)}
+:where(body.p-benin) .carte-lieu{display:block;background:var(--blanc);border:1.5px solid var(--gris-ilot);border-radius:var(--rayon-carte);padding:var(--esp-4);color:var(--encre);text-decoration:none}
+:where(body.p-benin) .carte-lieu .tete{display:flex;justify-content:space-between;align-items:baseline;gap:var(--esp-3);flex-wrap:wrap}
+:where(body.p-benin) .carte-lieu .nom{font-size:var(--t-body);line-height:var(--lh-16);font-weight:700}
+:where(body.p-benin) .carte-lieu .ou{font-size:var(--t-sm);line-height:var(--lh-14);color:var(--encre-discrete)}
+:where(body.p-benin) .carte-lieu .dit{display:block;margin-top:var(--air-i2);font-size:var(--t-sm);line-height:var(--lh-14);color:var(--encre-discrete)}
+:where(body.p-benin) .carte-lieu .geste{display:inline-flex;align-items:center;min-height:var(--cible-min);margin-top:var(--air-i1);font-size:var(--t-sm);line-height:var(--lh-14);font-weight:700;color:var(--univers)}
+:where(body.p-benin) .carte-lieu.ouverte{border-color:var(--univers)}
+:where(body.p-benin) .carte-lieu .avenir{display:block;margin-top:var(--air-i2);font-size:var(--t-note);line-height:var(--lh-12);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--encre-discrete)}
+:where(body.p-benin) .cartes-logement{display:grid;gap:var(--esp-3)}
+:where(body.p-benin) .carte-logement{display:block;width:100%;text-align:left;background:var(--gris-ilot);border:1.5px solid var(--limite-controle);border-radius:var(--rayon-carte);padding:var(--esp-4);cursor:pointer;font-family:var(--font-corps);color:var(--encre);min-height:var(--cible-min)}
+:where(body.p-benin) .carte-logement .nom{display:block;font-size:var(--t-body);line-height:var(--lh-16);font-weight:700}
+:where(body.p-benin) .carte-logement .infos{display:flex;justify-content:space-between;gap:var(--esp-3);margin-top:var(--air-i1)}
+:where(body.p-benin) .carte-logement .cap{font-size:var(--t-sm);line-height:var(--lh-14);color:var(--encre-discrete)}
+:where(body.p-benin) .carte-logement .nuitee{font-size:var(--t-sm);line-height:var(--lh-14);color:var(--encre);font-family:var(--font-chiffres)}
+:where(body.p-benin) .carte-logement.choisi{background:rgba(var(--univers-rgb), .07);border-color:var(--univers)}
 /* Une colonne de grille a pour largeur minimale celle de son contenu : deux
    colonnes en `1fr` ne se partagent donc PAS toujours la place, elles la
    depassent des que le contenu ne rentre pas, et la page defile a
    l'horizontale. `minmax(0, 1fr)` rend la colonne compressible. */
-:where(body.p-roam) .rangee-dates{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--esp-3)}
-:where(body.p-roam) .ligne-nuits{margin:var(--air-i2) 0 0;font-size:var(--t-sm);line-height:var(--lh-14);font-weight:700;color:var(--univers)}
-:where(body.p-roam) .ligne-nuits:empty{display:none}
+:where(body.p-benin) .rangee-dates{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--esp-3)}
+:where(body.p-benin) .ligne-nuits{margin:var(--air-i2) 0 0;font-size:var(--t-sm);line-height:var(--lh-14);font-weight:700;color:var(--univers)}
+:where(body.p-benin) .ligne-nuits:empty{display:none}
 /* Le triptyque du prix : trois lignes, celle du jour en plus fort — c'est elle
    que le geste engage. Le total reste le premier mot : rien ne s'ajoute apres
    lui. Le montant s'ecrit en encre, jamais dans la couleur d'univers. */
-:where(body.p-roam) .recap-sejour{display:none;background:var(--blanc);border:1.5px solid var(--univers);border-radius:var(--rayon-carte);padding:var(--esp-4);margin:0 0 var(--air-i3)}
-:where(body.p-roam) .recap-sejour.visible{display:block}
-:where(body.p-roam) .recap-sejour .ligne{display:flex;justify-content:space-between;gap:var(--esp-3);font-size:var(--t-sm);line-height:var(--lh-14);color:var(--encre-discrete);padding:var(--esp-1) 0}
-:where(body.p-roam) .recap-sejour .ligne .montant{font-family:var(--font-chiffres);color:var(--encre)}
-:where(body.p-roam) .recap-sejour .ligne.forte{font-size:var(--t-body);line-height:var(--lh-16);font-weight:700;color:var(--encre)}
-:where(body.p-roam) .recap-sejour .ligne.forte .montant{font-size:var(--t-h3);line-height:var(--lh-chiffre);font-weight:700}
-:where(body.p-roam) .confirmation{background:var(--blanc);border-radius:var(--rayon-carte);box-shadow:var(--ombre-posee);padding:var(--esp-6);margin-top:var(--air-i4)}
+:where(body.p-benin) .recap-sejour{display:none;background:var(--blanc);border:1.5px solid var(--univers);border-radius:var(--rayon-carte);padding:var(--esp-4);margin:0 0 var(--air-i3)}
+:where(body.p-benin) .recap-sejour.visible{display:block}
+:where(body.p-benin) .recap-sejour .ligne{display:flex;justify-content:space-between;gap:var(--esp-3);font-size:var(--t-sm);line-height:var(--lh-14);color:var(--encre-discrete);padding:var(--esp-1) 0}
+:where(body.p-benin) .recap-sejour .ligne .montant{font-family:var(--font-chiffres);color:var(--encre)}
+:where(body.p-benin) .recap-sejour .ligne.forte{font-size:var(--t-body);line-height:var(--lh-16);font-weight:700;color:var(--encre)}
+:where(body.p-benin) .recap-sejour .ligne.forte .montant{font-size:var(--t-h3);line-height:var(--lh-chiffre);font-weight:700}
+:where(body.p-benin) .confirmation{background:var(--blanc);border-radius:var(--rayon-carte);box-shadow:var(--ombre-posee);padding:var(--esp-6);margin-top:var(--air-i4)}
 
 /* ══════════════ ECRAN — Mi Roam : hero, cartes de bien, numeros ══════════════
    Aucune valeur n'est ecrite ici : tout passe par un jeton. La reserve d'image
@@ -954,21 +954,21 @@ html.page-figee,body.page-figee{overflow:hidden}
    et ferait deborder la page a l'horizontale sur un ecran large. Le titre, la
    phrase et le geste, eux, restent dans la colonne. */
 
-:where(body.p-roam) .etiquette.sous{margin-top:var(--air-i4)}
-:where(body.p-roam) .cat.actif{border-color:var(--univers);background:var(--univers-selection);color:var(--univers)}
+:where(body.p-benin) .etiquette.sous{margin-top:var(--air-i4)}
+:where(body.p-benin) .cat.actif{border-color:var(--univers);background:var(--univers-selection);color:var(--univers)}
 
 /* La carte deborde du bord : c'est le seul signifiant qui survit a
    l'absence de barre de defilement. Une carte d'attente ne porte ni verbe ni
    chevron — elle n'est pas actionnable, et sa forme le dit. */
-:where(body.p-roam) .carte-bien{display:block;width:15rem;flex:0 0 auto;background:var(--blanc);border:var(--limite-ep) solid var(--limite-controle);border-radius:var(--rayon-carte);overflow:hidden;color:var(--encre);text-decoration:none}
-:where(body.p-roam) .carte-bien .vignette{display:block;aspect-ratio:4/3;background:var(--gris-ilot)}
-:where(body.p-roam) .carte-bien .vignette img{width:100%;height:100%;object-fit:cover;display:block}
-:where(body.p-roam) .carte-bien .vignette.reserve{display:flex;align-items:center;justify-content:center;background:var(--univers-e1);color:var(--creme)}
-:where(body.p-roam) .carte-bien .vignette.reserve .i-reserve{width:38%;height:38%;fill:currentColor}
-:where(body.p-roam) .carte-bien .tete{display:flex;flex-direction:column;gap:2px;padding:var(--esp-4) var(--esp-4) 0}
-:where(body.p-roam) .carte-bien .nom{font-size:var(--t-body);line-height:var(--lh-16);font-weight:700}
-:where(body.p-roam) .carte-bien .dit{display:block;padding:var(--air-i1) var(--esp-4) 0;font-size:var(--t-sm);line-height:var(--lh-14);color:var(--encre-discrete)}
-:where(body.p-roam) .carte-bien .avenir{display:block;padding:var(--air-i1) var(--esp-4) var(--esp-4);font-size:var(--t-note);line-height:var(--lh-12);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--encre-discrete)}
+:where(body.p-benin) .carte-bien{display:block;width:15rem;flex:0 0 auto;background:var(--blanc);border:var(--limite-ep) solid var(--limite-controle);border-radius:var(--rayon-carte);overflow:hidden;color:var(--encre);text-decoration:none}
+:where(body.p-benin) .carte-bien .vignette{display:block;aspect-ratio:4/3;background:var(--gris-ilot)}
+:where(body.p-benin) .carte-bien .vignette img{width:100%;height:100%;object-fit:cover;display:block}
+:where(body.p-benin) .carte-bien .vignette.reserve{display:flex;align-items:center;justify-content:center;background:var(--univers-e1);color:var(--creme)}
+:where(body.p-benin) .carte-bien .vignette.reserve .i-reserve{width:38%;height:38%;fill:currentColor}
+:where(body.p-benin) .carte-bien .tete{display:flex;flex-direction:column;gap:2px;padding:var(--esp-4) var(--esp-4) 0}
+:where(body.p-benin) .carte-bien .nom{font-size:var(--t-body);line-height:var(--lh-16);font-weight:700}
+:where(body.p-benin) .carte-bien .dit{display:block;padding:var(--air-i1) var(--esp-4) 0;font-size:var(--t-sm);line-height:var(--lh-14);color:var(--encre-discrete)}
+:where(body.p-benin) .carte-bien .avenir{display:block;padding:var(--air-i1) var(--esp-4) var(--esp-4);font-size:var(--t-note);line-height:var(--lh-12);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--encre-discrete)}
 
 /* Un fait pratique se lit comme une definition : son sujet, puis ce qu'il dit.
    Il se pose sur la surface CHAUDE — creme et encre pleine —, celle des blocs
@@ -976,39 +976,39 @@ html.page-figee,body.page-figee{overflow:hidden}
    fonctions : ce qu'on lit en preparant un voyage n'est pas ce qu'on compose
    dans l'urgence. Les deux grilles se rangent en colonnes des que la page en
    offre la place, sans qu'un nombre de colonnes soit ecrit. */
-:where(body.p-roam) .grille-infos{list-style:none;margin:0;padding:0;display:grid;gap:var(--esp-2);grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-:where(body.p-roam) .grille-infos li{padding:var(--esp-4);background:var(--creme);border-radius:var(--rayon-carte)}
-:where(body.p-roam) .info-quoi{display:block;font-size:var(--t-sm);line-height:var(--lh-14);font-weight:700;color:var(--encre)}
-:where(body.p-roam) .info-dit{display:block;margin-top:var(--air-i1);font-size:var(--t-sm);line-height:var(--lh-14);color:var(--encre)}
-:where(body.p-roam) .grille-numeros{list-style:none;margin:0;padding:0;display:grid;gap:var(--esp-2);grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-:where(body.p-roam) .grille-numeros li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:var(--esp-3);min-height:var(--cible-min);padding:var(--esp-2) var(--esp-3);background:var(--gris-ilot);border-radius:var(--rayon-carte)}
-:where(body.p-roam) .num-quoi{font-size:var(--t-sm);line-height:var(--lh-14)}
-:where(body.p-roam) .num-tel{font-family:var(--font-chiffres);font-size:var(--t-body);font-weight:700}
-:where(body.p-roam) .num-repli{font-family:var(--font-chiffres);font-size:var(--t-sm);color:var(--encre-discrete)}
-:where(body.p-roam) .note-source{margin:var(--air-i2) 0 0;font-size:var(--t-note);line-height:var(--lh-12);color:var(--encre-discrete)}
+:where(body.p-benin) .grille-infos{list-style:none;margin:0;padding:0;display:grid;gap:var(--esp-2);grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+:where(body.p-benin) .grille-infos li{padding:var(--esp-4);background:var(--creme);border-radius:var(--rayon-carte)}
+:where(body.p-benin) .info-quoi{display:block;font-size:var(--t-sm);line-height:var(--lh-14);font-weight:700;color:var(--encre)}
+:where(body.p-benin) .info-dit{display:block;margin-top:var(--air-i1);font-size:var(--t-sm);line-height:var(--lh-14);color:var(--encre)}
+:where(body.p-benin) .grille-numeros{list-style:none;margin:0;padding:0;display:grid;gap:var(--esp-2);grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+:where(body.p-benin) .grille-numeros li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:var(--esp-3);min-height:var(--cible-min);padding:var(--esp-2) var(--esp-3);background:var(--gris-ilot);border-radius:var(--rayon-carte)}
+:where(body.p-benin) .num-quoi{font-size:var(--t-sm);line-height:var(--lh-14)}
+:where(body.p-benin) .num-tel{font-family:var(--font-chiffres);font-size:var(--t-body);font-weight:700}
+:where(body.p-benin) .num-repli{font-family:var(--font-chiffres);font-size:var(--t-sm);color:var(--encre-discrete)}
+:where(body.p-benin) .note-source{margin:var(--air-i2) 0 0;font-size:var(--t-note);line-height:var(--lh-12);color:var(--encre-discrete)}
 
 /* La commande du film vit DANS la scene du hero, pas sur un fond plein ecran :
    sans taille propre elle tombe a 29 x 21. Elle reprend le plancher de 44. */
 
 /* ---- Titres de section et notes. Registre INTERFACE : h2 38, h3 28 sur le jeu
    grand. La note de section emprunte le barreau 12, comme toute description. */
-:where(body.p-roam) .bloc-sejour + .bloc-sejour .titre-section{margin-top:var(--air-i6)}
-:where(body.p-roam) .titre-sous{margin:var(--air-i4) 0 var(--air-i2)}
-:where(body.p-roam) .vide-rubrique{margin:0;padding:var(--esp-4);background:var(--gris-ilot);border-radius:var(--rayon-carte);font-size:var(--t-sm);line-height:var(--lh-14);color:var(--encre-discrete)}
+:where(body.p-benin) .bloc-sejour + .bloc-sejour .titre-section{margin-top:var(--air-i6)}
+:where(body.p-benin) .titre-sous{margin:var(--air-i4) 0 var(--air-i2)}
+:where(body.p-benin) .vide-rubrique{margin:0;padding:var(--esp-4);background:var(--gris-ilot);border-radius:var(--rayon-carte);font-size:var(--t-sm);line-height:var(--lh-14);color:var(--encre-discrete)}
 
 /* ---- Le bien en vedette. La scene sort de la colonne et prend toute la
    largeur ; le nom, la phrase et le geste restent dans la colonne. Les marges
    negatives valent la demi-difference entre la fenetre et la colonne : elles
    atteignent le bord sans employer 100vw, qui compte la barre de defilement et
    ferait deborder la page a l'horizontale. */
-:where(body.p-roam) .vedette{margin:0 0 var(--air-i4)}
+:where(body.p-benin) .vedette{margin:0 0 var(--air-i4)}
 /* La scene ne depasse pas la moitie haute de l'ecran, chrome compris : la
    contrainte posee pour le film d'ouverture vaut pour l'element qui le porte.
    La hauteur se prend sur la hauteur RENDUE du chrome, jamais sur la valeur
    ecrite ; `dvh` passe avant `vh`, la barre du navigateur se retractant au
    defilement. La scene est sa propre commande : l'appui bascule la lecture. */
-:where(body.p-roam) .vedette-scene{position:relative;overflow:hidden;background:var(--univers-e1);margin:0 calc(50% - 50vw) var(--air-i3);width:auto;height:calc(50vh - var(--entete-h-rendue, var(--entete-h)));height:calc(50dvh - var(--entete-h-rendue, var(--entete-h)))}
-:where(body.p-roam) .vedette-scene video{cursor:pointer}
+:where(body.p-benin) .vedette-scene{position:relative;overflow:hidden;background:var(--univers-e1);margin:0 calc(50% - 50vw) var(--air-i3);width:auto;height:calc(50vh - var(--entete-h-rendue, var(--entete-h)));height:calc(50dvh - var(--entete-h-rendue, var(--entete-h)))}
+:where(body.p-benin) .vedette-scene video{cursor:pointer}
 /* Sur un grand ecran, la scene cesse d'etre pleine largeur : elle prend la
    moitie de la page et le propos prend l'autre. Une scene pleine largeur y
    coute toute la hauteur visible pour une seule image, et repousse hors de
@@ -1016,19 +1016,19 @@ html.page-figee,body.page-figee{overflow:hidden}
    entrent avec elle. La scene tient la gauche : le regard part de l'image et
    finit sur le texte, ou se trouve le geste. */
 @media(min-width:641px){
-  :where(body.p-roam) .vedette{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--esp-6);align-items:center}
-  :where(body.p-roam) .vedette-scene{grid-row:1 / span 2;margin:0;width:auto;height:auto;aspect-ratio:4/3}
-  :where(body.p-roam) .vedette-tete{align-self:end;margin:0 0 var(--air-i2)}
-  :where(body.p-roam) .vedette-dit{align-self:start;margin:0}
+  :where(body.p-benin) .vedette{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--esp-6);align-items:center}
+  :where(body.p-benin) .vedette-scene{grid-row:1 / span 2;margin:0;width:auto;height:auto;aspect-ratio:4/3}
+  :where(body.p-benin) .vedette-tete{align-self:end;margin:0 0 var(--air-i2)}
+  :where(body.p-benin) .vedette-dit{align-self:start;margin:0}
 }
-:where(body.p-roam) .vedette-scene video{width:100%;height:100%;object-fit:cover;display:block;transition:opacity var(--mvt-apparition) var(--courbe-sortie)}
-:where(body.p-roam) .vedette-scene video.fondu-affiche{opacity:0}
-:where(body.p-roam) .vedette-scene .commande-video{position:absolute;right:var(--esp-3);bottom:var(--esp-3);width:var(--cible-min);height:var(--cible-min);border-radius:50%;display:flex;align-items:center;justify-content:center;border:var(--limite-ep) solid var(--creme);background:rgba(var(--univers-e1-rgb),.72);color:var(--creme)}
-:where(body.p-roam) .vedette-scene .commande-video svg.i{width:20px;height:20px}
+:where(body.p-benin) .vedette-scene video{width:100%;height:100%;object-fit:cover;display:block;transition:opacity var(--mvt-apparition) var(--courbe-sortie)}
+:where(body.p-benin) .vedette-scene video.fondu-affiche{opacity:0}
+:where(body.p-benin) .vedette-scene .commande-video{position:absolute;right:var(--esp-3);bottom:var(--esp-3);width:var(--cible-min);height:var(--cible-min);border-radius:50%;display:flex;align-items:center;justify-content:center;border:var(--limite-ep) solid var(--creme);background:rgba(var(--univers-e1-rgb),.72);color:var(--creme)}
+:where(body.p-benin) .vedette-scene .commande-video svg.i{width:20px;height:20px}
 /* Le nom du lieu et le geste tiennent la meme ligne, le geste au bord oppose
    et centre sur l'axe horizontal du bloc qu'il accompagne. Sans cette regle le
    geste tombe a la ligne suivante, au bord gauche, ou rien ne l'attend. */
-:where(body.p-roam) .vedette-dit{margin:0 0 var(--air-i3);font-size:var(--t-body);line-height:var(--lh-16);color:var(--encre);max-width:var(--col)}
+:where(body.p-benin) .vedette-dit{margin:0 0 var(--air-i3);font-size:var(--t-body);line-height:var(--lh-16);color:var(--encre);max-width:var(--col)}
 /* ---- Le geste flottant et la feuille du bas sont de la grammaire : seul ce
    qui differe de la forme commune s'ecrit ici. Le filet remplace l'aplat plein
    parce que la feuille de cet ecran s'ouvre au-dessus d'un contenu clair. */
@@ -1036,7 +1036,7 @@ html.page-figee,body.page-figee{overflow:hidden}
    ailleurs, un seul par page. Le contour y est reserve a ce qui agit sur
    l'ecran courant. L'accueil garde le sien en papier : il se pose sur un film,
    ou un aplat d'univers ne se detacherait d'aucune image. */
-:where(body.p-roam) .fab{background:var(--univers);color:var(--blanc);border:none;gap:var(--esp-2)}
+:where(body.p-benin) .fab{background:var(--univers);color:var(--blanc);border:none;gap:var(--esp-2)}
 
 /* ---- L'UNIVERS PORTE PAR LA PIECE. Le corps dit le monde de la page ; une
    piece qui vient d'un autre monde le declare pour elle et pour ce qu'elle
@@ -1053,40 +1053,40 @@ html.page-figee,body.page-figee{overflow:hidden}
    carte claire posée sur le fond de la feuille. La valeur répondue passe de
    l'encre discrète à l'encre pleine — la couleur ne porte aucun rang, c'est le
    mot qui change, l'encre ne fait que suivre. */
-:where(body.p-roam) .explorer{display:grid;gap:var(--esp-2);margin-bottom:var(--air-i3)}
-:where(body.p-roam) .etape{background:var(--gris-ilot);border-radius:var(--rayon-carte);overflow:hidden}
-:where(body.p-roam) .etape.ouverte{background:var(--blanc);box-shadow:0 6px 18px rgba(var(--ombre-teinte),.14)}
-:where(body.p-roam) .etape-tete{display:flex;align-items:center;justify-content:space-between;gap:var(--esp-3);width:100%;min-height:var(--cible-min);padding:var(--esp-2) var(--esp-4);background:none;border:none;cursor:pointer;font-family:var(--font-corps);text-align:left}
-:where(body.p-roam) .etape-quoi{font-size:var(--t-sm);line-height:var(--lh-14);font-weight:700;color:var(--encre)}
-:where(body.p-roam) .etape-valeur{font-size:var(--t-sm);line-height:var(--lh-14);color:var(--encre-discrete);text-align:right}
-:where(body.p-roam) .etape-valeur.rempli{color:var(--encre);font-weight:700}
-:where(body.p-roam) .etape-titre{margin:0 0 var(--air-i2)}
-:where(body.p-roam) .etape-corps .rangee-dates{grid-template-columns:repeat(2,minmax(0,1fr))}
+:where(body.p-benin) .explorer{display:grid;gap:var(--esp-2);margin-bottom:var(--air-i3)}
+:where(body.p-benin) .etape{background:var(--gris-ilot);border-radius:var(--rayon-carte);overflow:hidden}
+:where(body.p-benin) .etape.ouverte{background:var(--blanc);box-shadow:0 6px 18px rgba(var(--ombre-teinte),.14)}
+:where(body.p-benin) .etape-tete{display:flex;align-items:center;justify-content:space-between;gap:var(--esp-3);width:100%;min-height:var(--cible-min);padding:var(--esp-2) var(--esp-4);background:none;border:none;cursor:pointer;font-family:var(--font-corps);text-align:left}
+:where(body.p-benin) .etape-quoi{font-size:var(--t-sm);line-height:var(--lh-14);font-weight:700;color:var(--encre)}
+:where(body.p-benin) .etape-valeur{font-size:var(--t-sm);line-height:var(--lh-14);color:var(--encre-discrete);text-align:right}
+:where(body.p-benin) .etape-valeur.rempli{color:var(--encre);font-weight:700}
+:where(body.p-benin) .etape-titre{margin:0 0 var(--air-i2)}
+:where(body.p-benin) .etape-corps .rangee-dates{grid-template-columns:repeat(2,minmax(0,1fr))}
 
 /* ---- Le pas « Où » : les zones tiennent sur deux colonnes au lieu de défiler.
    Repliées, elles s'atteignent toutes d'un seul appui, sans glissement — le
    défilement latéral n'offre aucun chemin sans glisser vers ce qui sort du
    cadre. Les quatre pastilles font alors 142 x 44 : la cible tient le plancher
    sur toute la largeur de la demi-colonne. */
-:where(body.p-roam) .etape-corps .pastilles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow-x:visible;margin-bottom:var(--air-i2)}
-:where(body.p-roam) .etape-corps .pastilles .cat{width:100%;text-align:center}
+:where(body.p-benin) .etape-corps .pastilles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow-x:visible;margin-bottom:var(--air-i2)}
+:where(body.p-benin) .etape-corps .pastilles .cat{width:100%;text-align:center}
 
 /* ---- Les lieux du pas « Où » : deux colonnes, la vue d'abord. Le nom d'un
    lieu casse en trois lignes au-delà de deux colonnes sur un écran de 360.
    La carte retenue prend la bordure d'univers ET une pastille : la présence
    d'une forme porte le choix, la couleur ne fait que la suivre. */
-:where(body.p-roam) .cartes-logement{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--esp-3)}
-:where(body.p-roam) .carte-logement{position:relative;padding:0;overflow:hidden}
-:where(body.p-roam) .carte-logement .vignette{display:block;aspect-ratio:4/3;background:var(--univers-e1);overflow:hidden}
-:where(body.p-roam) .carte-logement .vignette img{width:100%;height:100%;object-fit:cover;display:block}
-:where(body.p-roam) .carte-logement .tete-logement{display:block;padding:var(--esp-3) var(--esp-3) 0}
-:where(body.p-roam) .carte-logement .nom{font-size:var(--t-sm);line-height:var(--lh-14)}
-:where(body.p-roam) .carte-logement .infos{flex-direction:column;align-items:flex-start;gap:0;margin-top:2px;padding:0 var(--esp-3) var(--esp-3)}
-:where(body.p-roam) .carte-logement .marque{position:absolute;top:var(--esp-2);inset-inline-end:var(--esp-2);width:22px;height:22px;border-radius:50%;background:var(--univers);border:var(--limite-ep) solid var(--creme);display:none}
-:where(body.p-roam) .carte-logement .marque::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--creme)}
-:where(body.p-roam) .carte-logement.choisi .marque{display:block}
-:where(body.p-roam) .carte-logement.choisi{background:var(--blanc);border-color:var(--univers)}
-:where(body.p-roam) .titre-feuille{margin:0 0 var(--air-i3)}
+:where(body.p-benin) .cartes-logement{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--esp-3)}
+:where(body.p-benin) .carte-logement{position:relative;padding:0;overflow:hidden}
+:where(body.p-benin) .carte-logement .vignette{display:block;aspect-ratio:4/3;background:var(--univers-e1);overflow:hidden}
+:where(body.p-benin) .carte-logement .vignette img{width:100%;height:100%;object-fit:cover;display:block}
+:where(body.p-benin) .carte-logement .tete-logement{display:block;padding:var(--esp-3) var(--esp-3) 0}
+:where(body.p-benin) .carte-logement .nom{font-size:var(--t-sm);line-height:var(--lh-14)}
+:where(body.p-benin) .carte-logement .infos{flex-direction:column;align-items:flex-start;gap:0;margin-top:2px;padding:0 var(--esp-3) var(--esp-3)}
+:where(body.p-benin) .carte-logement .marque{position:absolute;top:var(--esp-2);inset-inline-end:var(--esp-2);width:22px;height:22px;border-radius:50%;background:var(--univers);border:var(--limite-ep) solid var(--creme);display:none}
+:where(body.p-benin) .carte-logement .marque::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--creme)}
+:where(body.p-benin) .carte-logement.choisi .marque{display:block}
+:where(body.p-benin) .carte-logement.choisi{background:var(--blanc);border-color:var(--univers)}
+:where(body.p-benin) .titre-feuille{margin:0 0 var(--air-i3)}
 /* ======================================================================== ECRAN — accueil ======================================================================== */ :where(body.p-accueil) svg.brand{fill:currentColor;stroke:none}
 /* L'image d'attente est portee par la feuille, pas par l'element video :
    un element video ne prend qu'une seule affiche, et il en faut deux —
@@ -1162,17 +1162,17 @@ html.page-figee,body.page-figee{overflow:hidden}
 :where(#dialogue) .jeton-choix .sous{display:block;font-size:var(--t-sm);color:var(--encre-discrete);text-align:center;font-family:var(--font-chiffres)}
 :where(#dialogue) .jeton-choix.actif{border-color:var(--univers);background:var(--univers-selection)}
 :where(#dialogue) .jeton-choix.indispo{opacity:.4;cursor:not-allowed}
-:where(body.p-accueil, body.p-roam) .pas-a-pas{gap:var(--esp-3)}
-:where(body.p-accueil, body.p-roam) .pas-a-pas button{border:1.5px solid var(--gris-service)}
-:where(body.p-accueil, body.p-roam) .pas-a-pas .max{font-size:var(--t-sm);font-weight:500;color:var(--encre-discrete);min-width:0;font-family:var(--font-chiffres)}
+:where(body.p-accueil, body.p-benin) .pas-a-pas{gap:var(--esp-3)}
+:where(body.p-accueil, body.p-benin) .pas-a-pas button{border:1.5px solid var(--gris-service)}
+:where(body.p-accueil, body.p-benin) .pas-a-pas .max{font-size:var(--t-sm);font-weight:500;color:var(--encre-discrete);min-width:0;font-family:var(--font-chiffres)}
 :where(#dialogue) .art-compact .btn-plus::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px}
 :where(#dialogue) .art-compact .stepper-c button::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:34px;height:44px}
 :where(#dialogue) .champ-jour{margin-bottom:0}
 :where(#dialogue) .groupe-prenom{margin-bottom:var(--air-i3)}
 :where(#dialogue) .groupe-service{margin-top:var(--air-i3)}
 :where(body.p-accueil, body.p-site) .iti--container{z-index:10000}
-:where(body.p-accueil, body.p-roam) .message-ferme{background:var(--rouge-lavure);border:1.5px solid rgba(var(--rouge-e2-rgb),.25);border-radius:var(--rayon-champ);padding:var(--esp-2) var(--esp-3);font-size:var(--t-sm);color:var(--rouge-e2);margin-bottom:var(--air-i3);display:none}
-:where(body.p-accueil, body.p-roam) .message-ferme.visible{display:block}
+:where(body.p-accueil, body.p-benin) .message-ferme{background:var(--rouge-lavure);border:1.5px solid rgba(var(--rouge-e2-rgb),.25);border-radius:var(--rayon-champ);padding:var(--esp-2) var(--esp-3);font-size:var(--t-sm);color:var(--rouge-e2);margin-bottom:var(--air-i3);display:none}
+:where(body.p-accueil, body.p-benin) .message-ferme.visible{display:block}
 :where(#dialogue) .jauge{font-size:var(--t-sm);color:var(--encre-discrete);margin:0 2px 0}
 :where(#dialogue) .jauge strong{color:var(--encre)}
 /* L'ilot du total suit le motif de toute donnee chiffree du site — intitule et
@@ -1187,10 +1187,10 @@ html.page-figee,body.page-figee{overflow:hidden}
 /* L'ilot de commande n'a pas de description : ses deux elements tiennent la
    meme ligne, et s'y alignent sur le meme axe plutot que sur leur bas. */
 :where(#dialogue) #recapCmd .titre,:where(#dialogue) #recapCmd .total{grid-row:1;align-self:center}
-:where(body.p-accueil, body.p-roam) .consent-lien{display:flex;justify-content:center;line-height:1}
-:where(body.p-accueil, body.p-roam) .consent-lien a{line-height:1;position:relative;display:inline-block}
-:where(body.p-accueil, body.p-roam) .consent-lien a::after{content:'';position:absolute;top:50%;left:0;right:0;transform:translateY(-50%);height:44px}
-:where(body.p-accueil, body.p-roam,body.p-carte) .erreur{display:none;margin:var(--air-i2) 2px 0}
+:where(body.p-accueil, body.p-benin) .consent-lien{display:flex;justify-content:center;line-height:1}
+:where(body.p-accueil, body.p-benin) .consent-lien a{line-height:1;position:relative;display:inline-block}
+:where(body.p-accueil, body.p-benin) .consent-lien a::after{content:'';position:absolute;top:50%;left:0;right:0;transform:translateY(-50%);height:44px}
+:where(body.p-accueil, body.p-benin,body.p-carte) .erreur{display:none;margin:var(--air-i2) 2px 0}
 :where(#dialogue) #menuCompact{max-height:34vh;overflow-y:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-bottom:1px solid var(--gris-ilot)}
 :where(#dialogue) #menuCompact::-webkit-scrollbar{display:none}
 :where(#dialogue) #menuCompact .cat-compacte:first-child{margin-top:var(--air-i1)}
@@ -1204,17 +1204,17 @@ html.page-figee,body.page-figee{overflow:hidden}
 :where(#dialogue) .art-compact .stepper-c span{font-weight:700;font-size:var(--t-sm);min-width:14px;text-align:center}
 :where(#dialogue) .vide-menu{padding:var(--esp-3) var(--esp-1)}
 :where(#dialogue) .lien-detail{display:block;text-align:center;margin-top:var(--air-i3);padding:var(--esp-3) 0;font-size:var(--t-sm);color:var(--univers);font-weight:700;text-decoration:none}
-:where(body.p-accueil, body.p-roam) .confirmation{display:none;text-align:center;padding:var(--esp-3) var(--esp-2) var(--esp-2)}
-:where(body.p-accueil, body.p-roam) .confirmation.visible{display:block}
-:where(body.p-accueil, body.p-roam) .confirmation .soleil-ok{height:46px;margin:0 auto var(--air-i2);display:flex;justify-content:center}
-:where(body.p-accueil, body.p-roam) .confirmation .soleil-ok svg{height:46px;width:46px}
-:where(body.p-accueil, body.p-roam) .quoi-conf{font-size:var(--t-sm);font-weight:700;margin:0 0 var(--air-i2);line-height:1.45}
-:where(body.p-accueil, body.p-roam) .quoi-conf .jour{display:block;font-weight:500;color:var(--encre-discrete);font-size:var(--t-sm)}
-:where(body.p-accueil, body.p-roam) .montant-conf{font-family:var(--font-chiffres);font-weight:700;font-size:var(--t-body);color:var(--encre);margin:var(--air-i3) 0 0}
+:where(body.p-accueil, body.p-benin) .confirmation{display:none;text-align:center;padding:var(--esp-3) var(--esp-2) var(--esp-2)}
+:where(body.p-accueil, body.p-benin) .confirmation.visible{display:block}
+:where(body.p-accueil, body.p-benin) .confirmation .soleil-ok{height:46px;margin:0 auto var(--air-i2);display:flex;justify-content:center}
+:where(body.p-accueil, body.p-benin) .confirmation .soleil-ok svg{height:46px;width:46px}
+:where(body.p-accueil, body.p-benin) .quoi-conf{font-size:var(--t-sm);font-weight:700;margin:0 0 var(--air-i2);line-height:1.45}
+:where(body.p-accueil, body.p-benin) .quoi-conf .jour{display:block;font-weight:500;color:var(--encre-discrete);font-size:var(--t-sm)}
+:where(body.p-accueil, body.p-benin) .montant-conf{font-family:var(--font-chiffres);font-weight:700;font-size:var(--t-body);color:var(--encre);margin:var(--air-i3) 0 0}
 /* A qui la facture s'adresse et le geste qui la declenche font UN bloc : le
    depliant se pose a une demi-ligne du bouton, l'ensemble se detache d'une
    ligne de ce qui precede. */
-:where(body.p-accueil, body.p-roam) .confirmation .apres{margin-top:var(--air-i2)}
+:where(body.p-accueil, body.p-benin) .confirmation .apres{margin-top:var(--air-i2)}
 :where(body.p-accueil) .voile-doux{background:rgba(var(--ombre-teinte),.22)}
 :where(body.p-accueil) .drawer-pied{display:flex;align-items:center;justify-content:flex-end;margin-top:var(--air-i3);padding:0 var(--esp-1)}
 :where(#dialogue) .mini-btn{display:flex;align-items:center;gap:var(--esp-2);background:var(--gris-ilot);border:none;border-radius:var(--rayon-bouton);padding:var(--esp-2) var(--esp-3);font-family:var(--font-corps);font-weight:700;font-size:var(--t-sm);color:var(--encre);cursor:pointer}
@@ -1684,7 +1684,7 @@ html:where(:has(body.p-accueil)){background:var(--vert-nuit)}
 :where(body){--antenne-dessin:24px;--antenne-retrait:.075}
 .radio-pastille svg{width:var(--antenne-dessin);height:var(--antenne-dessin)}
 .radio-pastille.antenne{color:var(--jaune-e2)}
-:where(body.p-roam) .radio-pastille{color:var(--univers-e1)}
+:where(body.p-benin) .radio-pastille{color:var(--univers-e1)}
 body[data-surface="ambiante"] .radio-pastille{color:var(--blanc-casse)}
 body[data-surface="ambiante"] .radio-pastille.antenne{color:var(--jaune-e2)}
 /* A L'ANTENNE, L'ILOT PREND L'ENCRE ET LE CONTOUR DE L'ANTENNE.
@@ -1804,7 +1804,7 @@ body[data-surface="sombre"] .radio-pastille.antenne{color:var(--jaune-e2)}
 /* Sur les surfaces claires de sejour et d'itineraire, l'ilot eteint s'ecrit au
    noir de marque : son etat calme ne porte aucune couleur. L'ecran du cafe
    garde l'encre de son univers — son chrome est le seul a la porter partout. */
-:where(body.p-roam,body.p-space) .languette-radio{color:var(--roots-noir)}
+:where(body.p-benin,body.p-manajam) .languette-radio{color:var(--roots-noir)}
 /* L'ilot entre et sort au cran d'apparition d'un bandeau de l'echelle de
    mouvement. Le decalage part du haut : il descend de sous la pastille qui
    vient d'etre pressee, d'ou il vient. Le repli de la boite attend la fin de
@@ -1854,8 +1854,8 @@ body[data-surface="ambiante"] .lecteur-btn{background:rgba(var(--blanc-casse-rgb
    echelon 3. Les univers dont l'encre est deja saturee gardent la leur.
    La portee reste nulle : une surface sans fond passe avant, et doit passer
    avant — sur une photographie, la bascule se lit en clair. */
-:where(body.p-space) .pied-politique .lien-langue,
-:where(body.p-space) .lang-btn{color:var(--univers-e3)}
+:where(body.p-manajam) .pied-politique .lien-langue,
+:where(body.p-manajam) .lang-btn{color:var(--univers-e3)}
 
 /* ---------- LE NAV MESURE, LA FEUILLE COMPOSE ----------
    Un ecran large mais COURT est un telephone couche, jamais un ordinateur :
@@ -1991,23 +1991,23 @@ body[data-surface="ambiante"].nav-haut .verbe{color:var(--blanc-casse)}
 /* ---- La rangée d'un pas. Repliée : la question courte à gauche, ce qu'elle
    attend à droite. Dépliée : la question longue REMPLACE les deux, à la même
    taille — un texte qui grossit en s'ouvrant déplace tout ce qui le suit. */
-:where(body.p-roam) .etape-ouvert{display:none;font-size:var(--t-sm);line-height:var(--lh-14);font-weight:700;color:var(--encre)}
-:where(body.p-roam) .etape.ouverte .etape-quoi{display:none}
-:where(body.p-roam) .etape.ouverte .etape-ouvert{display:block}
-:where(body.p-roam) .etape.ouverte .etape-valeur{display:none}
-:where(body.p-roam) .etape.ouverte .etape-tete{padding-bottom:var(--esp-2)}
-:where(body.p-roam) .etape-corps{padding:0 var(--esp-4) var(--esp-4)}
+:where(body.p-benin) .etape-ouvert{display:none;font-size:var(--t-sm);line-height:var(--lh-14);font-weight:700;color:var(--encre)}
+:where(body.p-benin) .etape.ouverte .etape-quoi{display:none}
+:where(body.p-benin) .etape.ouverte .etape-ouvert{display:block}
+:where(body.p-benin) .etape.ouverte .etape-valeur{display:none}
+:where(body.p-benin) .etape.ouverte .etape-tete{padding-bottom:var(--esp-2)}
+:where(body.p-benin) .etape-corps{padding:0 var(--esp-4) var(--esp-4)}
 
 /* Le pas « Qui » ouvert tient sur UNE ligne : la question à gauche, le
    sélecteur à droite, là où se lisait la valeur. La rangée devient une grille
    à deux colonnes — le libellé est dans un bouton, le sélecteur ne peut donc
    pas y entrer, mais rien n'empêche les deux de partager la ligne. */
-:where(body.p-roam) .etape.ouverte[data-pas="qui"],
-:where(body.p-roam) .etape.ouverte[data-pas="quiDec"]{display:grid;grid-template-columns:1fr auto;align-items:center}
-:where(body.p-roam) .etape.ouverte[data-pas="qui"] .etape-tete,
-:where(body.p-roam) .etape.ouverte[data-pas="quiDec"] .etape-tete{padding-bottom:var(--esp-2)}
-:where(body.p-roam) .etape.ouverte[data-pas="qui"] .etape-corps,
-:where(body.p-roam) .etape.ouverte[data-pas="quiDec"] .etape-corps{padding:0 var(--esp-4) 0 0}
+:where(body.p-benin) .etape.ouverte[data-pas="qui"],
+:where(body.p-benin) .etape.ouverte[data-pas="quiDec"]{display:grid;grid-template-columns:1fr auto;align-items:center}
+:where(body.p-benin) .etape.ouverte[data-pas="qui"] .etape-tete,
+:where(body.p-benin) .etape.ouverte[data-pas="quiDec"] .etape-tete{padding-bottom:var(--esp-2)}
+:where(body.p-benin) .etape.ouverte[data-pas="qui"] .etape-corps,
+:where(body.p-benin) .etape.ouverte[data-pas="quiDec"] .etape-corps{padding:0 var(--esp-4) 0 0}
 
 /* ---- LE LIEN TERTIAIRE. Une seule peau, deux libellés : « Visiter » sur une
    carte de la page, « Plus d'infos » dans le tiroir. Échelon 2 de l'univers et
@@ -2017,22 +2017,22 @@ body[data-surface="ambiante"].nav-haut .verbe{color:var(--blanc-casse)}
    l'autre : c'est ce qui en fait un composant reconnaissable. Le but du lien
    se lit dans son contexte — l'élément qui le porte nomme le lieu —, ce que
    SC 2.4.4 admet au niveau A. */
-:where(body.p-roam) .lien-tertiaire{font-family:var(--font-corps);font-weight:700;color:var(--univers);background:none;border:none;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+:where(body.p-benin) .lien-tertiaire{font-family:var(--font-corps);font-weight:700;color:var(--univers);background:none;border:none;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 /* Porté par un bouton, il descend sous le plancher tactile : un pseudo-élément
    ramène la cible à 44 sans déplacer le texte. */
-:where(body.p-roam) button.lien-tertiaire{position:relative;font-size:var(--t-sm);line-height:var(--lh-14)}
-:where(body.p-roam) button.lien-tertiaire::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:max(100%,var(--cible-min));height:var(--cible-min)}
-:where(body.p-roam) .ligne-inviter{margin:0 0 var(--air-i3);text-align:center}
-:where(body.p-roam) .paire-invite{margin-top:var(--air-i3);padding-top:var(--air-i3);border-top:1px solid var(--gris-service)}
+:where(body.p-benin) button.lien-tertiaire{position:relative;font-size:var(--t-sm);line-height:var(--lh-14)}
+:where(body.p-benin) button.lien-tertiaire::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:max(100%,var(--cible-min));height:var(--cible-min)}
+:where(body.p-benin) .ligne-inviter{margin:0 0 var(--air-i3);text-align:center}
+:where(body.p-benin) .paire-invite{margin-top:var(--air-i3);padding-top:var(--air-i3);border-top:1px solid var(--gris-service)}
 
 /* ---- La carte de bien porte le nom, le lieu et le geste. Aucune description :
    ce qui décrit vit sur la fiche du lieu. Le geste tient la fin de la ligne du
    nom — un lien, donc souligné : le soulignement est ce qui dit « lien » sans
    la couleur, que le monochrome retire. */
-:where(body.p-roam) .carte-bien .nom-ligne{display:flex;align-items:baseline;justify-content:space-between;gap:var(--esp-3);min-width:0}
-:where(body.p-roam) .carte-bien .carte-tete{display:flex;flex-direction:column;gap:0;padding:var(--esp-4);text-align:left}
-:where(body.p-roam) .carte-bien .geste{display:inline-flex;align-items:center;flex:0 0 auto;min-height:0;padding:0;font-size:var(--t-sm);line-height:var(--lh-14);font-weight:700;color:var(--univers)}
-:where(body.p-roam) .carte-bien .ou{font-size:var(--t-note);line-height:var(--lh-12);color:var(--encre-discrete)}
+:where(body.p-benin) .carte-bien .nom-ligne{display:flex;align-items:baseline;justify-content:space-between;gap:var(--esp-3);min-width:0}
+:where(body.p-benin) .carte-bien .carte-tete{display:flex;flex-direction:column;gap:0;padding:var(--esp-4);text-align:left}
+:where(body.p-benin) .carte-bien .geste{display:inline-flex;align-items:center;flex:0 0 auto;min-height:0;padding:0;font-size:var(--t-sm);line-height:var(--lh-14);font-weight:700;color:var(--univers)}
+:where(body.p-benin) .carte-bien .ou{font-size:var(--t-note);line-height:var(--lh-12);color:var(--encre-discrete)}
 
 /* ---- Le tiroir du pas « Où ». Il vit DANS le flux : ouvert, il repousse les
    pas suivants vers le bas au lieu de se poser par-dessus eux. Rien ne masque
@@ -2042,40 +2042,40 @@ body[data-surface="ambiante"].nav-haut .verbe{color:var(--blanc-casse)}
    vers la fiche se pose sous l'unité, dans l'angle : il est FRÈRE du bouton,
    jamais son enfant — une commande dans une commande n'a ni cible ni nom
    fiables. */
-:where(body.p-roam) .tiroir-lieux{list-style:none;margin:var(--air-i2) 0 0;padding:0;display:grid;gap:var(--esp-2)}
-:where(body.p-roam) .ilot-lieu{position:relative;list-style:none;background:var(--gris-ilot);border-radius:var(--rayon-module)}
-:where(body.p-roam) .ilot-choix{display:flex;align-items:center;gap:var(--esp-3);width:100%;padding:var(--esp-2) var(--esp-4) var(--esp-2) var(--esp-2);background:none;border:none;border-radius:var(--rayon-module);text-align:left;font-family:var(--font-corps);cursor:pointer}
-:where(body.p-roam) .ilot-choix .vignette{flex:0 0 auto;width:72px;aspect-ratio:4/3;display:block;overflow:hidden;border-radius:var(--rayon-champ);background:var(--univers-e1)}
-:where(body.p-roam) .ilot-choix .vignette img{width:100%;height:100%;object-fit:cover;display:block}
-:where(body.p-roam) .ilot-dire{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:0}
-:where(body.p-roam) .ilot-dire .nom{font-size:var(--t-sm);line-height:var(--lh-14);font-weight:700;color:var(--encre);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-:where(body.p-roam) .ilot-dire .ou{font-size:var(--t-note);line-height:var(--lh-12);color:var(--encre-discrete);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-:where(body.p-roam) .ilot-lieu .montant{flex:0 0 auto;align-self:flex-start;display:flex;flex-direction:column;align-items:flex-end;gap:0;text-align:right}
-:where(body.p-roam) .ilot-lieu .somme{font-family:var(--font-chiffres);font-variant-numeric:tabular-nums;font-size:var(--t-sm);line-height:var(--lh-14);font-weight:700;color:var(--encre);white-space:nowrap}
-:where(body.p-roam) .ilot-lieu .unite{font-size:var(--t-note);line-height:var(--lh-12);color:var(--encre-discrete);white-space:nowrap}
+:where(body.p-benin) .tiroir-lieux{list-style:none;margin:var(--air-i2) 0 0;padding:0;display:grid;gap:var(--esp-2)}
+:where(body.p-benin) .ilot-lieu{position:relative;list-style:none;background:var(--gris-ilot);border-radius:var(--rayon-module)}
+:where(body.p-benin) .ilot-choix{display:flex;align-items:center;gap:var(--esp-3);width:100%;padding:var(--esp-2) var(--esp-4) var(--esp-2) var(--esp-2);background:none;border:none;border-radius:var(--rayon-module);text-align:left;font-family:var(--font-corps);cursor:pointer}
+:where(body.p-benin) .ilot-choix .vignette{flex:0 0 auto;width:72px;aspect-ratio:4/3;display:block;overflow:hidden;border-radius:var(--rayon-champ);background:var(--univers-e1)}
+:where(body.p-benin) .ilot-choix .vignette img{width:100%;height:100%;object-fit:cover;display:block}
+:where(body.p-benin) .ilot-dire{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:0}
+:where(body.p-benin) .ilot-dire .nom{font-size:var(--t-sm);line-height:var(--lh-14);font-weight:700;color:var(--encre);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:where(body.p-benin) .ilot-dire .ou{font-size:var(--t-note);line-height:var(--lh-12);color:var(--encre-discrete);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:where(body.p-benin) .ilot-lieu .montant{flex:0 0 auto;align-self:flex-start;display:flex;flex-direction:column;align-items:flex-end;gap:0;text-align:right}
+:where(body.p-benin) .ilot-lieu .somme{font-family:var(--font-chiffres);font-variant-numeric:tabular-nums;font-size:var(--t-sm);line-height:var(--lh-14);font-weight:700;color:var(--encre);white-space:nowrap}
+:where(body.p-benin) .ilot-lieu .unite{font-size:var(--t-note);line-height:var(--lh-12);color:var(--encre-discrete);white-space:nowrap}
 /* Le lien se pose par-dessus le bouton, dans l'angle bas : il n'est pas dedans,
    donc l'appui qui l'atteint ne retient pas le lieu. Sa cible descend sous le
    plancher — un pseudo-élément la ramène à 44 sans déplacer le texte. */
-:where(body.p-roam) .ilot-plus{position:absolute;right:var(--esp-4);bottom:var(--esp-2);z-index:1;font-size:var(--t-note);line-height:var(--lh-12)}
-:where(body.p-roam) .ilot-plus::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:max(100%,var(--cible-min));height:var(--cible-min)}
-:where(body.p-roam) .ilot-choix[aria-pressed="true"]{background:var(--univers-selection);box-shadow:inset 0 0 0 var(--limite-ep) var(--univers)}
-:where(body.p-roam) .ilot-choix[aria-pressed="true"] .nom{color:var(--univers)}
-:where(body.p-roam) .ilot-vide{list-style:none;padding:var(--esp-2) var(--esp-3);font-size:var(--t-note);line-height:var(--lh-12);color:var(--encre-discrete)}
+:where(body.p-benin) .ilot-plus{position:absolute;right:var(--esp-4);bottom:var(--esp-2);z-index:1;font-size:var(--t-note);line-height:var(--lh-12)}
+:where(body.p-benin) .ilot-plus::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:max(100%,var(--cible-min));height:var(--cible-min)}
+:where(body.p-benin) .ilot-choix[aria-pressed="true"]{background:var(--univers-selection);box-shadow:inset 0 0 0 var(--limite-ep) var(--univers)}
+:where(body.p-benin) .ilot-choix[aria-pressed="true"] .nom{color:var(--univers)}
+:where(body.p-benin) .ilot-vide{list-style:none;padding:var(--esp-2) var(--esp-3);font-size:var(--t-note);line-height:var(--lh-12);color:var(--encre-discrete)}
 
 /* ---- Le rythme vertical de l'écran. L'air se prend sur la rampe d'interface,
    jamais sur une valeur neuve : le titre de section colle à ce qui le suit
    (cran 2, « texte sous son titre »), la note garde l'interligne de son
    barreau, et le premier titre monte au cran qui sépare deux blocs de même
    rang plutôt qu'au cran de rupture — rien ne le précède dans la colonne. */
-:where(body.p-roam) .corps{padding-top:var(--air-i3)}
-:where(body.p-roam) .titre-section{margin:0 0 var(--air-i2)}
-:where(body.p-roam) .note-section{margin:0 0 var(--air-i3);font-size:var(--t-note);line-height:var(--lh-14);color:var(--encre-discrete)}
-:where(body.p-roam) .vedette-nom{display:flex;flex-direction:column;gap:0;margin:0;min-width:0;font-size:var(--t-h3);line-height:var(--lh-21)}
-:where(body.p-roam) .vedette-ou{font-size:var(--t-note);line-height:var(--lh-12);font-weight:var(--w-regular);color:var(--encre-discrete)}
+:where(body.p-benin) .corps{padding-top:var(--air-i3)}
+:where(body.p-benin) .titre-section{margin:0 0 var(--air-i2)}
+:where(body.p-benin) .note-section{margin:0 0 var(--air-i3);font-size:var(--t-note);line-height:var(--lh-14);color:var(--encre-discrete)}
+:where(body.p-benin) .vedette-nom{display:flex;flex-direction:column;gap:0;margin:0;min-width:0;font-size:var(--t-h3);line-height:var(--lh-21)}
+:where(body.p-benin) .vedette-ou{font-size:var(--t-note);line-height:var(--lh-12);font-weight:var(--w-regular);color:var(--encre-discrete)}
 
 /* ---- Le geste de la vedette s'aligne sur le HAUT du bloc qu'il accompagne. */
-:where(body.p-roam) .vedette-tete{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--esp-3);margin:0 0 var(--air-i2)}
-:where(body.p-roam) .vedette-tete .bouton-contour{flex:0 0 auto;align-self:flex-start}
+:where(body.p-benin) .vedette-tete{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--esp-3);margin:0 0 var(--air-i2)}
+:where(body.p-benin) .vedette-tete .bouton-contour{flex:0 0 auto;align-self:flex-start}
 
 /* ---- Au-delà de la tablette, la vedette occupe la page entière : le film
    prend exactement la moitié de l'écran, et la colonne qui parle prend l'autre
@@ -2095,21 +2095,21 @@ body[data-surface="ambiante"].nav-haut .verbe{color:var(--blanc-casse)}
      CE QUI CASSE SI ON LE MODIFIE : la tete cesse d'etre une boite pour que
      ses deux enfants deviennent des cases de la meme grille. Lui redonner une
      boite remet le geste contre le nom. */
-  :where(body.p-roam) .vedette{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto;column-gap:var(--gouttiere-grille);align-items:start;margin:0 0 var(--air-i6);width:auto}
-  :where(body.p-roam) .vedette-scene{grid-column:1;grid-row:1 / span 3;margin:0;width:auto;height:auto;aspect-ratio:4/3}
-  :where(body.p-roam) .vedette-tete{display:contents}
-  :where(body.p-roam) .vedette-nom{grid-column:2;grid-row:1;margin:0 0 var(--air-i2);text-align:left}
-  :where(body.p-roam) .vedette-dit{grid-column:2;grid-row:2;margin:0 0 var(--air-i3);padding:0;max-width:none;text-align:left}
-  :where(body.p-roam) .vedette-tete .bouton-contour{grid-column:2;grid-row:3;justify-self:start;align-self:start;margin:0;order:0}
+  :where(body.p-benin) .vedette{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto;column-gap:var(--gouttiere-grille);align-items:start;margin:0 0 var(--air-i6);width:auto}
+  :where(body.p-benin) .vedette-scene{grid-column:1;grid-row:1 / span 3;margin:0;width:auto;height:auto;aspect-ratio:4/3}
+  :where(body.p-benin) .vedette-tete{display:contents}
+  :where(body.p-benin) .vedette-nom{grid-column:2;grid-row:1;margin:0 0 var(--air-i2);text-align:left}
+  :where(body.p-benin) .vedette-dit{grid-column:2;grid-row:2;margin:0 0 var(--air-i3);padding:0;max-width:none;text-align:left}
+  :where(body.p-benin) .vedette-tete .bouton-contour{grid-column:2;grid-row:3;justify-self:start;align-self:start;margin:0;order:0}
   /* La note de section tient sa ligne tant que la page la porte : la mesure de
      lecture ne s'impose qu'a ce qui depasse. */
-  :where(body.p-roam) .note-section{max-width:none}
+  :where(body.p-benin) .note-section{max-width:none}
 }
 
 /* ---- Le pied : le lien passe AVANT le filet. En bas de page on lit donc le
    lien, puis le filet, puis le geste flottant — le filet ferme la page au lieu
    d'ouvrir le pied. */
-:where(body.p-roam) .pied{border-top:none;border-bottom:1px solid var(--gris-service);margin-top:var(--air-i4);padding:var(--esp-1) 0 var(--esp-4)}
+:where(body.p-benin) .pied{border-top:none;border-bottom:1px solid var(--gris-service);margin-top:var(--air-i4);padding:var(--esp-1) 0 var(--esp-4)}
 
 /* ══════════════ LA BARRE DE QUETE ══════════════
    Sur l'ecran de sejour au chrome monte, le geste focal quitte le bas de page

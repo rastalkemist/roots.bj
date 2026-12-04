@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-zq8VBJJwdYBKfEemUSbHzbOJ8W43mw9ygKAfrEr3tzU=' 'sha256-Bm0A8j1ShmGMcf2zCBvbrSRQ5yS/sOG2yJU2jq8Xqm0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://xrqorebcgnixcbqqeoll.supabase.co; manifest-src 'self'">
+<title>Mi Roots | La carte</title>
+<meta name="description" content="l’app pour NU">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mi Roots">
+<meta property="og:title" content="Mi Roots | La carte">
+<meta property="og:description" content="l’app pour NU">
+<meta property="og:locale" content="fr_BJ">
+<meta property="og:locale:alternate" content="en_GB">
+<meta name="theme-color" content="#005B22">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/favicon.ico" sizes="any">
+<link rel="icon" href="icones/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<link rel="stylesheet" href="roots-fonts.css">
+<link rel="stylesheet" href="vendor/intlTelInput.min.css">
+<link rel="stylesheet" href="roots-tokens.css">
+<link rel="stylesheet" href="roots.css">
+<script src="roots-db.js"></script>
+<script src="roots.js"></script>
+<script src="vendor/intlTelInput.min.js" defer></script>
+<script src="garde.js"></script>
+</head>
+<body class="p-carte" data-surface="claire">
+
+<script>Roots.sprite()</script>
+
+<a class="saut-contenu" href="#contenu" data-t="saut">Aller au contenu</a>
+
+<!-- ══════════════ CHROME HAUT ══════════════ -->
+<header class="chrome-haut">
+  <div class="chrome-inner">
+    <a class="ankh-home" href="index.html" aria-label="Accueil" data-al-chrome="accueil"><svg viewBox="0 0 110 111" role="img" aria-hidden="true"><use href="#i-ankh"/></svg></a>
+    <div class="centre">
+      <div class="toggle" id="marque">
+        <span class="mot" id="motMode">Mi</span>
+        <span class="reste">
+          <span class="sub">(solo)</span>
+          <span class="bascule" id="switchMode" aria-label="Basculer Mi / NU" data-al-chrome="mode"><span class="knob"></span></span>
+          <span class="sub">(social)</span>
+          <span class="nu">NU</span>
+        </span>
+      </div>
+      <a class="chrome-titre" href="index.html">Roots</a>
+    </div>
+    <div class="chrome-droite">
+      <button class="chrome-burger" id="btnBurger" aria-expanded="false" aria-controls="drawer" aria-label="Menu" data-al-chrome="menu"><svg class="i"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div id="contenu" class="corps">
+  <div id="badgeContexte"></div>
+  <h1 data-t="titre">La carte</h1>
+  <p class="sous-titre" id="sousTitre"></p>
+
+  <div class="categories" id="categories"></div>
+  <p class="erreur" id="erreurCarte" role="alert" aria-live="polite"></p>
+  <div id="listeMenu"></div>
+</div>
+
+<button class="barre-panier cachee" id="barrePanier">
+  <span><span class="marque-table" id="badgeQte">0</span><span data-t="voirCommande">Voir ma commande</span></span>
+  <span id="barreTotal"></span>
+</button>
+
+<div class="voile" id="voile"></div>
+
+<div class="panneau" id="panneau" role="dialog" aria-modal="true" aria-label="Ma commande" data-al-chrome="commande">
+  <div class="poignee"></div>
+  <div id="vueCommande">
+    <div class="entete-panneau">
+      <div><h2 data-t="maCommande">Ma commande</h2><p id="sousPanneau"></p></div>
+      <button class="fermer" id="btnFermer" aria-label="Fermer" data-al-chrome="fermer"><svg class="i"><use href="#i-x"/></svg></button>
+    </div>
+    <div id="lignesPanier"></div>
+    <div class="total-ligne"><span data-t="total">Total</span><span class="montant" id="panneauTotal"></span></div>
+
+    <div id="champsEmporter">
+      <div class="champ">
+        <label for="nom" data-t="tonNom">Ton nom (pour t'appeler)</label>
+        <input id="nom" autocomplete="given-name" data-p="pNom" placeholder="Ton prénom">
+      </div>
+      <div class="champ">
+        <label for="telephone" data-t="tonTel">Ton numéro</label>
+        <input type="tel" inputmode="tel" id="telephone" autocomplete="tel">
+      </div>
+    </div>
+
+    <span class="etiquette-paiement" data-t="etPaiement">Paiement</span>
+    <div class="paiements" id="paiements"></div>
+    <button class="bouton-confirmer" id="btnCommander" disabled data-t="commander">Commander</button>
+    <p class="erreur" id="erreurCmd" role="alert" aria-live="polite"></p>
+    <p class="mention" data-t="mentionPaiement">Paiement par Mobile Money : MTN, Moov ou Celtiis.</p>
+    <p class="consent" id="texteConsent"></p>
+    <p class="consent-lien"><a href="confidentialite.html" data-t="politique">Politique de confidentialité</a></p>
+  </div>
+
+  <div class="ecran-confirmation" id="ecranConfirmation">
+    <div class="soleil-ok"><svg viewBox="0 0 191 178" aria-hidden="true"><use href="#i-soleil"/></svg></div>
+    <p class="conf-titre" id="confTitre"></p>
+    <div class="ligne-code">
+      <div class="code" id="codeAffiche">——————</div>
+      <button type="button" class="geste-code-ico" data-code-copier data-code-source="codeAffiche" data-fait="Copié" data-al="copiercmd" aria-label="Copier le code"><svg class="i" aria-hidden="true"><use href="#i-copie"/></svg></button>
+      <button type="button" class="geste-code-ico" data-code-cartel data-code-source="codeAffiche" data-titre="Ma commande" data-al="gardercmd" aria-label="Télécharger le code"><svg class="i" aria-hidden="true"><use href="#i-telecharger"/></svg></button>
+    </div>
+    <p class="instructions" id="confInstr"></p>
+    <p class="note-partielle" id="partielCmd" style="display:none"></p>
+    <!-- L'identite a qui la facture est adressee. Elle se pose ICI parce que la
+         porte refuse des qu'une piece existe, et que la piece suit le paiement
+         d'une seconde : c'est la seule fenetre. Le bloc est bati par roots.js,
+         pas recopie dans cet ecran. -->
+    <div id="hoteFacturation"></div>
+    <div class="apres"><button class="bouton-confirmer cache" id="btnPayerCmd" data-t="payerMaintenant">Payer maintenant</button></div>
+    <p class="erreur" id="erreurPayerCmd" role="alert" aria-live="polite"></p>
+  </div>
+</div>
+
+<footer class="pied">
+  <a href="confidentialite.html" data-t="piedPolitique">Politique de confidentialité</a>
+</footer>
+
+<!-- ══════════════ Super-nav + menu déroulant + toast ══════════════ -->
+<nav class="chrome-bas" id="superNav">
+  <button class="verbe" data-verbe="space" aria-label="Plan"><span class="ico-rond"><svg class="i"><use href="#i-plan"/></svg></span></button>
+  <button class="verbe actif" aria-current="true" data-verbe="roots" aria-label="Roots"><span class="ico-rond"><svg class="i"><use href="#i-roots"/></svg></span></button>
+  <button class="verbe" data-verbe="roam" aria-label="Roam"><span class="ico-rond"><svg class="i"><use href="#i-roam"/></svg></span></button>
+</nav>
+<div class="voile-menu" id="voileMenu"></div>
+<div class="menu-pop" id="drawer">
+  <div class="tete"><button class="fermer" id="fermerMenu" aria-label="Fermer" data-al-chrome="fermer"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div id="sections"></div>
+</div>
+<div class="avis" id="toast" role="status" aria-live="polite"></div>
+
+
+<script>
+(function () {
+  'use strict';
+
+  var T = {
+    fr: {
+      descriptionPage: 'l’app pour NU',
+      titreEcran: 'Mi Roots | La carte',
+      titre: 'La carte', voirCommande: 'Voir ma commande', maCommande: 'Ma commande', total: 'Total',
+      refuseGarde: "Envoi impossible pour le moment. Réessaie dans un instant.",
+      tonNom: "Ton nom (pour t'appeler)", tonTel: 'Ton numéro', pNom: 'Ton prénom',
+      etPaiement: 'Paiement', enLigne: 'Payer maintenant',
+      mentionPaiement: 'Paiement par Mobile Money : MTN, Moov ou Celtiis.',
+      payer: 'Payer', commander: 'Commander', onEnvoie: 'On envoie…',
+      momo: 'MTN MoMo', moov: 'Moov Money', carte: 'Carte bancaire',
+      cashComptoir: 'Au comptoir',
+      sousEmporter: "Commande sans compte — on t'appelle quand c'est prêt.",
+      sousSurplace: "À ta table · on t'apporte ça directement.",
+      badgeEmporter: 'À emporter', badgeTable: 'Sur place',
+      sousPanneauEmporter: 'Vérifie, puis passe commande.',
+      sousPanneauSurplace: 'Service à la table.',
+      confTitreEmporter: "C'est commandé. La cuisine s'y met.",
+      confTitreSurplace: "C'est noté. On s'occupe de toi.",
+      confInstrEmporter: "Donne ce code au comptoir. On t'appelle par ton prénom quand c'est prêt.",
+      confInstrSurplace: 'Ta commande arrive à ta table. Ce code, c\'est ton reçu.',
+      manqueContact: 'Indique ton prénom et un numéro valide.',
+      menuVide: "La carte n'est pas disponible pour le moment.",
+      rupture: 'Épuisé', monnaie: 'FCFA',
+      partiel: function (l) { return 'À ajouter au comptoir : ' + l + '.'; },
+      toastVerbe: function (v) { return v + ' arrive bientôt.'; },
+      toastNu: 'Le mode NU (communauté) arrive bientôt.',
+      piedPolitique: 'Politique de confidentialité',
+      politique: 'Politique de confidentialité',
+      saut: 'Aller au contenu',
+      phase: 'Version d\'essai. Des fonctions sont incomplètes ou indisponibles.',
+      fCode: 'Six signes, lettres et chiffres — par exemple ABC123.',
+      copiercmd: 'Copier le code', gardercmd: 'Télécharger le code',
+      payerMaintenant: 'Payer maintenant', onOuvre: 'On ouvre le paiement…',
+      payerFerme: 'Le paiement en ligne n’est pas disponible. Tu peux régler au comptoir.'
+    },
+    en: {
+      descriptionPage: 'the NU app',
+      titreEcran: 'Mi Roots | Menu',
+      titre: 'Menu', voirCommande: 'View my order', maCommande: 'My order', total: 'Total',
+      refuseGarde: 'Sorry, there is a technical problem. Try again in a few moments.',
+      tonNom: 'Your name', tonTel: 'Your number', pNom: 'Your first name',
+      etPaiement: 'Payment', enLigne: 'Pay online',
+      mentionPaiement: 'Pay with Mobile Money: MTN, Moov or Celtiis.',
+      payer: 'Pay', commander: 'Place order', onEnvoie: 'Sending…',
+      momo: 'MTN MoMo', moov: 'Moov Money', carte: 'Bank card',
+      cashComptoir: 'At the counter',
+      sousEmporter: 'No account needed. We will call you when it is ready.',
+      sousSurplace: 'Table service · we will bring it to you.',
+      badgeEmporter: 'Takeaway', badgeTable: 'Table service',
+      sousPanneauEmporter: 'Check your order, then place it.',
+      sousPanneauSurplace: 'Table service.',
+      confTitreEmporter: 'Order placed. The kitchen has it.',
+      confTitreSurplace: 'Order placed. We are on it.',
+      confInstrEmporter: 'Show this code at the counter. We will call your name when it is ready.',
+      confInstrSurplace: 'Your order is on its way to your table. This code is your receipt.',
+      manqueContact: 'Enter your first name and a valid phone number.',
+      menuVide: 'The menu is unavailable right now.',
+      rupture: 'Sold out', monnaie: 'FCFA',
+      partiel: function (l) { return 'Ask at the counter for: ' + l + '.'; },
+      toastVerbe: function (v) { return v + ' is coming soon.'; },
+      toastNu: 'NU, the community side of Roots, is coming soon.',
+      piedPolitique: 'Privacy policy',
+      politique: 'Privacy policy',
+      saut: 'Skip to content',
+      phase: 'Trial version. Some features are incomplete.',
+      fCode: 'Six characters, letters and numbers. For example ABC123.',
+      copiercmd: 'Copy the code', gardercmd: 'Download the code',
+      payerMaintenant: 'Pay', onOuvre: 'Opening payment…',
+      payerFerme: 'Online payment is unavailable. You can pay at the counter.'
+    }
+  };
+
+  var VERBES = { space: 'Space', roots: 'Roots', roam: 'Roam' };
+
+  /* ---------- Contexte : QR de table → service à la table ---------- */
+
+  var params = new URLSearchParams(location.search);
+  /* Le QR d'une table porte un jeton opaque. La base seule sait à quelle table
+     il correspond, et refuse toute valeur qui ne vient pas d'elle : l'écran ne
+     juge donc pas la forme du jeton, il le transmet tel quel. Le numéro de
+     table ne circule plus, et ne s'affiche plus — il n'est pas connu ici. */
+  var jetonTable = (params.get('table') || '').trim().slice(0, 128) || null;
+  var service = jetonTable ? 'sur_place' : 'emporter';
+
+  var langue = Roots.langueRetenue(Roots.langueParDefaut());
+
+  var $ = function (id) { return document.getElementById(id); };
+  function t() { return T[langue]; }
+  function fmt(n) { return Number(n || 0).toLocaleString(langue === 'fr' ? 'fr-FR' : 'en-US'); }
+  function prix(n) { return fmt(n) + ' ' + t().monnaie; }
+  function nomDe(o) { return langue === 'en' ? (o.nom_en || o.nom_fr) : (o.nom_fr || o.nom_en); }
+  function descDe(o) { return langue === 'en' ? (o.desc_en || o.desc_fr) : (o.desc_fr || o.desc_en); }
+
+  /* ---------- État ---------- */
+
+  var CATEGORIES = [];
+  /* Trois moments qui ne se confondent jamais : la carte n'a pas encore
+     repondu, elle a repondu vide, elle a echoue. Le message du vide
+     n'appartient qu'au deuxieme. L'afficher pendant l'attente affirme au
+     client qu'il n'y a pas de carte, au moment precis ou il decide de rester
+     ou de partir ; l'afficher apres un echec double le message d'erreur.
+     Ce drapeau ne passe a vrai que lorsque la carte a ete servie. */
+  var carteServie = false;
+  var ARTICLES = {};
+  var panier = {};
+  var moyenPaiement = jetonTable ? 'cash' : 'enligne';
+  var notice = null;
+  var iti = null;
+
+  /* ---------- Chrome ---------- */
+
+  var chromeUI = Roots.initChrome({
+    getLangue: function () { return langue; },
+    getSections: Roots.nav,
+    toastNu: function (l) { return T[l].toastNu; },
+    toastVerbe: function (l, libelle) { return T[l].toastVerbe(libelle); },
+    verbes: VERBES,
+    radio: true,
+    onLangue: function () { basculerLangue(); }
+  });
+
+  /* ---------- Messages inline ---------- */
+
+  function montrerErreur(id, msg) { var e = $(id); e.textContent = msg; e.classList.add('visible'); }
+  function cacherErreur(id) { var e = $(id); e.textContent = ''; e.classList.remove('visible'); }
+
+  /* ---------- Notice de traitement ----------
+     Elle reste affichée au-dessus du bouton : c'est la validation qui vaut
+     acceptation. Si la notice ne le dit pas elle-même, l'écran l'énonce. */
+
+  /* La notice du socle fait foi : c'est SA version qui est scellee avec le
+     consentement. L'ecran n'ajoute sa phrase que si la notice ne la dit pas —
+     sinon il afficherait des mots que la version enregistree ne couvre pas. */
+  function texteNotice(n) { return Roots.db.texteNotice(n, langue); }
+
+  /* ---------- Contexte appliqué au DOM ---------- */
+
+  function appliquerContexte() {
+    var badge = $('badgeContexte');
+    badge.innerHTML = '';
+    var pastille = document.createElement('span');
+    if (service === 'sur_place') {
+      pastille.className = 'badge-table';
+      pastille.innerHTML = '<svg class="i"><use href="#i-table"/></svg><span class="lib"></span>';
+      pastille.querySelector('.lib').textContent = t().badgeTable;
+      $('sousTitre').textContent = t().sousSurplace;
+      $('sousPanneau').textContent = t().sousPanneauSurplace;
+      $('champsEmporter').style.display = 'none';
+    } else {
+      pastille.className = 'badge-emporter';
+      pastille.innerHTML = '<svg class="i"><use href="#i-sac"/></svg><span class="lib"></span>';
+      pastille.querySelector('.lib').textContent = t().badgeEmporter;
+      $('sousTitre').textContent = t().sousEmporter;
+      $('sousPanneau').textContent = t().sousPanneauEmporter;
+      $('champsEmporter').style.display = 'block';
+    }
+    badge.appendChild(pastille);
+  }
+
+  /* ---------- Onglets = ancres de saut ---------- */
+
+  function dessinerCategories() {
+    var z = $('categories');
+    z.innerHTML = '';
+    CATEGORIES.forEach(function (cat) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cat';
+      b.dataset.cat = cat.ancre;
+      b.textContent = nomDe(cat);
+      b.addEventListener('click', function () {
+        activerOnglet(cat.ancre);
+        allerALaSection(cat.ancre);
+      });
+      z.appendChild(b);
+    });
+    Roots.glisser(z);
+    majOngletActif();
+  }
+
+  function activerOnglet(ancre) {
+    var boutons = document.querySelectorAll('.cat');
+    Array.prototype.forEach.call(boutons, function (b) {
+      b.classList.toggle('actif', b.dataset.cat === ancre);
+    });
+  }
+
+  /* Pendant un defilement commande par un clic, la categorie cliquee reste
+     la categorie active : l'espion, qui lit les positions en vol, designerait
+     la precedente. Il reprend la main a l'arrivee, ou des que la personne
+     defile elle-meme. */
+  var ancreVisee = null, viseeExpire = 0;
+
+  function majOngletActif() {
+    if (!CATEGORIES.length) return;
+    /* Sous la pile collante : ce qui passe au-dessus de cette ligne est
+       cache par l'en-tete et la bande de categories. La tolerance de 4 px
+       absorbe l'arrondi du defilement et les bordures : une section posee
+       par le geste atterrit 2 a 3 px sous la bande, mesure sur rendu. */
+    var bande = $('categories');
+    var ligne = bande ? bande.getBoundingClientRect().bottom + 4 : 0;
+    if (ancreVisee) {
+      var vise = $('sec-' + ancreVisee);
+      var arrive = vise && Math.abs(vise.getBoundingClientRect().top - ligne) <= 6;
+      if (!arrive && Date.now() < viseeExpire) { activerOnglet(ancreVisee); return; }
+      ancreVisee = null;
+    }
+    var courant = CATEGORIES[0].ancre;
+    var sections = document.querySelectorAll('.section-menu');
+    Array.prototype.forEach.call(sections, function (s) {
+      if (s.getBoundingClientRect().top <= ligne) courant = s.id.slice(4);
+    });
+    activerOnglet(courant);
+  }
+
+  var defilementPrevu = false;
+  window.addEventListener('scroll', function () {
+    if (defilementPrevu) return;
+    defilementPrevu = true;
+    requestAnimationFrame(function () { majOngletActif(); defilementPrevu = false; });
+  }, { passive: true });
+  ['touchstart', 'wheel'].forEach(function (ev) {
+    window.addEventListener(ev, function () { ancreVisee = null; }, { passive: true });
+  });
+
+  /* ---------- Liste du menu ---------- */
+
+  /* LE DEFILEMENT VERS UNE SECTION SE CALCULE SUR LA HAUTEUR MESUREE.
+     Deux barres restent collees en haut — le bandeau et la rangee de
+     categories — et le titre vise doit s'arreter juste sous elles.
+     `scrollIntoView` ne convient pas ici : il additionne le degagement de
+     defilement du document ET la marge de defilement de la section, deux
+     valeurs ecrites a la main contre une hauteur qu'on peut mesurer. Leur
+     somme depasse la hauteur reelle, et la section tombe trop bas — on voit
+     alors la fin de la categorie precedente.
+     La hauteur se releve au moment du geste : elle depend du contenu du
+     bandeau et de la largeur de l'ecran, jamais d'une constante. */
+  function hauteurCollante() {
+    var t = 0;
+    ['.chrome-haut', '.categories'].forEach(function (sel) {
+      var e = document.querySelector(sel);
+      if (e && getComputedStyle(e).position === 'sticky') t += e.getBoundingClientRect().height;
+    });
+    return t;
+  }
+
+  function allerALaSection(ancre) {
+    var s = $('sec-' + ancre);
+    if (!s) return;
+    ancreVisee = ancre;
+    viseeExpire = Date.now() + 1500;
+    var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var haut = s.getBoundingClientRect().top + window.pageYOffset - hauteurCollante();
+    window.scrollTo({ top: Math.max(0, Math.round(haut)),
+                      behavior: calme ? 'auto' : 'smooth' });
+  }
+
+  function dessinerMenu() {
+    var z = $('listeMenu');
+    z.innerHTML = '';
+    if (!CATEGORIES.length) {
+      if (!carteServie) return;
+      var vide = document.createElement('p');
+      vide.className = 'vide-menu';
+      vide.textContent = t().menuVide;
+      z.appendChild(vide);
+      return;
+    }
+    CATEGORIES.forEach(function (cat) {
+      var sec = document.createElement('section');
+      sec.className = 'section-menu';
+      sec.id = 'sec-' + cat.ancre;
+      var h3 = document.createElement('h3');
+      h3.textContent = nomDe(cat);
+      sec.appendChild(h3);
+      cat.articles.forEach(function (a) { sec.appendChild(ligneArticle(a)); });
+      z.appendChild(sec);
+    });
+    majOngletActif();
+  }
+
+  function ligneArticle(a) {
+    var dispo = a.dispo !== false;
+    var q = panier[a.id] || 0;
+    var el = document.createElement('div');
+    el.className = 'article' + (dispo ? '' : ' rupture');
+    var infos = document.createElement('div');
+    infos.className = 'infos';
+    var nom = document.createElement('div');
+    nom.className = 'nom';
+    nom.textContent = nomDe(a);
+    infos.appendChild(nom);
+    var d = descDe(a);
+    if (d) {
+      var desc = document.createElement('div');
+      desc.className = 'desc';
+      desc.textContent = d;
+      infos.appendChild(desc);
+    }
+    var p = document.createElement('div');
+    p.className = 'prix';
+    p.textContent = prix(a.prix);
+    infos.appendChild(p);
+    el.appendChild(infos);
+
+    if (!dispo) {
+      var tag = document.createElement('span');
+      tag.className = 'etiquette-rupture';
+      tag.textContent = t().rupture;
+      el.appendChild(tag);
+      return el;
+    }
+    if (q === 0) {
+      var plus = document.createElement('button');
+      plus.type = 'button';
+      plus.className = 'btn-plus';
+      plus.setAttribute('aria-label', '+');
+      plus.innerHTML = '<svg class="i"><use href="#i-plus"/></svg>';
+      plus.addEventListener('click', function () { ajouter(a.id, 1); });
+      el.appendChild(plus);
+    } else {
+      var st = document.createElement('div');
+      st.className = 'pas-a-pas';
+      var bm = document.createElement('button');
+      bm.type = 'button';
+      bm.setAttribute('aria-label', '−');
+      bm.innerHTML = '<svg class="i"><use href="#i-minus"/></svg>';
+      bm.addEventListener('click', function () { ajouter(a.id, -1); });
+      var val = document.createElement('span');
+      val.textContent = q;
+      var bp = document.createElement('button');
+      bp.type = 'button';
+      bp.setAttribute('aria-label', '+');
+      bp.innerHTML = '<svg class="i"><use href="#i-plus"/></svg>';
+      bp.addEventListener('click', function () { ajouter(a.id, 1); });
+      st.appendChild(bm); st.appendChild(val); st.appendChild(bp);
+      el.appendChild(st);
+    }
+    return el;
+  }
+
+  function ajouter(id, delta) {
+    var q = (panier[id] || 0) + delta;
+    if (q <= 0) delete panier[id]; else panier[id] = Math.min(50, q);
+    dessinerMenu();
+    majPanier();
+  }
+
+  /* ---------- Panier ----------
+     Le total est lu sur les prix de la carte : il sert l'affichage, jamais l'envoi. */
+
+  function totalPanier() {
+    var s = 0;
+    Object.keys(panier).forEach(function (id) {
+      var a = ARTICLES[id];
+      if (a) s += a.prix * panier[id];
+    });
+    return s;
+  }
+
+  function qtePanier() {
+    var s = 0;
+    Object.keys(panier).forEach(function (id) { s += panier[id]; });
+    return s;
+  }
+
+  function majPanier() {
+    var qte = qtePanier();
+    $('barrePanier').classList.toggle('cachee', qte === 0);
+    $('badgeQte').textContent = qte;
+    $('barreTotal').textContent = prix(totalPanier());
+    majBoutonCommander();
+  }
+
+  var panneau = $('panneau'), voile = $('voile');
+
+  function ouvrir() {
+    var z = $('lignesPanier');
+    z.innerHTML = '';
+    Object.keys(panier).forEach(function (id) {
+      var a = ARTICLES[id];
+      if (!a) return;
+      var l = document.createElement('div');
+      l.className = 'ligne-panier';
+      l.innerHTML = '<span><span class="n"></span> <span class="qte"></span></span><span class="montant"></span>';
+      l.querySelector('.n').textContent = nomDe(a);
+      l.querySelector('.qte').textContent = '× ' + panier[id];
+      l.querySelector('.montant').textContent = prix(a.prix * panier[id]);
+      z.appendChild(l);
+    });
+    $('panneauTotal').textContent = prix(totalPanier());
+    dessinerPaiements();
+    panneau.classList.add('visible');
+    voile.classList.add('visible');
+  }
+
+  function fermer() { panneau.classList.remove('visible'); voile.classList.remove('visible'); }
+
+  $('barrePanier').addEventListener('click', ouvrir);
+  $('btnFermer').addEventListener('click', fermer);
+  voile.addEventListener('click', fermer);
+
+  /* ---------- Paiement ----------
+     Le choix est un choix affiché : le navigateur ne décide d'aucun statut. */
+
+  /* Le moyen precis — mobile money, carte — ne se choisit pas ici : il se
+     choisit dans la fenetre du prestataire, et `ouvrir_commande` ne le recoit
+     pas. Une pastille par moyen offrirait donc un choix qui n'a lieu qu'apres
+     et que rien ne transmet. */
+  function moyensDispo() {
+    return {
+      enligne: t().enLigne,
+      cash: t().cashComptoir
+    };
+  }
+
+  function dessinerPaiements() {
+    var z = $('paiements');
+    var moyens = moyensDispo();
+    if (!moyens[moyenPaiement]) moyenPaiement = 'enligne';
+    z.innerHTML = '';
+    Object.keys(moyens).forEach(function (id) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip-p' + (id === moyenPaiement ? ' actif' : '');
+      b.setAttribute('aria-pressed', id === moyenPaiement ? 'true' : 'false');
+      b.textContent = moyens[id];
+      b.addEventListener('click', function () { moyenPaiement = id; dessinerPaiements(); });
+      z.appendChild(b);
+    });
+    /* La mention explique ce qu'ouvre le paiement en ligne. Elle n'a rien a
+       dire quand le client choisit de regler sur place. */
+    var mention = document.querySelector('[data-t="mentionPaiement"]');
+    if (mention) mention.classList.toggle('cache', moyenPaiement === 'cash');
+    majBoutonCommander();
+  }
+
+  function majBoutonCommander() {
+    var b = $('btnCommander');
+    if (b.classList.contains('occupe')) return;
+    b.textContent = moyenPaiement === 'cash' ? t().commander : t().payer + ' ' + prix(totalPanier());
+    b.disabled = !qtePanier() || !notice;
+  }
+
+  /* ---------- Commande ---------- */
+
+  function numeroDe(input) {
+    if (iti && typeof iti.getNumber === 'function') {
+      var v = iti.getNumber();
+      if (v) return v;
+    }
+    return (input.value || '').trim();
+  }
+
+  function numeroValide(input) {
+    if (iti && typeof iti.isValidNumber === 'function' && input.value.trim()) {
+      var r = iti.isValidNumber();
+      if (r !== null && typeof r !== 'undefined') return !!r;
+    }
+    return numeroDe(input).replace(/\D/g, '').length >= 8;
+  }
+
+  var envoiEnCours = false;
+  var gardeCmd = Roots.garde($('btnCommander').parentNode, 'complement');
+
+  async function commander() {
+    if (envoiEnCours) return;
+    cacherErreur('erreurCmd');
+    if (gardeCmd.pris()) return montrerErreur('erreurCmd', t().refuseGarde);
+    var lignes = Object.keys(panier);
+    if (!lignes.length) return;
+
+    var nom = null, tel = null;
+    if (service === 'emporter') {
+      nom = $('nom').value.trim();
+      if (!nom || !numeroValide($('telephone'))) return montrerErreur('erreurCmd', t().manqueContact);
+      tel = numeroDe($('telephone'));
+    }
+    if (!notice) return;
+
+    envoiEnCours = true;
+    var b = $('btnCommander');
+    b.classList.add('occupe');
+    b.disabled = true;
+    b.textContent = t().onEnvoie;
+    try {
+      await gardeCmd.patienter();
+      var r = await Roots.db.ouvrirCommande({
+        table: jetonTable,
+        nom: nom, tel: tel, service: service,
+        consentement: notice.version
+      });
+      var manquants = [];
+      for (var i = 0; i < lignes.length; i++) {
+        var id = lignes[i];
+        try {
+          await Roots.db.ajouterArticle(r.id, r.jeton, id, panier[id]);
+        } catch (e2) {
+          var a = ARTICLES[id];
+          manquants.push(a ? nomDe(a) : id);
+        }
+      }
+      confirmer(r, manquants, tel);
+    } catch (e) {
+      montrerErreur('erreurCmd', e.message);
+    } finally {
+      envoiEnCours = false;
+      b.classList.remove('occupe');
+      majBoutonCommander();
+    }
+  }
+
+  /* Le paiement d'une commande. La porte exige l'identifiant ET le jeton, que
+     seul le navigateur qui vient de passer la commande detient : la porte de
+     consultation par code ne les rend jamais. Le geste vit donc ici, et sur
+     aucun ecran ou l'on arrive avec un code seul. Le montant vient de la
+     porte, jamais du panier affiche. */
+  var commandeOuverte = null;
+  var paiementEnCours = false;
+
+  var blocFacturation = Roots.blocFacturation({
+    hote: $('hoteFacturation'),
+    getLangue: function () { return langue; }
+  });
+
+  async function payerCmd() {
+    if (paiementEnCours || !commandeOuverte) return;
+    cacherErreur('erreurPayerCmd');
+    var b = $('btnPayerCmd');
+    paiementEnCours = true;
+    b.disabled = true;
+    var libelle = b.textContent;
+    b.textContent = t().onOuvre;
+    try {
+      /* L'identite de facturation se pose AVANT le guichet : une fois la piece
+         creee, la porte refuse et la saisie serait perdue sans le dire. */
+      var pretA = await blocFacturation.poser({ par: 'jeton', id: commandeOuverte.id, jeton: commandeOuverte.jeton });
+      if (!pretA) return;
+      var r = await Roots.db.initierPaiementCommande(commandeOuverte.id, commandeOuverte.jeton);
+      var pose = Roots.db.remisePaiement({
+        paiement: r.paiement, montant: r.montant, type: 'commande',
+        code: commandeOuverte.code, tel: commandeOuverte.tel
+      });
+      if (!pose) { montrerErreur('erreurPayerCmd', t().payerFerme); return; }
+      location.assign('payer.html');
+    } catch (e) {
+      montrerErreur('erreurPayerCmd', e.message);
+    } finally {
+      paiementEnCours = false;
+      b.disabled = false;
+      b.textContent = libelle;
+    }
+  }
+  $('btnPayerCmd').addEventListener('click', payerCmd);
+
+  /* Le CODE et le NUMERO sont retenus a cote de l'identifiant et du jeton. Ils
+     ne servent pas a payer — la porte de paiement prend le jeton — mais l'ecran
+     d'attente ne connait la vente que par ce que cette page lui remet, et les
+     portes qui lisent le contact du payeur ou posent le canal de remise ne
+     prennent que ce couple. Une commande servie a table n'a pas de numero : le
+     couple reste alors incomplet, et l'attente n'offrira pas l'envoi. */
+  function confirmer(r, manquants, tel) {
+    $('vueCommande').style.display = 'none';
+    $('codeAffiche').textContent = (r && r.code) || '——————';
+    commandeOuverte = (r && r.id && r.jeton)
+      ? { id: r.id, jeton: r.jeton, code: r.code || null, tel: tel || null } : null;
+    /* Le bouton ne se montre pas quand la vente s'est reglee au comptoir : il
+       proposerait un second paiement, et la porte le refuserait. */
+    var payable = !!commandeOuverte && moyenPaiement !== 'cash'
+      && Roots.db.reglagePaiement().pose;
+    $('btnPayerCmd').classList.toggle('cache', !payable);
+    /* Le depliant suit le bouton : sans geste qui le pose, il ne parait pas. */
+    blocFacturation.montrer(payable);
+    cacherErreur('erreurPayerCmd');
+    $('confTitre').textContent = service === 'sur_place' ? t().confTitreSurplace : t().confTitreEmporter;
+    $('confInstr').textContent = service === 'sur_place'
+      ? t().confInstrSurplace : t().confInstrEmporter;
+    if (manquants && manquants.length) {
+      $('partielCmd').textContent = t().partiel(manquants.join(', '));
+      $('partielCmd').style.display = 'block';
+    } else {
+      $('partielCmd').style.display = 'none';
+    }
+    $('ecranConfirmation').classList.add('visible');
+    panneau.scrollTop = 0;
+  }
+
+  /* ---------- Langue ---------- */
+
+  /* Le nom de l'ecran se pose dans les fentes qui le demandent — l'onglet et
+     le titre de la carte de partage — depuis une seule chaine. Une fente qui
+     porterait sa propre version serait un second nom. */
+  /* La description de l'app est unique : les deux fentes qui la portent
+     recoivent la meme chaine, et elle suit la langue lue. */
+  function poserDescription(mot) {
+    if (!mot) return;
+    ['meta[name="description"]', 'meta[property="og:description"]'].forEach(function (sel) {
+      var el = document.querySelector(sel);
+      if (el) el.setAttribute('content', mot);
+    });
+  }
+
+  function poserNom(mot) {
+    if (!mot) return;
+    document.title = mot;
+    var og = document.querySelector('meta[property="og:title"]');
+    if (og) og.setAttribute('content', mot);
+  }
+
+  function appliquerLangue() {
+    poserNom(t().titreEcran);
+    poserDescription(t().descriptionPage);
+    document.documentElement.lang = langue;
+    document.querySelectorAll('[data-t]').forEach(function (el) {
+      var v = t()[el.getAttribute('data-t')];
+      if (typeof v === 'string') el.textContent = v;
+    });
+    document.querySelectorAll('[data-p]').forEach(function (el) {
+      var v = t()[el.getAttribute('data-p')];
+      if (typeof v === 'string') el.placeholder = v;
+    });
+    document.querySelectorAll('[data-al]').forEach(function (el) {
+      var v = t()[el.getAttribute('data-al')];
+      if (typeof v === 'string') el.setAttribute('aria-label', v);
+    });
+    if (notice) $('texteConsent').textContent = texteNotice(notice);
+    if (blocFacturation) blocFacturation.dessiner();
+    appliquerContexte();
+    dessinerCategories();
+    dessinerMenu();
+    majPanier();
+    if (panneau.classList.contains('visible')) ouvrir();
+    chromeUI.dessinerSections();
+  }
+
+  /* ---------- Chargement ---------- */
+
+  async function chargerCarte() {
+    var d = await Roots.db.carte();
+    var parCat = {};
+    (d.articles || []).forEach(function (a) {
+      ARTICLES[a.id] = a;
+      (parCat[a.categorie_id] = parCat[a.categorie_id] || []).push(a);
+    });
+    CATEGORIES = (d.categories || [])
+      .slice()
+      .sort(function (x, y) { return (x.ordre || 0) - (y.ordre || 0); })
+      .map(function (c) {
+        return {
+          id: c.id, ancre: c.slug || c.id, nom_fr: c.nom_fr, nom_en: c.nom_en,
+          articles: (parCat[c.id] || []).slice().sort(function (x, y) { return (x.ordre || 0) - (y.ordre || 0); })
+        };
+      })
+      /* Une catégorie sans article visible ne s'affiche pas. */
+      .filter(function (c) { return c.articles.length > 0; });
+    carteServie = true;
+    dessinerCategories();
+    dessinerMenu();
+  }
+
+  async function demarrer() {
+    try {
+      await chargerCarte();
+      cacherErreur('erreurCarte');
+    } catch (e) {
+      montrerErreur('erreurCarte', e.message);
+    }
+    try {
+      notice = await Roots.db.notice('commande');
+      if (notice) $('texteConsent').textContent = texteNotice(notice);
+    } catch (e) {
+      montrerErreur('erreurCmd', e.message);
+    }
+    majPanier();
+  }
+
+  /* ---------- Câblage des gestes ---------- */
+
+  $('btnCommander').addEventListener('click', commander);
+  function basculerLangue() {
+    langue = langue === 'fr' ? 'en' : 'fr';
+    Roots.retenirLangue(langue);
+    appliquerLangue();
+  }
+
+  appliquerLangue();
+  demarrer();
+
+  window.addEventListener('load', function () {
+    if (service === 'emporter') iti = Roots.initTelRoots($('telephone'));
+  });
+})();
+</script>
+</body>
+</html>

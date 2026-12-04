@@ -332,7 +332,7 @@
        ecran de l'univers sans geste de quete propre recoit une pilule qui
        MENE a la quete : un lien vers l'ecran qui la porte, ouverte a
        l'arrivee, au libelle de la langue declaree du document. */
-    if (corps.classList.contains('p-roam')) {
+    if (corps.classList.contains('p-benin')) {
       corps.classList.add('nav-quete');
       if (!fabQ) {
         fabQ = document.createElement('a');
@@ -871,8 +871,8 @@
   function nav(langue) {
     var page = ici();
     var table = NAV;
-    if (/(?:^|\s)p-roam(?:\s|$)/.test(document.body.className)) table = NAV_ROAM;
-    else if (/(?:^|\s)p-space(?:\s|$)/.test(document.body.className)) table = NAV_SPACE;
+    if (/(?:^|\s)p-benin(?:\s|$)/.test(document.body.className)) table = NAV_ROAM;
+    else if (/(?:^|\s)p-manajam(?:\s|$)/.test(document.body.className)) table = NAV_SPACE;
     return (table[langue] || table.fr).map(function (e) {
       var copie = { ico: e.ico, t: e.t, s: e.s, href: e.href };
       /* Un lien vers soi AVEC parametre est une action et non une navigation :
@@ -1057,7 +1057,7 @@
        destination ; il se retire seulement d'un verbe d'un AUTRE univers,
        sans quoi ce verbe remonterait la page au lieu d'y mener. */
     function poserUnivers() {
-      var u = (document.body.className.match(/\bp-(roam|space)\b/) || [null, 'roots'])[1];
+      var u = ({ benin: 'roam', manajam: 'space' })[(document.body.className.match(/\bp-(benin|manajam)\b/) || [])[1]] || 'roots';
       var titre = document.querySelector('.chrome-titre');
       if (titre && DESTINATION[u]) {
         /* Un ecran qui EST un module de son univers nomme ce module sur le
@@ -1249,8 +1249,8 @@
        monde, et la page le lit. Le tronc adresse aussi les liens ecrits dans
        les pages — aucun ecran n'a a le savoir. */
     function adresseConfidentialite() {
-      var m = document.body.className.match(/(?:^|\s)p-(roam|space)(?:\s|$)/);
-      return 'confidentialite.html' + (m ? '?monde=' + m[1] : '');
+      var m = document.body.className.match(/(?:^|\s)p-(benin|manajam)(?:\s|$)/);
+      return 'confidentialite.html' + (m ? '?monde=' + ({ benin: 'roam', manajam: 'space' })[m[1]] : '');
     }
     Array.prototype.forEach.call(
       document.querySelectorAll('a[href="confidentialite.html"]'),
@@ -1918,7 +1918,7 @@
 
     x.fillStyle = jeton('--encre-discrete', '#635E53');
     x.font = '400 18px system-ui, sans-serif';
-    x.fillText('mi.roots.bj', CARTEL.l / 2, CARTEL.h - 30);
+    x.fillText('roots.bj', CARTEL.l / 2, CARTEL.h - 30);
 
     try {
       var a = document.createElement('a');

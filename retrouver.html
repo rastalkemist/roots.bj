@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-zq8VBJJwdYBKfEemUSbHzbOJ8W43mw9ygKAfrEr3tzU=' 'sha256-g2pAEURNWEjwF7CHtkgDTMorHqpN5barKHO6E3Im9cA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://xrqorebcgnixcbqqeoll.supabase.co; manifest-src 'self'">
+<title>Mi Space | Retrouver ma réservation</title>
+<meta name="description" content="l’app pour NU">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mi Roots">
+<meta property="og:title" content="Mi Space | Retrouver ma réservation">
+<meta property="og:description" content="l’app pour NU">
+<meta property="og:locale" content="fr_BJ">
+<meta property="og:locale:alternate" content="en_GB">
+<meta name="theme-color" content="#005B22">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/favicon.ico" sizes="any">
+<link rel="icon" href="icones/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<link rel="stylesheet" href="roots-fonts.css">
+<link rel="stylesheet" href="vendor/intlTelInput.min.css">
+<link rel="stylesheet" href="roots-tokens.css">
+<link rel="stylesheet" href="roots.css">
+<script src="roots-db.js"></script>
+<script src="roots.js"></script>
+<script src="vendor/intlTelInput.min.js" defer></script>
+<script src="garde.js"></script>
+</head>
+<body class="p-retrouver" data-surface="claire">
+
+<script>Roots.sprite()</script>
+
+<a class="saut-contenu" href="#contenu" data-t="saut">Aller au contenu</a>
+
+<!-- ══════════════ CHROME HAUT ══════════════ -->
+<header class="chrome-haut">
+  <div class="chrome-inner">
+    <a class="ankh-home" href="index.html" aria-label="Accueil" data-al-chrome="accueil"><svg viewBox="0 0 110 111" role="img" aria-hidden="true"><use href="#i-ankh"/></svg></a>
+    <div class="centre">
+      <div class="toggle" id="marque">
+        <span class="mot" id="motMode">Mi</span>
+        <span class="reste">
+          <span class="sub">(solo)</span>
+          <span class="bascule" id="switchMode" aria-label="Basculer Mi / NU" data-al-chrome="mode"><span class="knob"></span></span>
+          <span class="sub">(social)</span>
+          <span class="nu">NU</span>
+        </span>
+      </div>
+      <a class="chrome-titre" href="index.html">Roots</a>
+    </div>
+    <div class="chrome-droite">
+      <button class="chrome-burger" id="btnBurger" aria-expanded="false" aria-controls="drawer" aria-label="Menu" data-al-chrome="menu"><svg class="i"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div id="contenu" class="corps">
+  <h1 data-t="titre">Retrouver ma réservation ou ma commande</h1>
+  <p class="sous" data-t="sous">Ton code et le numéro que tu as utilisé.</p>
+
+  <section class="bloc" id="recherche">
+    <div class="champ">
+      <label class="etiquette" for="code" data-t="lCode">Ton code</label>
+      <input type="text" id="code" maxlength="6" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" placeholder="ABC123" aria-describedby="codeFormat">
+      <span class="aide-champ" id="codeFormat" data-t="fCode">Six signes, lettres et chiffres — par exemple ABC123.</span>
+    </div>
+    <div class="champ">
+      <label class="etiquette" for="tel" data-t="lTel">Numéro utilisé</label>
+      <input type="tel" inputmode="tel" id="tel" autocomplete="tel">
+    </div>
+    <button class="principal" id="btnChercher" data-t="bChercher">Retrouver</button>
+    <p class="erreur cache" id="erreur" role="alert" aria-live="polite"></p>
+    <div class="issue cache" id="issueExpiree" role="status" aria-live="polite">
+      <p class="issue-titre" id="expireTitre"></p>
+      <p class="issue-dit" id="expireDit"></p>
+    </div>
+    <a class="secondaire cache" id="lienReserver" data-t="bReserverEncore" href="index.html?ouvrir=reserver">Réserver à nouveau</a>
+  </section>
+
+  <section class="bloc resu cache" id="resultat">
+    <p class="quoi" id="rQuoi"></p>
+    <p class="jour" id="rJour"></p>
+    <div id="rLignes"></div>
+    <div class="archive cache" id="rArchive" data-t="archive">Cette réservation est passée : tu peux la consulter, plus la modifier.</div>
+    <button class="principal cache" id="btnPayer" data-t="bPayer">Payer maintenant</button>
+    <p class="erreur cache" id="erreurPayer" role="alert" aria-live="polite"></p>
+    <button class="secondaire danger cache" id="btnAnnuler"></button>
+    <p class="erreur cache" id="erreur2" role="alert" aria-live="polite"></p>
+    <div class="issue-annul cache" id="issueAnnul" role="status" aria-live="polite">
+      <p class="issue-titre" id="issueTitre"></p>
+      <p class="issue-dit" id="issueDit"></p>
+    </div>
+    <button class="secondaire cache" id="btnAccueil" data-t="bAccueil">Retour à l’accueil</button>
+    <button class="secondaire" id="btnAutre" data-t="bAutre">Chercher autre chose</button>
+  </section>
+</div>
+
+<footer class="pied">
+  <a href="confidentialite.html" data-t="piedPolitique">Politique de confidentialité</a>
+</footer>
+
+<!-- ══════════════ Super-nav + menu déroulant + toast ══════════════ -->
+<nav class="chrome-bas" id="superNav">
+  <button class="verbe" data-verbe="space" aria-label="Plan"><span class="ico-rond"><svg class="i"><use href="#i-plan"/></svg></span></button>
+  <button class="verbe actif" aria-current="true" data-verbe="roots" aria-label="Roots"><span class="ico-rond"><svg class="i"><use href="#i-roots"/></svg></span></button>
+  <button class="verbe" data-verbe="roam" aria-label="Roam"><span class="ico-rond"><svg class="i"><use href="#i-roam"/></svg></span></button>
+</nav>
+<div class="voile-menu" id="voileMenu"></div>
+<div class="menu-pop" id="drawer">
+  <div class="tete"><button class="fermer" id="fermerMenu" aria-label="Fermer" data-al-chrome="fermer"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div id="sections"></div>
+</div>
+<div class="avis" id="toast" role="status" aria-live="polite"></div>
+
+
+<script>
+(function () {
+  'use strict';
+
+  var T = {
+    fr: {
+      descriptionPage: 'l’app pour NU',
+      titreEcran: 'Mi Space | Retrouver ma réservation',
+      titre: 'Retrouver ma réservation ou ma commande', sous: 'Ton code et le numéro que tu as utilisé.',
+      lCode: 'Ton code', lTel: 'Numéro utilisé', bChercher: 'Retrouver',
+      bAutre: 'Chercher autre chose',
+      archive: 'Cette réservation est passée : tu peux la consulter, plus la modifier.',
+      manque: 'Entre le code à 6 caractères et ton numéro.',
+      introuvable: 'Rien ne correspond à ce code et à ce numéro.',
+      expireTitre: 'La place a été relâchée.',
+      expireDit: 'Elle n’a pas été réglée à temps, alors elle est repartie. Il n’y a rien à annuler : tu peux réserver à nouveau.',
+      bReserverEncore: 'Réserver à nouveau',
+      onCherche: 'On cherche…',
+      annuler: 'Annuler cette réservation', confirmer: 'Confirmer l’annulation',
+      annulee: 'Réservation annulée.',
+      issues: {
+        annulee: { titre: 'Réservation annulée', dit: 'C’est fait. Si tu as déjà réglé, l’équipe te recontacte au sujet du remboursement.' },
+        demande_transmise: { titre: 'Demande d’annulation transmise', dit: 'À moins de sept jours, une annulation se décide avec l’équipe : ta réservation est encore active et ta demande lui est transmise. Elle te répond.' }
+      },
+      bAccueil: 'Retour à l’accueil',
+      matin: 'Matinée', apres_midi: 'Après-m', journee: 'Journée',
+      lEspace: 'Espace', lLogement: 'Logement', lCreneau: 'Créneau', lPersonnes: 'Personnes',
+      lMontant: 'Montant', lEtat: 'État', lAcompte: 'Acompte', lArrivee: 'Arrivée', lDepart: 'Départ',
+      lCodeLigne: 'Code', monnaie: 'FCFA',
+      etats: { retenue: 'Place gardée', confirmee: 'Confirmée', arrivee: 'Arrivé', terminee: 'Terminée',
+               annulee: 'Annulée', expiree: 'Expirée', no_show: 'Non honorée', preemptee: 'Déplacée' },
+      paie: { en_attente: 'À payer', acompte_paye: 'Acompte payé', paye: 'Payé',
+              rembourse: 'Remboursé', rembourse_partiellement: 'Remboursé en partie', echoue: 'Paiement échoué' },
+      toastVerbe: function (v) { return v + ' arrive bientôt.'; },
+      toastNu: 'Le mode NU (communauté) arrive bientôt.',
+      piedPolitique: 'Politique de confidentialité',
+      saut: 'Aller au contenu',
+      phase: 'Version d\'essai. Des fonctions sont incomplètes ou indisponibles.',
+      fCode: 'Six signes, lettres et chiffres — par exemple ABC123.',
+      bPayer: 'Payer maintenant', onOuvre: 'On ouvre le paiement…',
+      payerFerme: 'Le paiement en ligne n’est pas disponible. Tu peux régler au comptoir.',
+      lCommande: 'Ma commande', lArticles: 'Articles', lTotal: 'Total',
+      surPlace: 'Sur place', aEmporter: 'À emporter',
+      archiveCmd: 'Une commande partie en cuisine se modifie avec l’équipe, pas depuis cet écran.',
+      etatsCmd: { en_attente: 'Reçue', en_preparation: 'En préparation', prete: 'Prête',
+                  livree: 'Servie', annulee: 'Annulée' }
+    },
+    en: {
+      descriptionPage: 'the NU app',
+      titreEcran: 'Mi Space | Find your booking',
+      titre: 'Find your booking or order', sous: 'Enter your code and the phone number you used.',
+      lCode: 'Your code', lTel: 'Phone number used', bChercher: 'Find',
+      bAutre: 'Find something else',
+      archive: 'This booking has passed. You can view it, but not change it.',
+      manque: 'Enter the 6-character code and your phone number.',
+      introuvable: 'No booking or order matches that code and number. Check both and try again.',
+      expireTitre: 'The slot was released.',
+      expireDit: 'It was not paid in time, so it went back. There is nothing to cancel — you can book again.',
+      bReserverEncore: 'Book again',
+      onCherche: 'Searching…',
+      annuler: 'Cancel this booking', confirmer: 'Confirm cancellation',
+      annulee: 'Booking cancelled.',
+      issues: {
+        annulee: { titre: 'Booking cancelled', dit: 'Your booking is cancelled. If you have already paid, the team will contact you about the refund.' },
+        demande_transmise: { titre: 'Cancellation request sent', dit: 'Within seven days of the date, cancellations are handled by the team. Your booking is still active and your request has been sent. The team will contact you.' }
+      },
+      bAccueil: 'Back to home',
+      matin: 'Morning', apres_midi: 'Afternoon', journee: 'Full day',
+      lEspace: 'Space', lLogement: 'Room', lCreneau: 'Slot', lPersonnes: 'People',
+      lMontant: 'Amount', lEtat: 'Status', lAcompte: 'Deposit', lArrivee: 'Check-in', lDepart: 'Check-out',
+      lCodeLigne: 'Code', monnaie: 'FCFA',
+      etats: { retenue: 'Held', confirmee: 'Confirmed', arrivee: 'Checked in', terminee: 'Completed',
+               annulee: 'Cancelled', expiree: 'Expired', no_show: 'No-show', preemptee: 'Moved' },
+      paie: { en_attente: 'To pay', acompte_paye: 'Deposit paid', paye: 'Paid',
+              rembourse: 'Refunded', rembourse_partiellement: 'Partly refunded', echoue: 'Payment failed' },
+      toastVerbe: function (v) { return v + ' is coming soon.'; },
+      toastNu: 'NU, the community side of Roots, is coming soon.',
+      piedPolitique: 'Privacy policy',
+      saut: 'Skip to content',
+      phase: 'Trial version. Some features are incomplete.',
+      fCode: 'Six characters, letters and numbers. For example ABC123.',
+      bPayer: 'Pay', onOuvre: 'Opening payment…',
+      payerFerme: 'Online payment is unavailable. You can pay at the counter.',
+      lCommande: 'Your order', lArticles: 'Items', lTotal: 'Total',
+      surPlace: 'Table service', aEmporter: 'Takeaway',
+      archiveCmd: 'Once an order reaches the kitchen, changes are made by the team, not on this screen.',
+      etatsCmd: { en_attente: 'Received', en_preparation: 'Being prepared', prete: 'Ready',
+                  livree: 'Served', annulee: 'Cancelled' }
+    }
+  };
+
+  var VERBES = { space: 'Space', roots: 'Roots', roam: 'Roam' };
+
+  var langue = Roots.langueRetenue(Roots.langueParDefaut());
+  var trouvee = null;
+  var arme = false;
+  var iti = null;
+  var $ = function (i) { return document.getElementById(i); };
+  function t() { return T[langue]; }
+  function fmt(n) { return Number(n || 0).toLocaleString(langue === 'fr' ? 'fr-FR' : 'en-US'); }
+  function prix(n) { return fmt(n) + ' ' + t().monnaie; }
+
+  /* ---------- Chrome ---------- */
+
+  var chromeUI = Roots.initChrome({
+    getLangue: function () { return langue; },
+    getSections: Roots.nav,
+    toastNu: function (l) { return T[l].toastNu; },
+    toastVerbe: function (l, libelle) { return T[l].toastVerbe(libelle); },
+    verbes: VERBES,
+    radio: true,
+    onLangue: function () { basculerLangue(); }
+  });
+
+  /* ---------- Langue ---------- */
+
+  /* Le nom de l'ecran se pose dans les fentes qui le demandent — l'onglet et
+     le titre de la carte de partage — depuis une seule chaine. Une fente qui
+     porterait sa propre version serait un second nom. */
+  /* La description de l'app est unique : les deux fentes qui la portent
+     recoivent la meme chaine, et elle suit la langue lue. */
+  function poserDescription(mot) {
+    if (!mot) return;
+    ['meta[name="description"]', 'meta[property="og:description"]'].forEach(function (sel) {
+      var el = document.querySelector(sel);
+      if (el) el.setAttribute('content', mot);
+    });
+  }
+
+  function poserNom(mot) {
+    if (!mot) return;
+    document.title = mot;
+    var og = document.querySelector('meta[property="og:title"]');
+    if (og) og.setAttribute('content', mot);
+  }
+
+  function appliquerLangue() {
+    poserNom(t().titreEcran);
+    poserDescription(t().descriptionPage);
+    document.documentElement.lang = langue;
+    document.querySelectorAll('[data-t]').forEach(function (el) {
+      var v = t()[el.getAttribute('data-t')];
+      if (typeof v === 'string') el.textContent = v;
+    });
+    chromeUI.dessinerSections();
+    if (trouvee) afficher(trouvee);
+    if (issueCourante) montrerIssue(issueCourante);
+  }
+
+  /* ---------- Messages inline ---------- */
+
+  function erreur(id, msg) { var e = $(id); e.textContent = msg; e.classList.remove('cache'); }
+  function cacher(id) { $(id).classList.add('cache'); }
+
+  /* ---------- Numéro ---------- */
+
+  function numeroSaisi() {
+    if (iti && typeof iti.getNumber === 'function') {
+      var v = iti.getNumber();
+      if (v) return v;
+    }
+    return ($('tel').value || '').trim();
+  }
+
+  /* ---------- Résultat ---------- */
+
+  function jourLisible(iso) {
+    var d = new Date(iso + 'T12:00:00');
+    return d.toLocaleDateString(langue === 'en' ? 'en-GB' : 'fr-FR',
+      { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  }
+
+  function info(libelle, valeur, chiffre) {
+    var d = document.createElement('div');
+    d.className = 'ligne-info';
+    d.innerHTML = '<span class="l"></span><span class="v' + (chiffre ? ' chiffre' : '') + '"></span>';
+    d.querySelector('.l').textContent = libelle;
+    if (valeur instanceof Node) d.querySelector('.v').appendChild(valeur);
+    else d.querySelector('.v').textContent = valeur;
+    return d;
+  }
+
+  function pastilleEtat(statut) {
+    var s = document.createElement('span');
+    s.className = 'etat ' + statut;
+    s.textContent = (t().etats[statut] || statut);
+    return s;
+  }
+
+  function afficher(paquet) {
+    trouvee = paquet;
+    var r = paquet.r;
+    var z = $('rLignes'); z.innerHTML = '';
+
+    /* Une COMMANDE n'est pas une reservation, et l'ecran ne les habille pas de
+       la meme facon : ses etats sont ceux de la cuisine, elle n'a ni jour ni
+       creneau, et elle NE PORTE PAS le geste d'annulation — une commande
+       partie au serveur ne se retire qu'a l'equipe. */
+    if (paquet.type === 'commande') {
+      $('rQuoi').textContent = t().lCommande;
+      $('rJour').textContent = (r.service === 'sur_place') ? t().surPlace : t().aEmporter;
+      (r.lignes || []).forEach(function (l) {
+        z.appendChild(info(l.quantite + ' × ' + l.article, prix(l.prix * l.quantite), true));
+      });
+      z.appendChild(info(t().lTotal, prix(r.total), true));
+      var pc = document.createElement('span');
+      pc.className = 'etat ' + r.statut;
+      pc.textContent = t().etatsCmd[r.statut] || r.statut;
+      z.appendChild(info(t().lEtat, pc));
+      if (r.statut_paiement) z.appendChild(info('', t().paie[r.statut_paiement] || r.statut_paiement));
+
+      var codeC = document.createElement('div');
+      codeC.className = 'leCode';
+      codeC.textContent = r.code;
+      z.appendChild(info(t().lCodeLigne, codeC));
+
+      $('rArchive').textContent = t().archiveCmd;
+      $('rArchive').classList.toggle('cache', r.statut === 'annulee');
+      $('btnAnnuler').classList.add('cache');
+      arme = false;
+      reglerPaiement(paquet);
+
+      $('recherche').classList.add('cache');
+      $('resultat').classList.remove('cache');
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    if (paquet.type === 'espace') {
+      $('rQuoi').textContent = r.espace + ' · ' + (t()[r.creneau] || r.creneau);
+      $('rJour').textContent = jourLisible(r.date_jour);
+      z.appendChild(info(t().lPersonnes, String(r.nb_personnes), true));
+      z.appendChild(info(t().lMontant, prix(r.montant_total), true));
+    } else {
+      $('rQuoi').textContent = r.logement;
+      $('rJour').textContent = jourLisible(r.arrivee) + ' → ' + jourLisible(r.depart);
+      z.appendChild(info(t().lMontant, prix(r.montant_total), true));
+      if (r.montant_acompte) z.appendChild(info(t().lAcompte, prix(r.montant_acompte), true));
+    }
+    z.appendChild(info(t().lEtat, pastilleEtat(r.statut)));
+    if (r.statut_paiement) z.appendChild(info('', t().paie[r.statut_paiement] || r.statut_paiement));
+
+    var code = document.createElement('div');
+    code.className = 'leCode';
+    code.textContent = r.code;
+    z.appendChild(info(t().lCodeLigne, code));
+
+    /* La base dit elle-même si la réservation est encore modifiable :
+       l'écran obéit au lieu de recalculer la règle. */
+    var figee = r.lecture_seule || ['annulee', 'expiree', 'terminee', 'no_show'].indexOf(r.statut) !== -1;
+    /* Le libellé se repose ici : une commande affichée avant celle-ci y aurait
+       laissé le sien, et la relecture par `data-t` ne repasse qu'au changement
+       de langue. */
+    $('rArchive').textContent = t().archive;
+    $('rArchive').classList.toggle('cache', !r.lecture_seule);
+    var b = $('btnAnnuler');
+    b.classList.toggle('cache', figee);
+    arme = false;
+    b.classList.remove('arme');
+    b.textContent = t().annuler;
+    reglerPaiement(paquet);
+
+    $('recherche').classList.add('cache');
+    $('resultat').classList.remove('cache');
+    window.scrollTo(0, 0);
+  }
+
+  /* Le code voyage dans le lien de confirmation : s'il est la, le champ est
+     deja rempli et le premier geste du visiteur est son numero, pas la
+     recopie de six caracteres lus sur un autre ecran. Le code est mis en
+     capitales a la saisie : il est emis en capitales, et une minuscule tapee
+     au telephone ne doit pas ressembler a une erreur de code. */
+  (function () {
+    var duLien = (new URLSearchParams(location.search).get('code') || '')
+      .toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+    if (duLien) { $('code').value = duLien; }
+    $('code').addEventListener('input', function () {
+      var h = this.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+      if (h !== this.value) this.value = h;
+    });
+    var premier = duLien ? 'tel' : 'code';
+    var cible = document.getElementById(premier);
+    if (cible && !('ontouchstart' in window)) cible.focus();
+  })();
+
+  async function chercher() {
+    cacher('erreur');
+    oublierIssue();
+    var code = $('code').value.trim().toUpperCase();
+    var tel = numeroSaisi();
+    if (code.length !== 6 || tel.replace(/\D/g, '').length < 8) {
+      erreur('erreur', t().manque);
+      /* Le message dit quoi faire ; le focus emmene a l'endroit ou le faire. */
+      Roots.focusPremierFautif(code.length !== 6 ? ['code', 'tel'] : ['tel', 'code']);
+      return;
+    }
+
+    var b = $('btnChercher');
+    b.disabled = true;
+    b.textContent = t().onCherche;
+    try {
+      var p = await Roots.db.retrouver(code, tel);
+      if (p) afficher(p);
+      else {
+        /* Rien trouve ne veut pas dire code faux. Une place relachee est
+           exclue par les portes de consultation : on demande alors POURQUOI,
+           et l'ecran dit ce qui s'est passe plutot que d'accuser la saisie. */
+        var q = await Roots.db.pourquoiRien(code, tel);
+        if (q) montrerExpiree(q.type);
+        else erreur('erreur', t().introuvable);
+      }
+    } catch (e) {
+      erreur('erreur', e.message);
+    } finally {
+      b.disabled = false;
+      b.textContent = t().bChercher;
+    }
+  }
+
+  /* ---------- Le règlement en ligne ----------
+     Trois conditions pour offrir le bouton, et elles ne se devinent pas : le
+     serveur dit que le paiement est en attente · une somme est due ici et
+     maintenant · le prestataire est configuré. Les refus de fond — vente
+     figée, déjà réglée, montant sur devis — restent à la porte : l'écran les
+     affiche, il ne les recalcule pas.
+
+     LE CODE ET LE NUMÉRO SUFFISENT, pour la commande comme pour la
+     réservation : les deux portes d'ouverture d'intention les prennent, et
+     aucune n'exige de jeton. L'appareil qui a passé la vente n'a plus rien de
+     particulier. */
+  var duPaiement = null;
+
+  function sommeDue(paquet) {
+    var r = paquet.r;
+    if (paquet.type === 'commande') return Number(r.total || 0);
+    if (paquet.type === 'logement') return Number(r.montant_acompte || 0);
+    return Number(r.montant_total || 0);
+  }
+
+  function reglerPaiement(paquet) {
+    var r = paquet.r;
+    duPaiement = null;
+    cacher('erreurPayer');
+
+    var ouvert = r.statut_paiement === 'en_attente'
+      && sommeDue(paquet) > 0
+      && r.statut !== 'annulee'
+      && !r.lecture_seule
+      && Roots.db.reglagePaiement().pose;
+
+    if (ouvert) {
+      duPaiement = { type: paquet.type, code: r.code, tel: numeroSaisi() };
+    }
+
+    var b = $('btnPayer');
+    b.classList.toggle('cache', !duPaiement);
+    b.disabled = false;
+    b.textContent = t().bPayer;
+  }
+
+  var paiementEnCours = false;
+  async function payer() {
+    if (paiementEnCours || !duPaiement) return;
+    cacher('erreurPayer');
+    var b = $('btnPayer');
+    paiementEnCours = true;
+    b.disabled = true;
+    b.textContent = t().onOuvre;
+    try {
+      var r, remise;
+      if (duPaiement.type === 'commande') {
+        r = await Roots.db.initierPaiementCommandeParCode(duPaiement.code, duPaiement.tel);
+        /* Le code et le numero voyagent avec la remise : l'ecran d'attente en a
+           besoin pour lire l'etat sans le jeton de l'appareil d'origine. */
+        remise = { paiement: r.paiement, montant: r.montant, type: 'commande',
+                   code: duPaiement.code, tel: duPaiement.tel };
+      } else {
+        r = await Roots.db.initierPaiementReservation(duPaiement.type, duPaiement.code, duPaiement.tel);
+        remise = {
+          paiement: r.paiement, montant: r.montant,
+          type: 'reservation_' + duPaiement.type,
+          code: duPaiement.code, tel: duPaiement.tel
+        };
+      }
+      if (!Roots.db.remisePaiement(remise)) { erreur('erreurPayer', t().payerFerme); return; }
+      location.assign('payer.html');
+    } catch (e) {
+      erreur('erreurPayer', e.message);
+    } finally {
+      paiementEnCours = false;
+      b.disabled = false;
+      b.textContent = t().bPayer;
+    }
+  }
+
+  /* Annulation en deux temps : un geste conséquent ne part jamais au premier appui. */
+  async function annuler() {
+    cacher('erreur2');
+    var b = $('btnAnnuler');
+    if (!arme) {
+      arme = true;
+      b.classList.add('arme');
+      b.textContent = t().confirmer;
+      return;
+    }
+    var code = $('code').value.trim().toUpperCase();
+    var tel = numeroSaisi();
+    b.disabled = true;
+    try {
+      /* Le socle rend DEUX issues : la reservation est annulee, ou la demande
+         est transmise a l'equipe. Les confondre dirait au visiteur que sa
+         reservation est annulee alors qu'elle est encore active, et de
+         l'argent en depend. On lit ce que la porte rend. */
+      var rendu = (trouvee.type === 'espace')
+        ? await Roots.db.annulerReservationEspace(code, tel)
+        : await Roots.db.annulerReservationLogement(code, tel);
+      var p = await Roots.db.retrouver(code, tel);
+      if (p) afficher(p);
+      montrerIssue(rendu && rendu.resultat);
+    } catch (e) {
+      erreur('erreur2', e.message);
+      arme = false;
+      b.classList.remove('arme');
+      b.textContent = t().annuler;
+    } finally {
+      b.disabled = false;
+    }
+  }
+
+  /* L'ecran final de l'annulation. Une issue que la table ne connait pas ne
+     s'invente pas : on ne dit alors rien plutot que d'affirmer a faux. */
+  var issueCourante = null;
+
+  function montrerIssue(resultat) {
+    var mots = t().issues[resultat];
+    issueCourante = mots ? resultat : null;
+    $('issueAnnul').classList.toggle('cache', !mots);
+    $('btnAccueil').classList.toggle('cache', !mots);
+    if (!mots) {
+      if (resultat) erreur('erreur2', t().introuvable);
+      return;
+    }
+    $('issueTitre').textContent = mots.titre;
+    $('issueDit').textContent = mots.dit;
+    /* La demande transmise laisse la reservation ACTIVE : le bouton
+       d'annulation reviendrait de lui-meme au reaffichage, et un second appui
+       rejouerait la demande. On le ferme. */
+    $('btnAnnuler').classList.add('cache');
+  }
+
+  function oublierIssue() {
+    issueCourante = null;
+    $('issueAnnul').classList.add('cache');
+    $('btnAccueil').classList.add('cache');
+    $('issueExpiree').classList.add('cache');
+    $('lienReserver').classList.add('cache');
+  }
+
+  /* La place relachee se dit ici, et le geste mene la ou l'on refait la meme
+     chose : un espace se reprend sur l'accueil, un sejour sur son univers.
+     Aucune donnee de la reservation n'est affichee — la porte n'en rend
+     aucune, et il n'y a rien a montrer d'une place qui n'est plus tenue. */
+  function montrerExpiree(type) {
+    $('expireTitre').textContent = t().expireTitre;
+    $('expireDit').textContent = t().expireDit;
+    var lien = $('lienReserver');
+    lien.href = (type === 'logement') ? 'roam.html' : 'index.html?ouvrir=reserver';
+    $('issueExpiree').classList.remove('cache');
+    lien.classList.remove('cache');
+  }
+
+  /* ---------- Câblage des gestes ---------- */
+
+  $('code').addEventListener('input', function () { this.value = this.value.toUpperCase(); });
+  $('btnChercher').addEventListener('click', chercher);
+  $('btnPayer').addEventListener('click', payer);
+  $('btnAnnuler').addEventListener('click', annuler);
+  $('btnAccueil').addEventListener('click', function () { location.href = 'index.html'; });
+  $('btnAutre').addEventListener('click', function () {
+    trouvee = null;
+    duPaiement = null;
+    oublierIssue();
+    $('resultat').classList.add('cache');
+    $('recherche').classList.remove('cache');
+    $('btnPayer').classList.add('cache');
+    cacher('erreur'); cacher('erreur2'); cacher('erreurPayer');
+  });
+  function basculerLangue() {
+    langue = langue === 'fr' ? 'en' : 'fr';
+    Roots.retenirLangue(langue);
+    appliquerLangue();
+  }
+
+  appliquerLangue();
+
+  /* Un lien profond permet d'arriver déjà rempli depuis un message. */
+  var q = new URLSearchParams(location.search);
+  if (q.get('code')) $('code').value = q.get('code').toUpperCase().slice(0, 6);
+
+  window.addEventListener('load', function () {
+    iti = Roots.initTelRoots($('tel'));
+    var tel = q.get('tel');
+    if (!tel) return;
+    if (iti && typeof iti.setNumber === 'function') iti.setNumber(tel);
+    else $('tel').value = tel;
+  });
+})();
+</script>
+</body>
+</html>

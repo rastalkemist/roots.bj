@@ -319,11 +319,6 @@
       Array.prototype.forEach.call(bac.querySelectorAll('a[href$=".html"], .tiroir-section, .lien-section'), function (v) {
         if (!v.closest('.tiroir-radio') && !v.closest('.pied-politique') && !v.closest('.site-tiroir')) v.parentNode.removeChild(v);
       });
-      /* Les pages de l'app ne vivent pas sous ce domaine : le lien legal du
-         pied part en absolu vers la maison de l'app. */
-      Array.prototype.forEach.call(bac.querySelectorAll('.pied-politique a[href^="confidentialite"]'), function (a) {
-        a.setAttribute('href', 'https://mi.roots.bj/' + a.getAttribute('href'));
-      });
     }
     function remplir() {
       var d = DITS[langue()];

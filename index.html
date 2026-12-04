@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-zq8VBJJwdYBKfEemUSbHzbOJ8W43mw9ygKAfrEr3tzU=' 'sha256-CiCpWtczroGTN87/Jca3XwIeXMTQDJ8AQw6Ozg/TbFs=' 'sha256-JknRG1HH4tI57NtWc2/nRK8/gIQHAulZvy3pkEzsR9k='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://xrqorebcgnixcbqqeoll.supabase.co; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-zq8VBJJwdYBKfEemUSbHzbOJ8W43mw9ygKAfrEr3tzU=' 'sha256-bIJGJvBV3OkFclNmGGoR2b0E4zpjvQSvoegSgbbmh7s=' 'sha256-JknRG1HH4tI57NtWc2/nRK8/gIQHAulZvy3pkEzsR9k='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://xrqorebcgnixcbqqeoll.supabase.co; manifest-src 'self'">
 <title>Roots Bénin - Terre-Mère, terre du futur</title>
 <meta name="description" content="Terre-Mère, terre du futur">
 <link rel="canonical" href="https://roots.bj/">
@@ -33,7 +33,7 @@
 <script src="garde.js"></script>
 <script src="site.js" defer></script>
 </head>
-<body class="p-roam p-site" data-surface="claire" id="haut">
+<body class="p-benin p-site" data-surface="claire" id="haut">
 
 <script>Roots.sprite()</script>
 
@@ -113,28 +113,28 @@
     </div>
 
     <ul class="rail-piste" id="railSejour" data-rail-nom="Les biens">
-        <li><a class="carte-bien" href="https://mi.roots.bj/lieu.html?l=ahoefa" data-bien="ahoefa" data-zone="cotonou">
+        <li><a class="carte-bien" href="lieu.html?l=ahoefa" data-bien="ahoefa" data-zone="cotonou">
           <span class="vignette"><img src="media/lieux/ahoefa-carte.jpg" alt="" width="720" height="540" loading="lazy" decoding="async"></span>
           <span class="carte-tete">
             <span class="nom-ligne"><span class="nom">Ahoefa</span><span class="geste lien-tertiaire" data-t="gesteVisiter">Visiter</span></span>
             <span class="ou" data-t="ouAhoefa">Sainte-Rita, Cotonou</span>
           </span>
         </a></li>
-        <li><a class="carte-bien" href="https://mi.roots.bj/lieu.html?l=kekeli" data-bien="kekeli" data-zone="cotonou">
+        <li><a class="carte-bien" href="lieu.html?l=kekeli" data-bien="kekeli" data-zone="cotonou">
           <span class="vignette"><img src="media/lieux/kekeli-carte.jpg" alt="" width="720" height="540" loading="lazy" decoding="async"></span>
           <span class="carte-tete">
             <span class="nom-ligne"><span class="nom">Kekeli</span><span class="geste lien-tertiaire" data-t="gesteVisiter">Visiter</span></span>
             <span class="ou">Sainte-Rita, Cotonou</span>
           </span>
         </a></li>
-        <li><a class="carte-bien" href="https://mi.roots.bj/lieu.html?l=lion-bar" data-bien="lion-bar" data-zone="peches">
+        <li><a class="carte-bien" href="lieu.html?l=lion-bar" data-bien="lion-bar" data-zone="peches">
           <span class="vignette"><img src="media/lieux/lion-bar-carte.jpg" alt="" width="720" height="540" loading="lazy" decoding="async"></span>
           <span class="carte-tete">
             <span class="nom-ligne"><span class="nom">Lion Bar</span><span class="geste lien-tertiaire" data-t="gesteVisiter">Visiter</span></span>
             <span class="ou">Grand-Popo</span>
           </span>
         </a></li>
-        <li><a class="carte-bien" href="https://mi.roots.bj/lieu.html?l=bel-ami" data-bien="bel-ami" data-zone="ailleurs">
+        <li><a class="carte-bien" href="lieu.html?l=bel-ami" data-bien="bel-ami" data-zone="ailleurs">
           <span class="vignette"><img src="media/lieux/bel-ami-carte.jpg" alt="" width="720" height="540" loading="lazy" decoding="async"></span>
           <span class="carte-tete">
             <span class="nom-ligne"><span class="nom">Bel Ami sur Pilotis</span><span class="geste lien-tertiaire" data-t="gesteVisiter">Visiter</span></span>
@@ -163,7 +163,7 @@
         <h3 class="vedette-nom" id="vedetteNom">Ahoefa<span class="vedette-ou" id="vedetteOu" data-t="ouAhoefa">Sainte-Rita, Cotonou</span></h3>
         <div class="vedette-bas">
           <p class="vedette-dit" data-t="accAhoefa">Tu passes à Cotonou bientôt&#8239;? Kër Yawa, c’est la base. TMTC ;)</p>
-          <a class="bouton-contour" id="vedetteGeste" href="https://mi.roots.bj/lieu.html?l=ahoefa" data-bien="ahoefa" data-t="gesteVisiter">Visiter</a>
+          <a class="bouton-contour" id="vedetteGeste" href="lieu.html?l=ahoefa" data-bien="ahoefa" data-t="gesteVisiter">Visiter</a>
         </div>
       </div>
     </article>
@@ -536,7 +536,7 @@
   <button class="bouton-confirmer" id="btnSejour" disabled data-t="reserver">Réserver</button>
   <p class="erreur" id="erreurSejour" role="alert" aria-live="polite"></p>
   <p class="consent" id="texteConsentSejour"></p>
-  <p class="consent-lien"><a href="https://mi.roots.bj/confidentialite.html" data-t="politique">Politique de confidentialité</a></p>
+  <p class="consent-lien"><a href="confidentialite.html" data-t="politique">Politique de confidentialité</a></p>
 
   </div><!-- fin de l'onglet Visiter -->
 
@@ -576,7 +576,7 @@
     <p class="etat-partage" id="etatPartage" role="status"></p>
     <button class="bouton-confirmer" id="btnAgenda" disabled aria-describedby="noteAgenda" data-t="ajouterAgenda">Ajouter à mon agenda</button>
     <p class="note-agenda" id="noteAgenda" data-t="agendaSansDate" hidden>Cette sortie n’a pas encore de date.</p>
-    <p class="consent-lien"><a href="https://mi.roots.bj/confidentialite.html" data-t="politique">Politique de confidentialité</a></p>
+    <p class="consent-lien"><a href="confidentialite.html" data-t="politique">Politique de confidentialité</a></p>
   </section>
   </div>
 
@@ -605,7 +605,7 @@
     <a href="#sejourner" data-t="piedSejourner">Séjourner</a>
     <a href="#decouvrir" data-t="piedDecouvrir">Découvrir</a>
     <a href="#infos" data-t="piedInfos">Infos</a>
-    <a href="https://mi.roots.bj/confidentialite.html" data-t="piedPolitique">Politique de confidentialité</a>
+    <a href="confidentialite.html" data-t="piedPolitique">Politique de confidentialité</a>
   </nav>
 </footer>
 
@@ -901,7 +901,7 @@
      dans l'adresse. Un seul ecran sert tous les lieux : une route de plus,
      pas une page de plus par bien. */
   function ficheDuBien(slug) {
-    return slug ? 'https://mi.roots.bj/lieu.html?l=' + encodeURIComponent(slug) : '';
+    return slug ? 'lieu.html?l=' + encodeURIComponent(slug) : '';
   }
 
   function ilotBien(l, id, lieu, montant, unite, versFiche) {
@@ -1250,7 +1250,7 @@
         type: 'reservation_logement', code: reservation.code, tel: reservation.tel
       });
       if (!pose) { montrerErreur('erreurPayerSejour', t().payerFerme); return; }
-      location.assign('https://mi.roots.bj/payer.html');
+      location.assign('payer.html');
     } catch (e) {
       montrerErreur('erreurPayerSejour', e.message);
     } finally {

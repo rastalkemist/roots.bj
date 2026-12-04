@@ -96,6 +96,17 @@
   --neutre-e8: #4E4E4E;     /* ardoise · L*=33.2 */
   --neutre-e9: #A7ACB0;     /* étain · L*=70.1 */
 
+  /* rampe de manajam — é1 → é9 */
+  --mj-violet-e1: #0D0033;  /* obscur · L*=2.9 */
+  --mj-violet-e2: #3D1862;  /* profond · L*=18.0 */
+  --mj-violet-e3: #6200C5;  /* pur · L*=30.9 */
+  --mj-violet-e4: #7C3AED;  /* lumineux · L*=43.4 */
+  --mj-violet-e5: #9F60FF;  /* vif · L*=55.0 */
+  --mj-violet-e6: #DAB9FF;  /* clair · L*=80.1 */
+  --mj-violet-e7: #EDDCFF;  /* pâle · L*=90.0 */
+  --mj-violet-e8: #554864;  /* terni · L*=32.9 */
+  --mj-violet-e9: #BBA9CF;  /* doux · L*=71.9 */
+
   /* Neutres — hors rampe. Le gris 500 est le seul gris d'encre ; l'îlot est le
      seul gris de surface. */
   --noir: #070707;          /* L*=1.9 */
@@ -486,6 +497,7 @@
   --mvt-moyen: 150ms;    /* petite ouverture */
   --mvt-ample: 240ms;    /* ouverture, apparition d'un bandeau */
   --mvt-long: 400ms;     /* grande ouverture */
+  --mvt-lent: 700ms;     /* voile derrière une fenêtre */
 
   /* Deux registres de courbes, un par dialecte : la console est productive et
      discrète, la surface publique est expressive. */
@@ -1089,11 +1101,12 @@
   --focus-degagement-haut: calc(var(--entete-h) + var(--esp-3));
   --focus-degagement-bas: calc(var(--barre-h) + var(--esp-3));
 
-  /* Trois noms de durée par ce qu'ils SERVENT — un changement sur place, une
-     apparition, un parcours — posés sur l'échelle des durées. */
+  /* Quatre noms de durée par ce qu'ils SERVENT — un changement sur place, une
+     apparition, un parcours, un voile — posés sur l'échelle des durées. */
   --mvt-etat: var(--mvt-court);
   --mvt-apparition: var(--mvt-ample);
   --mvt-parcours: var(--mvt-long);
+  --mvt-voile: var(--mvt-lent);
   --courbe-entree: var(--courbe-a-entree);
   --courbe-sortie: var(--courbe-a-sortie);
   --courbe-etat: var(--courbe-a);

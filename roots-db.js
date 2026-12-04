@@ -9,12 +9,11 @@ window.Roots = window.Roots || {};
   var BASE = 'https://xrqorebcgnixcbqqeoll.supabase.co';
   var CLE  = 'sb_publishable_q7JPy-S8pcXJhxeRAFZb3g_fW221MwC';
 
-  /* Prestataire d'encaissement : la cle PUBLIABLE et le mode. Les deux vont
-     ensemble et se changent ensemble — c'est la seule paire du front qui
-     bascule entre essai et production, et elle n'existe qu'ici. La cle privee
-     et le secret de notification ne sont jamais detenus par un navigateur. */
+  /* Paiement mobile : le navigateur ne detient aucune cle du prestataire. La
+     demande part par la fonction `feexpay-demande`, qui porte ses secrets ;
+     `pose` dit seulement si le paiement en ligne est offert. */
   var PAIEMENT = {
-    cle: '512f9ec0f44911efb5aadb3c9a192eba',
+    pose: true,
     essai: true
   };
 
@@ -595,12 +594,12 @@ window.Roots = window.Roots || {};
     remisePaiement: function (o) {
       var remise = {
         paiement: o.paiement, montant: o.montant,
-        cle: PAIEMENT.cle, essai: PAIEMENT.essai,
+        essai: PAIEMENT.essai,
         type: o.type, code: o.code || null, tel: o.tel ? telephone(o.tel) : null
       };
       try { sessionStorage.setItem('roots_remise_paiement', JSON.stringify(remise)); }
       catch (e) { return false; }
-      return !!PAIEMENT.cle;
+      return PAIEMENT.pose;
     },
 
     /* Le canal pose sur la vente, note a cote de la remise. La porte de remise
@@ -620,7 +619,24 @@ window.Roots = window.Roots || {};
       } catch (e) { return false; }
     },
 
-    reglagePaiement: function () { return { pose: !!PAIEMENT.cle, essai: PAIEMENT.essai }; },
+    reglagePaiement: function () { return { pose: PAIEMENT.pose, essai: PAIEMENT.essai }; },
+
+    /* Ce qu'une page de paiement doit savoir d'une intention : montant, objet,
+       etat. Exige l'identifiant de l'intention ET le code de la vente. */
+    consulterIntentionPaiement: function (paiement, code) {
+      return appeler('consulter_intention_paiement', { p_paiement: paiement, p_code: code });
+    },
+
+    /* Demande au telephone du client de valider le paiement. La reponse dit
+       seulement que la demande est partie ; seul l'etat lu en base dit que
+       l'argent a bouge. Aucune session n'est transmise. */
+    demanderPaiementMobile: function (o) {
+      return envoyer('/functions/v1/feexpay-demande', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ paiement: o.paiement, code: o.code, telephone: o.telephone, reseau: o.reseau })
+      });
+    },
 
     initierPaiementReservation: function (type, code, tel) {
       return appeler('initier_paiement_reservation', {
@@ -919,9 +935,36 @@ window.Roots = window.Roots || {};
 
     renouvelerSession: renouveler,
 
+    /* La piece en PDF A4, composee par le serveur. Rend { fichier, nom }. */
+    pdfFacture: function (jeton) {
+      return fetch(BASE + '/functions/v1/facture-pdf', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ jeton: jeton })
+      }).then(function (r) {
+        if (!r.ok || (r.headers.get('content-type') || '').indexOf('application/pdf') !== 0) {
+          throw new Error('pdf indisponible');
+        }
+        var d = r.headers.get('content-disposition') || '';
+        var m = d.match(/filename="([^"]+)"/);
+        return r.blob().then(function (b) { return { fichier: b, nom: m ? m[1] : 'facture.pdf' }; });
+      });
+    },
+
     consulterFacture: function (jeton) {
       return appeler('consulter_facture', { p_jeton: jeton });
     },
+
+    /* Les organisations de la personne en session, dans le compartiment
+       Mi Space : id, nom, personnelle, rang. */
+    mesOrganisations: function () {
+      return avantAppel().then(function () {
+        var e = entetesCourants();
+        e['Content-Profile'] = 'espace';
+        return envoyer('/rest/v1/rpc/mes_organisations', { method: 'POST', headers: e, body: '{}' });
+      });
+    },
+
 
     /* ---------- Caisse ----------
        Le montant ne se saisit jamais et ne se calcule jamais ici : le serveur

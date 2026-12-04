@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-pvSoPujMaYETmf4na/zvfsu2NEPJJ8bTXvGP0YJcjSE=' 'sha256-zq8VBJJwdYBKfEemUSbHzbOJ8W43mw9ygKAfrEr3tzU=' 'sha256-7nD/Qma9uV/KJsSmRpN5PIdvvXcuVsjdK3yM3aZLqWs='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://xrqorebcgnixcbqqeoll.supabase.co; manifest-src 'self'">
+<title>Mi Roots | Politique de confidentialité</title>
+<meta name="description" content="l’app pour NU">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mi Roots">
+<meta property="og:title" content="Mi Roots | Politique de confidentialité">
+<meta property="og:description" content="l’app pour NU">
+<meta property="og:locale" content="fr_BJ">
+<meta property="og:locale:alternate" content="en_GB">
+<meta name="theme-color" content="#005B22">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/favicon.ico" sizes="any">
+<link rel="icon" href="icones/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<link rel="stylesheet" href="roots-fonts.css">
+<link rel="stylesheet" href="roots-tokens.css">
+<link rel="stylesheet" href="roots.css">
+<link rel="stylesheet" href="space.css">
+<link rel="stylesheet" href="vendor/intlTelInput.min.css">
+<script src="roots-db.js"></script>
+<script src="roots.js"></script>
+<script src="roots-lecture.js" defer></script>
+<script src="garde.js"></script>
+</head>
+<body class="p-confidentialite" data-surface="claire">
+<script>
+/* L'univers de la page est celui d'ou l'on vient : l'adresse le porte.
+   Liste fermee — toute autre valeur laisse l'univers par defaut. La classe se
+   pose avant le premier rendu : le script est le premier enfant du corps. */
+(function () {
+  var m = new URLSearchParams(location.search).get('monde');
+  if (m === 'plan') m = 'space';
+  if (m === 'roam' || m === 'space') document.body.className += ' ' + ({ roam: 'p-benin', space: 'p-manajam' })[m];
+}());
+</script>
+<script>Roots.sprite()</script>
+
+<a class="saut-contenu" href="#contenu" data-t="saut">Aller au contenu</a>
+
+<!-- ══════════════ CHROME HAUT ══════════════ -->
+<header class="chrome-haut">
+  <div class="chrome-inner">
+    <a class="ankh-home" href="index.html" aria-label="Accueil" data-al-chrome="accueil"><svg viewBox="0 0 110 111" role="img" aria-hidden="true"><use href="#i-ankh"/></svg></a>
+    <div class="centre">
+      <div class="toggle" id="marque">
+        <span class="mot" id="motMode">Mi</span>
+        <span class="reste">
+          <span class="sub">(solo)</span>
+          <span class="bascule" id="switchMode" aria-label="Basculer Mi / NU" data-al-chrome="mode"><span class="knob"></span></span>
+          <span class="sub">(social)</span>
+          <span class="nu">NU</span>
+        </span>
+      </div>
+      <a class="chrome-titre" href="index.html">Roots</a>
+    </div>
+    <div class="chrome-droite">
+      <button class="chrome-burger" id="btnBurger" aria-expanded="false" aria-controls="drawer" aria-label="Menu" data-al-chrome="menu"><svg class="i"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div id="contenu" class="lecture lecture-longue">
+<div class="regle-taille" role="group" aria-label="Taille du texte" data-al-chrome="taille">
+  <button type="button" data-taille="moins" aria-label="Réduire la taille du texte" data-al-chrome="tailleMoins">−</button>
+  <span class="sep" aria-hidden="true"></span>
+  <button type="button" data-taille="plus" aria-label="Augmenter la taille du texte" data-al-chrome="taillePlus">+</button>
+  <span class="etat hors-ecran" aria-live="polite">12 pt</span>
+</div>
+
+
+<div class="texte" data-langue="fr">
+<h1>Politique de protection des données à caractère personnel</h1>
+<p class="chapo">Ce que nous recueillons, pourquoi, combien de temps, et ce que vous pouvez exiger.</p>
+<p class="version">Roots Inc · Version v2 — août 2026</p>
+
+<h3>1. Objet et champ d'application</h3>
+<p>La présente politique a pour objet d'informer les personnes concernées des traitements de données à caractère personnel mis en œuvre par Roots Inc dans le cadre de l'exploitation du site et de l'application <strong>Mi Roots</strong>, conformément à la loi n° 2017-20 du 20 avril 2018 portant Code du numérique en République du Bénin, telle que modifiée, et, lorsqu'il trouve à s'appliquer, au Règlement (UE) 2016/679 du 27 avril 2016 (ci-après « RGPD »).</p>
+<p>Elle s'applique à toute personne qui passe commande, effectue une réservation, adresse une demande d'événement ou sollicite la remise d'une facture par l'intermédiaire de ces services.</p>
+<p>Les mentions d'information délivrées au moment de la collecte présentent, sous une forme abrégée, les éléments essentiels de chaque traitement. La présente politique en constitue le second niveau d'information : elle développe ce que ces mentions énoncent et doit être lue conjointement avec elles.</p>
+
+<h3>2. Responsable du traitement</h3>
+<p>Le responsable du traitement est <strong>Roots Inc</strong>, établissement individuel, dont le siège est situé 1526 N, Missékplé Ste-Rita, 10<sup>e</sup> arrondissement, Cotonou, République du Bénin, immatriculé au Registre du commerce et du crédit mobilier sous le numéro RB/COT/23 A 93585, identifiant fiscal unique n° 0202345789483.</p>
+<p><strong>Point de contact pour toute question relative aux données à caractère personnel :</strong> <a href="mailto:contact@roots.bj">contact@roots.bj</a>.</p>
+<p>Roots Inc n'a pas désigné de délégué à la protection des données. Les demandes des personnes concernées sont traitées à l'adresse ci-dessus.</p>
+
+<h3>3. Données traitées</h3>
+<p>Roots Inc ne collecte que les données strictement nécessaires aux finalités poursuivies. Aucune donnée sensible au sens de l'article 391 du Code du numérique n'est collectée. Aucun profilage ni aucune décision fondée exclusivement sur un traitement automatisé n'est mis en œuvre.</p>
+<ul>
+<li><strong>Lors de la commande, de la réservation ou de la demande.</strong> Prénom et numéro de téléphone pour une commande sur place ou à emporter, ainsi que pour la réservation d'un espace. Prénom, numéro de téléphone et adresse électronique pour la réservation d'un logement. Prénom, numéro de téléphone, éléments de la demande — date envisagée, nombre de personnes, message — et, le cas échéant, adresse électronique pour une demande d'événement.</li>
+<li><strong>Lors du paiement en ligne.</strong> Le prestataire de services de paiement transmet à Roots Inc les nom et adresse électronique communiqués par le payeur. Ces éléments sont portés sur la facture.</li>
+<li><strong>Lorsque la facture est établie au nom d'une personne morale.</strong> Raison sociale, identifiant fiscal et, le cas échéant, adresse électronique de facturation renseignés par l'utilisateur. Ces éléments se substituent alors aux siens sur la facture.</li>
+<li><strong>Lors de la demande de remise de la facture.</strong> Canal choisi, adresse électronique ou numéro de téléphone de destination, et date de recueil du consentement à cet envoi.</li>
+</ul>
+
+<h3>4. Finalités et bases légales</h3>
+<ul>
+<li><strong>Commandes et réservations.</strong> Traiter et suivre la commande ou la réservation, et communiquer avec la personne à ce sujet. Base légale : exécution du contrat, ou mesures précontractuelles prises à sa demande.</li>
+<li><strong>Demandes d'événement.</strong> Instruire la demande et y répondre. Base légale : mesures précontractuelles prises à la demande de la personne.</li>
+<li><strong>Établissement et conservation de la facture.</strong> Satisfaire aux obligations comptables et fiscales. Base légale : obligation légale à laquelle Roots Inc est soumis.</li>
+<li><strong>Remise de la facture par voie électronique.</strong> Transmettre la facture par le canal choisi. Base légale : consentement de la personne concernée.</li>
+<li><strong>Poursuite de l'échange sur messagerie.</strong> Répondre à une demande d'événement par ce canal. Base légale : consentement de la personne concernée.</li>
+</ul>
+<p>Lorsqu'un traitement repose sur le consentement, celui-ci peut être <strong>retiré à tout moment</strong>, à l'adresse <a href="mailto:contact@roots.bj">contact@roots.bj</a>. Le retrait ne porte pas atteinte à la licéité du traitement effectué avant qu'il n'intervienne, et demeure sans effet sur les traitements fondés sur une autre base légale, notamment ceux qui procèdent d'une obligation légale.</p>
+
+<h3>5. Destinataires et sous-traitants</h3>
+<p>Les données ne font l'objet d'aucune cession, location ni communication à des tiers à des fins commerciales.</p>
+<p><strong>Personnels habilités.</strong> Les données sont accessibles aux seuls membres de Roots Inc habilités à raison de leurs fonctions, dans la limite de ce que celles-ci requièrent.</p>
+<p><strong>Sous-traitants.</strong> Interviennent pour le compte et sur instruction de Roots Inc, dans les conditions de l'article 424 du Code du numérique et, le cas échéant, de l'article 28 du RGPD : l'hébergeur et fournisseur de base de données ; le prestataire de services de paiement, lorsqu'un paiement en ligne est proposé ; le prestataire d'acheminement de courrier électronique ; le prestataire de messagerie instantanée. Ces sous-traitants ne sont pas autorisés à traiter les données pour leur propre compte ni à des fins autres que l'exécution de leur prestation.</p>
+<p><strong>Administration fiscale.</strong> Toute facture est normalisée auprès du système de la Direction générale des impôts préalablement à sa remise. Les mentions portées sur la facture, en ce compris les nom et adresse électronique du destinataire, sont transmises à cette administration. Cette communication procède d'une obligation légale et ne peut faire l'objet d'une opposition.</p>
+<p><strong>Autorités judiciaires et administratives.</strong> Les données peuvent être communiquées sur réquisition régulière, dans les cas et conditions prévus par la loi.</p>
+
+<h3>6. Hébergement et transferts hors du Bénin</h3>
+<p>Les données sont hébergées auprès d'un prestataire d'infrastructure dont les serveurs sont susceptibles d'être situés hors du territoire de la République du Bénin. Un tel transfert est encadré par les articles 407 et suivants du Code du numérique et, lorsque le RGPD trouve à s'appliquer, par ses articles 44 et suivants.</p>
+<p>Toute personne concernée peut obtenir communication des informations relatives à ce transfert, et notamment du pays d'hébergement, en écrivant à <a href="mailto:contact@roots.bj">contact@roots.bj</a>.</p>
+
+<h3>7. Durées de conservation</h3>
+<p>Les durées ci-après s'entendent à compter de la collecte des données, c'est-à-dire de la validation de la commande, de la réservation ou de la demande.</p>
+<p><strong>Base active — dix-huit (18) mois.</strong> Les coordonnées de la personne concernée — prénom, numéro de téléphone, adresse électronique, éléments d'une demande d'événement — sont conservées en base active pendant dix-huit mois. À l'expiration de ce délai, elles sont supprimées ou remplacées par un identifiant non signifiant ne permettant plus, à lui seul, l'identification de la personne.</p>
+<p><strong>Archivage intermédiaire — dix (10) ans.</strong> Les pièces à valeur comptable et fiscale sont conservées en archivage intermédiaire pendant dix ans, en exécution des obligations comptables et fiscales pesant sur Roots Inc. L'accès à cet archivage est restreint aux personnes qui en ont la charge.</p>
+<p>La facture porte les nom et adresse électronique de la personne concernée, ou ceux de la personne morale désignée par elle. <strong>Elle est immuable</strong> : dès son émission, elle ne peut plus être rectifiée, et les mentions qu'elle comporte y demeurent pour la durée entière de conservation.</p>
+<p><strong>Preuve de la remise — dix (10) ans.</strong> Lorsque la personne concernée demande la remise de sa facture par voie électronique, une copie du message et de la pièce est conservée pendant dix ans à compter de la livraison, au titre des mêmes obligations. Cette copie comporte l'adresse électronique fournie. Une demande d'effacement ne s'étend pas à cette copie ; elle produit ses effets sur l'adresse figurant dans les autres fichiers, laquelle est effacée au plus tard à l'expiration du délai de dix-huit mois.</p>
+<p><strong>Registre de remise par messagerie — dix-huit (18) mois.</strong> Le numéro de téléphone communiqué aux fins de remise de la facture est conservé dix-huit mois dans le registre des envois, puis effacé. Seule la facture est conservée dix ans.</p>
+
+<h3>8. Sécurité</h3>
+<p>Roots Inc met en œuvre les mesures techniques et organisationnelles appropriées destinées à garantir un niveau de sécurité adapté au risque, notamment : contrôle des accès selon le rôle et l'habilitation de chacun ; journalisation des opérations sensibles dans un registre en ajout seul ; chiffrement des échanges ; sauvegardes régulières ; minimisation des données collectées et cloisonnement des accès.</p>
+
+<h3>9. Droits des personnes concernées</h3>
+<p>Conformément aux articles 438 et suivants du Code du numérique et, lorsqu'il trouve à s'appliquer, aux articles 15 à 22 du RGPD, la personne concernée dispose des droits suivants : <strong>droit d'accès</strong> ; <strong>droit de rectification</strong> ; <strong>droit à l'effacement</strong>, dit droit à l'oubli ; <strong>droit à la limitation du traitement</strong> ; <strong>droit à la portabilité</strong> des données qu'elle a fournies ; <strong>droit d'opposition</strong>, pour les traitements qui ne procèdent ni d'un contrat ni d'une obligation légale ; <strong>droit de retirer son consentement</strong> à tout moment, lorsque le traitement repose sur celui-ci.</p>
+<p><strong>Modalités d'exercice.</strong> Les demandes sont adressées à <a href="mailto:contact@roots.bj">contact@roots.bj</a>. Roots Inc peut solliciter tout élément permettant de vérifier l'identité du demandeur lorsqu'un doute raisonnable subsiste.</p>
+<p><strong>Délai de réponse.</strong> Roots Inc répond dans un délai de <strong>trente (30) jours</strong> à compter de la réception de la demande. Ce délai peut être prorogé de soixante (60) jours lorsque la complexité ou le nombre de demandes le justifie ; la personne concernée en est alors informée.</p>
+<p><strong>Limite tenant aux obligations légales.</strong> Conformément à l'article 443 du Code du numérique, le droit à l'effacement ne s'exerce pas sur les données dont la conservation est requise pour le respect d'une obligation légale. La facture et la copie du message qui l'a remise demeurent en conséquence conservées pendant dix ans, nonobstant toute demande d'effacement. Cette demande produit l'intégralité de ses effets sur les autres données.</p>
+<p><strong>Réclamation.</strong> La personne concernée qui estime que ses droits ne sont pas respectés peut introduire une réclamation auprès de l'<strong>Autorité de protection des données à caractère personnel (APDP)</strong> de la République du Bénin.</p>
+
+<h3>10. Cookies et traceurs</h3>
+<p>Le site n'a recours à aucun cookie publicitaire ni à aucun traceur de mesure d'audience. Seuls sont mis en œuvre les dispositifs strictement nécessaires à la fourniture du service expressément demandé et à sa sécurité, notamment le maintien de la session le temps d'une commande. Ces dispositifs sont dispensés de recueil du consentement.</p>
+
+<h3>11. Mineurs</h3>
+<p>Les services ne sont pas destinés aux personnes âgées de moins de seize (16) ans. Conformément à l'article 446 du Code du numérique, le traitement des données d'un mineur de moins de seize ans requiert le consentement du titulaire de l'autorité parentale. Roots Inc invite ce dernier à se manifester à l'adresse <a href="mailto:contact@roots.bj">contact@roots.bj</a> s'il constate qu'un mineur a communiqué des données.</p>
+
+<h3>12. Modification de la présente politique</h3>
+<p>La présente politique est susceptible d'évoluer. Chaque version est datée ; seule la version publiée sur le site est en vigueur. En cas de modification substantielle, la version nouvelle est présentée à la personne concernée lors de sa commande ou de sa réservation suivante.</p>
+
+<h3>13. Contact</h3>
+<p>Roots Inc — 1526 N, Missékplé Ste-Rita, 10<sup>e</sup> arrondissement, Cotonou, République du Bénin — <a href="mailto:contact@roots.bj">contact@roots.bj</a>.</p>
+</div>
+
+<div class="texte" data-langue="en" hidden>
+<h1>Personal Data Protection Policy</h1>
+<p class="chapo">What we collect, why we collect it, how long we keep it, and the rights you can exercise.</p>
+<p class="version">Roots Inc · Version v2 — August 2026</p>
+
+<h3>1. Purpose and scope</h3>
+<p>This Policy informs data subjects of the processing of personal data carried out by Roots Inc in operating the <strong>Mi Roots</strong> website and application, in accordance with Law No. 2017-20 of 20 April 2018 establishing the Digital Code of the Republic of Benin, as amended, and, where applicable, Regulation (EU) 2016/679 of 27 April 2016 (the “GDPR”).</p>
+<p>It applies to any person who places an order, makes a booking, submits an event enquiry, or requests delivery of an invoice through those services.</p>
+<p>The notices presented at the point of collection set out, in short form, the essential elements of each processing operation. This Policy is the second layer of that information: it develops what those notices state and is to be read together with them.</p>
+
+<h3>2. Data controller</h3>
+<p>The data controller is <strong>Roots Inc</strong>, a sole proprietorship having its registered office at 1526 N, Missékplé Ste-Rita, 10th arrondissement, Cotonou, Republic of Benin, registered with the Trade and Personal Property Credit Register under number RB/COT/23 A 93585, tax identification number 0202345789483.</p>
+<p><strong>Point of contact for all matters concerning personal data:</strong> <a href="mailto:contact@roots.bj">contact@roots.bj</a>.</p>
+<p>Roots Inc has not appointed a data protection officer. Data subject requests are handled at the address above.</p>
+
+<h3>3. Personal data processed</h3>
+<p>Roots Inc collects only such data as is strictly necessary for the purposes pursued. No sensitive data within the meaning of Article 391 of the Digital Code is collected. No profiling and no decision based solely on automated processing is carried out.</p>
+<ul>
+<li><strong>On placing an order, making a booking, or submitting an enquiry.</strong> First name and telephone number for an order to eat in or take away, and for a space booking. First name, telephone number and email address for an accommodation booking. First name, telephone number, particulars of the enquiry — intended date, number of persons, message — and, where provided, email address for an event enquiry.</li>
+<li><strong>On payment online.</strong> The payment service provider transmits to Roots Inc the name and email address supplied by the payer. Those details are entered on the invoice.</li>
+<li><strong>Where the invoice is made out to a legal person.</strong> Company name, tax identification number and, where provided, billing email address entered by the user. Those details then replace the user's own on the invoice.</li>
+<li><strong>On requesting delivery of the invoice.</strong> The channel selected, the destination email address or telephone number, and the date on which consent to that delivery was obtained.</li>
+</ul>
+
+<h3>4. Purposes and legal bases</h3>
+<ul>
+<li><strong>Orders and bookings.</strong> To handle and follow up the order or booking, and to communicate with the person about it. Legal basis: performance of the contract, or steps taken at the person's request prior to entering into a contract.</li>
+<li><strong>Event enquiries.</strong> To consider the enquiry and respond to it. Legal basis: steps taken at the person's request prior to entering into a contract.</li>
+<li><strong>Issuing and retaining the invoice.</strong> To meet the accounting and tax obligations to which Roots Inc is subject. Legal basis: legal obligation.</li>
+<li><strong>Electronic delivery of the invoice.</strong> To transmit the invoice by the channel selected. Legal basis: consent of the data subject.</li>
+<li><strong>Continuing the exchange by instant messaging.</strong> To respond to an event enquiry through that channel. Legal basis: consent of the data subject.</li>
+</ul>
+<p>Where processing rests on consent, that consent may be <strong>withdrawn at any time</strong> at <a href="mailto:contact@roots.bj">contact@roots.bj</a>. Withdrawal does not affect the lawfulness of processing carried out before it takes effect, and has no bearing on processing founded on another legal basis, in particular processing required by law.</p>
+
+<h3>5. Recipients and processors</h3>
+<p>Personal data is not sold, leased or otherwise disclosed to third parties for commercial purposes.</p>
+<p><strong>Authorised personnel.</strong> Data is accessible only to those members of Roots Inc authorised by reason of their duties, and only to the extent those duties require.</p>
+<p><strong>Processors.</strong> The following act on behalf of and on the instructions of Roots Inc, on the terms of Article 424 of the Digital Code and, where applicable, Article 28 GDPR: the hosting and database provider; the payment service provider, where online payment is offered; the email delivery provider; the instant messaging provider. Those processors are not permitted to process the data on their own account or for any purpose other than performing their service.</p>
+<p><strong>Tax administration.</strong> Every invoice is normalised through the system of the Directorate General of Taxes before it is delivered. The particulars entered on the invoice, including the recipient's name and email address, are transmitted to that administration. This disclosure is required by law and is not subject to objection.</p>
+<p><strong>Judicial and administrative authorities.</strong> Data may be disclosed on proper legal process, in the cases and on the conditions provided by law.</p>
+
+<h3>6. Hosting and transfers outside Benin</h3>
+<p>Data is hosted with an infrastructure provider whose servers may be located outside the territory of the Republic of Benin. Any such transfer is governed by Articles 407 et seq. of the Digital Code and, where the GDPR applies, by Articles 44 et seq. thereof.</p>
+<p>Any data subject may obtain the information relating to that transfer, and in particular the country of hosting, by writing to <a href="mailto:contact@roots.bj">contact@roots.bj</a>.</p>
+
+<h3>7. Retention periods</h3>
+<p>The periods below run from collection, that is, from confirmation of the order, booking or enquiry.</p>
+<p><strong>Active use — eighteen (18) months.</strong> The data subject's contact details — first name, telephone number, email address, particulars of an event enquiry — are held in active use for eighteen months. On expiry of that period they are deleted or replaced by a non-meaningful identifier which no longer permits, of itself, the identification of the person.</p>
+<p><strong>Intermediate archiving — ten (10) years.</strong> Records of accounting and tax significance are held in intermediate archiving for ten years, in performance of the accounting and tax obligations binding on Roots Inc. Access to that archive is restricted to those responsible for it.</p>
+<p>The invoice bears the data subject's name and email address, or those of the legal person designated by them. <strong>It is unalterable</strong>: once issued it can no longer be corrected, and the particulars it contains remain on it for the whole of the retention period.</p>
+<p><strong>Proof of delivery — ten (10) years.</strong> Where the data subject requests delivery of the invoice by electronic means, a copy of the message and of the document is retained for ten years from delivery, under the same obligations. That copy bears the email address supplied. A request for erasure does not extend to that copy; it takes effect on the address held in other records, which is erased no later than on expiry of the eighteen-month period.</p>
+<p><strong>Messaging delivery register — eighteen (18) months.</strong> The telephone number supplied for delivery of the invoice is held in the delivery register for eighteen months and is then erased. Only the invoice itself is retained for ten years.</p>
+
+<h3>8. Security</h3>
+<p>Roots Inc implements appropriate technical and organisational measures designed to ensure a level of security appropriate to the risk, in particular: access control by role and authorisation; logging of sensitive operations in an append-only register; encryption in transit; regular backups; minimisation of the data collected and segregation of access.</p>
+
+<h3>9. Data subject rights</h3>
+<p>In accordance with Articles 438 et seq. of the Digital Code and, where applicable, Articles 15 to 22 GDPR, the data subject has the following rights: the <strong>right of access</strong>; the <strong>right to rectification</strong>; the <strong>right to erasure</strong>, known as the right to be forgotten; the <strong>right to restriction of processing</strong>; the <strong>right to data portability</strong> in respect of data they have provided; the <strong>right to object</strong>, as regards processing founded neither on a contract nor on a legal obligation; and the <strong>right to withdraw consent</strong> at any time, where processing rests on consent.</p>
+<p><strong>How to exercise them.</strong> Requests are to be sent to <a href="mailto:contact@roots.bj">contact@roots.bj</a>. Roots Inc may request such particulars as are needed to verify the identity of the requester where reasonable doubt remains.</p>
+<p><strong>Time for response.</strong> Roots Inc responds within <strong>thirty (30) days</strong> of receipt of the request. That period may be extended by sixty (60) days where the complexity or number of requests so warrants; the data subject is then informed.</p>
+<p><strong>Limit arising from legal obligations.</strong> Under Article 443 of the Digital Code, the right to erasure does not extend to data whose retention is required for compliance with a legal obligation. The invoice, and the copy of the message by which it was delivered, are accordingly retained for ten years notwithstanding any request for erasure. Such a request takes full effect on all other data.</p>
+<p><strong>Complaints.</strong> A data subject who considers that their rights have not been respected may lodge a complaint with the <strong>Personal Data Protection Authority (APDP)</strong> of the Republic of Benin.</p>
+
+<h3>10. Cookies and tracking technologies</h3>
+<p>The site uses no advertising cookies and no audience-measurement trackers. Only those technologies strictly necessary for the provision of the service expressly requested and for its security are used, in particular the maintenance of the session for the duration of an order. Such technologies are exempt from the requirement to obtain consent.</p>
+
+<h3>11. Minors</h3>
+<p>The services are not directed to persons under the age of sixteen (16). Under Article 446 of the Digital Code, processing the data of a minor under sixteen requires the consent of the holder of parental authority. Roots Inc invites that person to make contact at <a href="mailto:contact@roots.bj">contact@roots.bj</a> should they become aware that a minor has supplied data.</p>
+
+<h3>12. Amendment of this Policy</h3>
+<p>This Policy may be amended. Each version is dated; only the version published on the site is in force. Where an amendment is material, the new version is presented to the data subject on their next order or booking.</p>
+
+<h3>13. Contact</h3>
+<p>Roots Inc — 1526 N, Missékplé Ste-Rita, 10th arrondissement, Cotonou, Republic of Benin — <a href="mailto:contact@roots.bj">contact@roots.bj</a>.</p>
+</div>
+</div>
+
+<footer class="pied">
+  <a href="confidentialite.html" data-t="piedPolitique">Politique de confidentialité</a>
+</footer>
+
+<!-- ══════════════ Super-nav + menu déroulant + toast ══════════════ -->
+<nav class="chrome-bas" id="superNav">
+  <button class="verbe" data-verbe="space" aria-label="Plan"><span class="ico-rond"><svg class="i"><use href="#i-plan"/></svg></span></button>
+  <button class="verbe actif" aria-current="true" data-verbe="roots" aria-label="Roots"><span class="ico-rond"><svg class="i"><use href="#i-roots"/></svg></span></button>
+  <button class="verbe" data-verbe="roam" aria-label="Roam"><span class="ico-rond"><svg class="i"><use href="#i-roam"/></svg></span></button>
+</nav>
+<div class="voile-menu" id="voileMenu"></div>
+<div class="menu-pop" id="drawer">
+  <div class="tete"><button class="fermer" id="fermerMenu" aria-label="Fermer" data-al-chrome="fermer"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div id="sections"></div>
+</div>
+<div class="avis" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  var langue = Roots.langueRetenue(Roots.langueParDefaut());
+
+  var T = {
+    fr: {
+      descriptionPage: 'l’app pour NU',
+      titreEcran: 'Politique de confidentialité',
+      titre: 'Politique de protection des données à caractère personnel',
+      piedPolitique: 'Politique de confidentialité',
+      saut: 'Aller au contenu',
+      phase: 'Version d\'essai. Des fonctions sont incomplètes ou indisponibles.',
+      fCode: 'Six signes, lettres et chiffres — par exemple ABC123.',
+      fCode: 'Six signes, lettres et chiffres — par exemple ABC123.',
+      toastNu: 'NU arrive bientôt.',
+      toastVerbe: function (v) { return v + ' arrive bientôt.'; }
+    },
+    en: {
+      descriptionPage: 'the NU app',
+      titreEcran: 'Privacy policy',
+      titre: 'Personal Data Protection Policy',
+      piedPolitique: 'Privacy policy',
+      saut: 'Skip to content',
+      phase: 'Trial version. Some features are incomplete or unavailable.',
+      fCode: 'Six characters, letters and digits — for example ABC123.',
+      fCode: 'Six characters, letters and digits — for example ABC123.',
+      toastNu: 'NU is coming soon.',
+      toastVerbe: function (v) { return v + ' is coming soon.'; }
+    }
+  };
+  function t() { return T[langue]; }
+
+  var chrome = Roots.initChrome({
+    getLangue: function () { return langue; },
+    getSections: Roots.nav,
+    toastNu: function (l) { return T[l].toastNu; },
+    toastVerbe: function (l, libelle) { return T[l].toastVerbe(libelle); },
+    verbes: { space: 'Space', roots: 'Roots', roam: 'Roam' },
+    radio: true,
+    onLangue: function () { basculerLangue(); }
+  });
+
+  /* La description de l'app est unique : les deux fentes qui la portent
+     recoivent la meme chaine, et elle suit la langue lue. */
+  function poserDescription(mot) {
+    if (!mot) return;
+    ['meta[name="description"]', 'meta[property="og:description"]'].forEach(function (sel) {
+      var el = document.querySelector(sel);
+      if (el) el.setAttribute('content', mot);
+    });
+  }
+
+  function appliquerLangue() {
+    poserDescription(t().descriptionPage);
+    document.documentElement.lang = langue;
+    document.querySelectorAll('.texte').forEach(function (el) {
+      el.hidden = el.getAttribute('data-langue') !== langue;
+    });
+    document.querySelectorAll('[data-t]').forEach(function (el) {
+      var v = t()[el.getAttribute('data-t')];
+      if (typeof v === 'string') el.textContent = v;
+    });
+    /* La page s'ouvre dans l'univers d'ou l'on vient, et son nom le dit : le
+       corps porte deja cet univers, il suffit de le lire. */
+    var monde = ({ benin: 'roam', manajam: 'space' })[(document.body.className.match(/(?:^|\s)p-(benin|manajam)(?:\s|$)/) || [])[1]];
+    var univers = monde ? 'Mi ' + monde.charAt(0).toUpperCase() + monde.slice(1) : 'Mi Roots';
+    var nom = univers + ' | ' + t().titreEcran;
+    document.title = nom;
+    var ogt = document.querySelector('meta[property="og:title"]');
+    if (ogt) ogt.setAttribute('content', nom);
+    chrome.dessinerSections();
+  }
+
+  function basculerLangue() {
+    langue = (langue === 'fr') ? 'en' : 'fr';
+    Roots.retenirLangue(langue);
+    appliquerLangue();
+  }
+
+  appliquerLangue();
+})();
+</script>
+</body>
+</html>
