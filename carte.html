@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-zq8VBJJwdYBKfEemUSbHzbOJ8W43mw9ygKAfrEr3tzU=' 'sha256-Bm0A8j1ShmGMcf2zCBvbrSRQ5yS/sOG2yJU2jq8Xqm0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://xrqorebcgnixcbqqeoll.supabase.co; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-zq8VBJJwdYBKfEemUSbHzbOJ8W43mw9ygKAfrEr3tzU=' 'sha256-7WBbirjVuB78cA6AvMzM3ZtbMQOt/9iYl4dBaNZm4YQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://xrqorebcgnixcbqqeoll.supabase.co; manifest-src 'self'">
 <title>Mi Roots | La carte</title>
 <meta name="description" content="l’app pour NU">
 <meta property="og:type" content="website">
@@ -166,7 +166,7 @@
       confInstrSurplace: 'Ta commande arrive à ta table. Ce code, c\'est ton reçu.',
       manqueContact: 'Indique ton prénom et un numéro valide.',
       menuVide: "La carte n'est pas disponible pour le moment.",
-      rupture: 'Épuisé', monnaie: 'FCFA',
+      rupture: 'Épuisé', monnaie: 'FCFA', des: function (p) { return 'Dès ' + p; },
       partiel: function (l) { return 'À ajouter au comptoir : ' + l + '.'; },
       toastVerbe: function (v) { return v + ' arrive bientôt.'; },
       toastNu: 'Le mode NU (communauté) arrive bientôt.',
@@ -201,7 +201,7 @@
       confInstrSurplace: 'Your order is on its way to your table. This code is your receipt.',
       manqueContact: 'Enter your first name and a valid phone number.',
       menuVide: 'The menu is unavailable right now.',
-      rupture: 'Sold out', monnaie: 'FCFA',
+      rupture: 'Sold out', monnaie: 'FCFA', des: function (p) { return 'From ' + p; },
       partiel: function (l) { return 'Ask at the counter for: ' + l + '.'; },
       toastVerbe: function (v) { return v + ' is coming soon.'; },
       toastNu: 'NU, the community side of Roots, is coming soon.',
@@ -284,6 +284,9 @@
   function appliquerContexte() {
     var badge = $('badgeContexte');
     badge.innerHTML = '';
+    /* Sans commande en ligne, rien ne promet un service : ni la pastille, ni
+       la phrase qui l'annonce. */
+    if (!Roots.db.commandeOuverteAuPublic()) { $('sousTitre').textContent = ''; return; }
     var pastille = document.createElement('span');
     if (service === 'sur_place') {
       pastille.className = 'badge-table';
@@ -445,9 +448,10 @@
     }
     var p = document.createElement('div');
     p.className = 'prix';
-    p.textContent = prix(a.prix);
+    p.textContent = a.des ? t().des(prix(a.prix)) : prix(a.prix);
     infos.appendChild(p);
     el.appendChild(infos);
+    if (!Roots.db.commandeOuverteAuPublic()) return el;
 
     if (!dispo) {
       var tag = document.createElement('span');
@@ -782,7 +786,7 @@
   /* ---------- Chargement ---------- */
 
   async function chargerCarte() {
-    var d = await Roots.db.carte();
+    var d = await Roots.db.carte(jetonTable);
     var parCat = {};
     (d.articles || []).forEach(function (a) {
       ARTICLES[a.id] = a;

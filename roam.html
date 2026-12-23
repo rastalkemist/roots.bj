@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-zq8VBJJwdYBKfEemUSbHzbOJ8W43mw9ygKAfrEr3tzU=' 'sha256-HamI2ytW5qGogEIgOZXeN/UyBVvvZZ7XALRP0M+56BA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://xrqorebcgnixcbqqeoll.supabase.co; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-zq8VBJJwdYBKfEemUSbHzbOJ8W43mw9ygKAfrEr3tzU=' 'sha256-PO47KRFDiUgl/wAdVhMLziEgN5YmsGx3hVYJ8X0KOTg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://xrqorebcgnixcbqqeoll.supabase.co; manifest-src 'self'">
 <title>Mi Roam - le réseau Roots</title>
 <meta name="description" content="le réseau Roots">
 <meta property="og:type" content="website">
@@ -339,7 +339,7 @@
   </section>
 
   <!-- Le triptyque du prix : le total d'abord — aucun frais ne s'ajoute
-       ensuite —, ce qui se paie aujourd'hui, ce qui attend l'arrivee. -->
+       ensuite —, ce qui se paie a la reservation, ce qui attend l'arrivee. -->
   <div class="recap-sejour" id="recapSejour" aria-live="polite">
     <div class="ligne"><span data-t="rTotal">Total du séjour</span><span class="montant" id="rTotal"></span></div>
     <div class="ligne forte"><span data-t="rAcompte">Aujourd’hui, l’acompte</span><span class="montant" id="rAcompte"></span></div>
@@ -904,7 +904,7 @@
   }
 
   /* Le triptyque affiche par ANTICIPATION la regle que la base applique :
-     nuits x prix de la nuit, acompte de moitie arrondi au franc superieur.
+     nuits x prix de la nuit selon la duree, acompte de 30 %, arrondi au franc superieur.
      Ce que rend la porte fait foi et remplace ces valeurs a la confirmation —
      une promotion posee en base ne peut que faire baisser le montant. */
   function majRecap() {
@@ -912,8 +912,8 @@
     var ok = sejour.logement && n > 0;
     $('recapSejour').classList.toggle('visible', !!ok);
     if (ok) {
-      var total = sejour.logement.prix_nuit * n;
-      var acompte = Math.floor((total + 1) / 2);
+      var total = Roots.db.prixDeLaNuit(sejour.logement, n) * n;
+      var acompte = Math.floor((total * 3 + 9) / 10);
       $('rTotal').textContent = prix(total);
       $('rAcompte').textContent = prix(acompte);
       $('rSolde').textContent = prix(total - acompte);

@@ -9,6 +9,10 @@ window.Roots = window.Roots || {};
   var BASE = 'https://xrqorebcgnixcbqqeoll.supabase.co';
   var CLE  = 'sb_publishable_q7JPy-S8pcXJhxeRAFZb3g_fW221MwC';
 
+  /* La maison dont ce site montre la carte. Un identifiant public : il ne
+     donne acces a rien que la vitrine ne montre deja. */
+  var MAISON = '1ad5f1ef-4270-42da-84eb-23b46d00264a';
+
   /* Paiement mobile : le navigateur ne detient aucune cle du prestataire. La
      demande part par la fonction `feexpay-demande`, qui porte ses secrets ;
      `pose` dit seulement si le paiement en ligne est offert. */
@@ -377,6 +381,9 @@ window.Roots = window.Roots || {};
     var n = brut.replace(/\D/g, '');
     if (n.indexOf('00') === 0) return '+' + n.slice(2);
     if (n.indexOf(INDICATIF_DEFAUT) === 0 && n.length > 10) return '+' + n;
+    /* Un numero du Benin compte 10 chiffres et commence par 01 : le 0 en
+       fait partie et se garde apres l'indicatif. */
+    if (n.length === 10 && n.indexOf('01') === 0) return '+' + INDICATIF_DEFAUT + n;
     return '+' + INDICATIF_DEFAUT + n.replace(/^0+/, '');
   }
 
@@ -647,12 +654,43 @@ window.Roots = window.Roots || {};
     texteNotice: texteNotice,
     chargerNotices: chargerNotices,
 
-    carte: function () {
-      return Promise.all([
-        lire('categories_menu', 'select=id,slug,nom_fr,nom_en,ordre,station&order=ordre'),
-        lire('articles_menu', 'select=id,categorie_id,slug,nom_fr,nom_en,desc_fr,desc_en,prix,dispo,ordre&order=ordre')
-      ]).then(function (r) { return { categories: r[0], articles: r[1] }; });
+    /* La carte vient de la vitrine : des catalogues, leurs rubriques, leurs
+       articles. Avec le jeton d'une table, ceux de sa zone ; sans lui, ceux de
+       la maison. Seuls les catalogues de produits font la carte : un service a
+       ses propres ecrans. L'ordre est celui que rend la base. Un article a
+       formats porte le plus bas de leurs prix et le signale par `des`. */
+    carte: function (jeton) {
+      return avantAppel().then(function () {
+        var e = entetesCourants();
+        e['Content-Profile'] = 'vitrine';
+        e['Accept-Profile'] = 'vitrine';
+        return envoyer('/rest/v1/rpc/carte', {
+          method: 'POST', headers: e,
+          body: JSON.stringify(jeton ? { p_jeton_unite: jeton } : { p_organisation: MAISON })
+        });
+      }).then(function (r) {
+        var categories = [], articles = [];
+        ((r && r.catalogues) || []).filter(function (k) { return k.nature === 'produits'; }).forEach(function (k) {
+          (k.categories || []).forEach(function (c) {
+            categories.push({ id: c.id, nom_fr: c.nom, nom_en: c.nom_en, ordre: categories.length });
+            (c.items || []).forEach(function (a, i) {
+              var formats = (a.variantes || []).map(function (v) { return Number(v.prix); });
+              var bas = formats.length ? Math.min.apply(null, formats) : a.prix;
+              articles.push({
+                id: a.id, categorie_id: c.id, nom_fr: a.nom, nom_en: a.nom_en,
+                desc_fr: a.description, desc_en: a.description_en, ordre: i,
+                prix: bas, des: formats.length > 1 && Math.max.apply(null, formats) !== bas
+              });
+            });
+          });
+        });
+        return { categories: categories, articles: articles };
+      });
     },
+
+    /* Dit si la carte offre un panier. Faux : elle se lit seulement, sans
+       geste qui echouerait a l'envoi. */
+    commandeOuverteAuPublic: function () { return false; },
 
     espaces: function () {
       return Promise.all([
@@ -663,7 +701,15 @@ window.Roots = window.Roots || {};
     },
 
     logements: function () {
-      return lire('logements', 'select=id,slug,nom,prix_nuit,capacite&actif=eq.true');
+      return lire('logements', 'select=id,slug,nom,prix_nuit,capacite,tarifs_logement(des_nuits,prix_nuit)&actif=eq.true');
+    },
+
+    /* Le prix d'une nuit selon la duree : le palier le plus haut atteint vaut
+       pour toutes les nuits du sejour ; sans palier atteint, le prix de base. */
+    prixDeLaNuit: function (logement, nuits) {
+      var atteint = (logement.tarifs_logement || []).filter(function (p) { return p.des_nuits <= nuits; })
+        .sort(function (x, y) { return y.des_nuits - x.des_nuits; })[0];
+      return atteint ? atteint.prix_nuit : logement.prix_nuit;
     },
 
     disponibiliteEspace: function (slug, mode, date, creneau) {
@@ -680,7 +726,7 @@ window.Roots = window.Roots || {};
       });
     },
 
-    /* Le sejour. La porte calcule tout — total, acompte de moitie, echeance de
+    /* Le sejour. La porte calcule tout — total, acompte de 30 %, echeance de
        la retenue — et rend ce qui fait foi : l'ecran n'anticipe qu'en lecture.
        Aucune adresse n'est transmise : une adresse sans consentement d'envoi
        n'est pas une donnee que l'ecran collecte. */

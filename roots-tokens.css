@@ -6,10 +6,10 @@
 
    CE QU'IL FAUT SAVOIR POUR INTERVENIR
    -----------------------------------
-   · La palette : trois familles de huit échelons (six tons pleins, du plus
+   · La palette : trois familles de neuf échelons (sept tons pleins, du plus
      sombre au plus clair, puis deux tons éteints), le jaune (ses accents puis
-     ses papiers) et la rampe neutre. À échelon égal, les familles portent la
-     même encre : c'est l'échelon qui fait la classe, pas la teinte.
+     ses papiers) et la rampe neutre. L'encre de chaque échelon se lit sur sa
+     valeur, famille par famille.
    · Deux registres typographiques, deux ratios, et ils ne se mélangent pas :
      l'interface sur la quarte juste, l'éditorial sur le nombre d'or. Trois
      barreaux seulement leur sont communs — 16, 33 et 68.
@@ -196,7 +196,7 @@
   --vert-doux: var(--vert-e9);
 
   /* Encre de texte sur fond clair, et sa version discrète. */
-  --encre: var(--vert-e1);
+  --encre: var(--neutre-e1);
   --encre-discrete: var(--gris-500);
 
   /* ---- TRIPLETS RVB ----
@@ -318,7 +318,7 @@
   --w-a-display: var(--w-xbold);  /* 800, MuseoModerno, avec parcimonie */
   /* ⚠ Graisse fine (100) : autorisée à partir de 21 px, interdite en dessous —
      sous ce seuil la rastérisation rend le fût gris au lieu de noir, jusqu'à
-     lui retirer 62 % de son encre à 14 px. Le dialecte B n'en porte jamais.
+     lui retirer 62 % de son encre à 14 px. Le public « équipe » n'en porte jamais.
      ⚠ Un titre en graisse fine porte moins d'encre qu'un titre plus petit en
      gras : ne l'employer que si aucun titre de rang inférieur ne le suit. */
 
@@ -328,15 +328,18 @@
 
   /* INTERFACE — quarte juste ×1.3333 · demi-palier ×1.1547
      paliers pleins : 12 · 16 · 21 · 28 · 38 · 51 · 68 · 90 · 120
-     demi-paliers   : 14 · 33
+     demi-paliers   : 14 · 18 · 25 · 33 · 44
      Un barreau appartient à UN registre. Les seuls communs sont 16 · 33 · 68. */
   --t-12: 12px;       /* quarte^-1 · plein · calcul 12.00 · ecart 0.0 % */
   --t-14: 14px;       /* quarte^-0.5 · demi · calcul 13.86 · ecart 1.0 % */
   --t-16: 16px;       /* base commune · plein · calcul 16.00 · ecart 0.0 % */
+  --t-18: 18px;       /* quarte^0.5 · demi · calcul 18.48 · ecart 2.6 % */
   --t-21: 21px;       /* quarte^1 · plein · calcul 21.33 · ecart 1.6 % */
+  --t-25: 25px;       /* quarte^1.5 · demi · calcul 24.63 · ecart 1.5 % */
   --t-28: 28px;       /* quarte^2 · plein · calcul 28.44 · ecart 1.6 % */
   --t-33: 33px;       /* quarte^2.5 · demi · calcul 32.84 · ecart 0.5 % */
   --t-38: 38px;       /* quarte^3 · plein · calcul 37.93 · ecart 0.2 % */
+  --t-44: 44px;       /* quarte^3.5 · demi · calcul 43.79 · ecart 0.5 % */
   --t-51: 51px;       /* quarte^4 · plein · calcul 50.57 · ecart 0.9 % */
   --t-68: 68px;       /* quarte^5 · plein · calcul 67.42 · ecart 0.9 % */
   --t-90: 90px;       /* quarte^6 · plein · calcul 89.90 · ecart 0.11 % */
@@ -354,7 +357,7 @@
   --t-110: 110px;     /* or^4 · plein · calcul 109.66 · ecart 0.31 % */
   --t-177: 177px;     /* or^5 · plein · calcul 177.42 · ecart 0.24 % */
 
-  /* Rôles — INTERFACE, dialecte A. Le jeu GRAND ; les deux autres en §2 bis. */
+  /* Rôles — INTERFACE, public « clientèle ». Le jeu GRAND ; les deux autres en §2 bis. */
   --t-display: var(--t-68);   /* graisse 800 · MuseoModerno · avec parcimonie */
   --t-h1: var(--t-51);        /* graisse 300 · fonte eclat · encre encre */
   --t-h2: var(--t-38);        /* graisse 300 · fonte lecture · encre univers */
@@ -368,11 +371,11 @@
   --t-label: var(--t-12);     /* graisse 700 · capitales */
   --t-chrome-titre: var(--t-21);/* logotype MuseoModerno 700 — chrome collant */
 
-  /* Rôles — CONSOLE, dialecte B. Quarte pure, aucun emprunt. */
-  --t-b-h1: var(--t-51);      /* graisse 700 */
-  --t-b-h2: var(--t-38);      /* graisse 700 */
-  --t-tuile-libelle-lg: var(--t-28);/* graisse 700 */
-  --t-tuile-libelle: var(--t-21);/* graisse 700 — un cran au-dessus du dialecte A */
+  /* Rôles — CONSOLE, public « équipe ». Quarte juste, aucun emprunt ; demi-paliers tracés. */
+  --t-b-h1: var(--t-44);      /* graisse 700  ⚠ EXCEPTION TRACÉE — voir la pièce */
+  --t-b-h2: var(--t-33);      /* graisse 700 */
+  --t-tuile-libelle-lg: var(--t-25);/* graisse 700  ⚠ EXCEPTION TRACÉE — voir la pièce */
+  --t-tuile-libelle: var(--t-21);/* graisse 700 — un cran au-dessus du public clientele */
 
   /* Rôles — ÉDITORIAL. Nombre d'or ; la note emprunte, et c'est tracé. */
   --t-ll-titre: var(--t-68);  /* graisse 100 · encre encre — geste d'ouverture */
@@ -443,9 +446,10 @@
      plus le corps est gros, plus l'interligne se resserre. Relevé chez
      GOV.UK, où le rapport va de 1,32 au corps à 1,00 au display. */
   --lh-10: 1.5; --lh-12: 1.5; --lh-13: 1.5; --lh-14: 1.5; --lh-16: 1.5;
-  --lh-20: 1.35; --lh-21: 1.35; --lh-26: 1.2; --lh-28: 1.2; --lh-33: 1.12;
-  --lh-38: 1.12; --lh-42: 1.12; --lh-51: 1.05; --lh-68: 1; --lh-90: 1;
-  --lh-110: 1; --lh-120: 1; --lh-177: 1;
+  --lh-18: 1.35; --lh-20: 1.35; --lh-21: 1.35; --lh-25: 1.2; --lh-26: 1.2;
+  --lh-28: 1.2; --lh-33: 1.12; --lh-38: 1.12; --lh-42: 1.12; --lh-44: 1.12;
+  --lh-51: 1.05; --lh-68: 1; --lh-90: 1; --lh-110: 1; --lh-120: 1;
+  --lh-177: 1;
   /* Le cran soude, nomme. Un texte prend l'interligne de son corps ;
      l'air se mesure ensuite en fractions de la ligne. */
   --lh-soude: 1;
@@ -464,8 +468,7 @@
 
   /* Lecture longue : DEUX interlignes, pas un. L'écran tient un plancher que
      le papier n'a pas ; le papier reprend la proportion de sa page. */
-  --lh-lecture-ecran: 1.414;    /* SC 1.4.8 exige un MECANISME de reglage, pas cette
-                                   valeur : le reglage vit sur la page de lecture */
+  --lh-lecture-ecran: 1.5;      /* plancher de SC 1.4.8 (AAA) pour la lecture longue */
   --lh-lecture-print: 1.414;   /* 141 % · dans la plage typographique 120–145 %, à 4 points
                                  du plafond. Un point au-dessus du « sweet spot » 130–140 %
                                  du livre imprimé — la quarte juste (1,333) tombait 3 points
@@ -499,7 +502,7 @@
   --mvt-long: 400ms;     /* grande ouverture */
   --mvt-lent: 700ms;     /* voile derrière une fenêtre */
 
-  /* Deux registres de courbes, un par dialecte : la console est productive et
+  /* Deux registres de courbes, un par public : la console est productive et
      discrète, la surface publique est expressive. */
   --courbe-b: cubic-bezier(0.2, 0, 0.38, 0.9);         /* console — standard */
   --courbe-b-entree: cubic-bezier(0, 0, 0.38, 0.9);
@@ -517,7 +520,7 @@
   /* OMBRES. Une ombre posée, sa version flottante, et une paire pour ce qui
      s'élève : le contact, court et net, et l'ambiante, longue et diffuse, qui se
      composent ensemble — `box-shadow: var(--ombre-contact), var(--ombre-ambiante)`.
-     Aucune ombre en dialecte B, aucune sur une pièce imprimée — un flou se trame
+     Aucune ombre en public « équipe », aucune sur une pièce imprimée — un flou se trame
      et se salit. */
   --ombre-posee: 0 10px 30px rgba(var(--teinte-ombre-posee-rgb), 0.10);
   --ombre-flottante: 0 10px 30px rgba(var(--teinte-ombre-flottante-rgb), 0.35);
@@ -525,12 +528,11 @@
   --ombre-contact: 0 2px 6px rgba(var(--ombre-teinte), .10);
   --ombre-ambiante: 0 18px 44px rgba(var(--ombre-teinte), .14);
 
-  /* CIBLES TACTILES. Le plancher normatif est SC 2.5.8 (AA), 24 × 24 px CSS ;
-     44 px est SC 2.5.5 (AAA) et c'est la valeur retenue — gant, plein soleil,
-     station debout. Le plancher est déclaré pour que les cas d'exception aient
-     une valeur juste au lieu d'un contournement. */
-  --cible-min: 44px;            /* SC 2.5.5 (AAA). L'obligation AA est SC 2.5.8,
-                                   24 x 24 px CSS : 44 est un choix, pas un minimum */
+  /* CIBLES TACTILES. Le plancher normatif est SC 2.5.8 (AA), 24 × 24 px CSS.
+     Le geste principal fait 48 px de haut ; aucune cible ne descend sous 38. */
+  --cible-principale: 48px;
+  --cible-plancher: 36px;
+  --cible-min: var(--cible-principale);
   --cible-plancher-aa: 24px;    /* SC 2.5.8, niveau AA — plancher normatif */
   --tuile-action-min: 96px;     /* contrainte de poste, aucune source : elle n'existe pas */
   --carte-min: 224px;           /* plancher d'une carte en grille auto-ajustee.
@@ -559,7 +561,7 @@
     --t-h3: var(--t-21);
     --t-h4: var(--t-16);
     --t-body: var(--t-16);
-    --t-chrome-titre: var(--t-16);
+    --t-chrome-titre: var(--t-21);
     --t-ll-titre: var(--t-42);
     --t-ll-intertitre: var(--t-26);
     --t-ll-h3: var(--t-20);
@@ -646,7 +648,7 @@
   --statut-en-attente: var(--jaune-e1);
   --statut-en-preparation: var(--terre-e3);
   --statut-confirme: var(--vert-e3);
-  --statut-annule: var(--rouge-e4);
+  --statut-annule: var(--rouge-e3);
   --statut-termine: var(--gris-500);
   /* Encre de statut : celle du jaune sur le jaune, blanche sur les trois autres. */
   --encre-statut: var(--blanc);
@@ -654,7 +656,7 @@
 }
 
 /* ---------- 3 bis. L'ENCRE D'UNE SURFACE PLEINE ----------
-   Dans un bouton plein et sur une tuile du dialecte B, l'encre est le blanc.
+   Dans un bouton plein et sur une tuile du public « équipe », l'encre est le blanc.
    L'encre d'échelon (§4) ne sert donc que les aplats NON interactifs :
    bandeaux, fonds éditoriaux, pavés de couleur. */
 :root {
@@ -914,7 +916,7 @@
    « couche » partout ailleurs dans la feuille : en poser un second garantit
    qu'ils divergeront. */
 @media (min-width: 640px) and (max-height: 599px) {
-  :root { --t-chrome-titre: var(--t-16); --t-h3: var(--t-21); }
+  :root { --t-chrome-titre: var(--t-21); --t-h3: var(--t-21); }
 }
 @media print {
   .lecture-longue { line-height: var(--lh-lecture-print); }
@@ -968,12 +970,12 @@
 
 /* UNE TUILE DIT UNE ACTION ; UN STATUT SE PORTE PAR UNE PASTILLE RONDE, posée
    dans la tuile ou à côté d'elle. La tuile qui porte un statut prend donc une
-   surface neutre. La forme ronde de la pastille traverse les deux dialectes. */
+   surface neutre. La forme ronde de la pastille traverse les deux publics. */
 .carte-statut { background: var(--gris-ilot); color: var(--encre);
                  border-radius: var(--rayon-equipe); padding: var(--esp-3);
                  cursor: default; }
-/* ⚠ `.carte-statut` n'est PAS un bouton et ne doit pas en devenir un. En
-   dialecte B
+/* ⚠ `.carte-statut` n'est PAS un bouton et ne doit pas en devenir un. Pour
+   l'équipe, ce qui s'actionne est une touche carrée, et rien d'autre. */
 
 /* AU SECOURS — dispositif de SÛRETÉ (vie humaine), pas de sécurité info.
    ⚠ La marque « DÉMO » est obligatoire sur cette tuile tant que le dispositif
@@ -1012,7 +1014,7 @@
            border-radius: var(--rayon-equipe); padding: var(--esp-4); }
 
 /* 7.3 LA PASTILLE DE STATUT — la seule façon d'afficher un statut, dans les
-   DEUX dialectes. Ronde : c'est la forme du dialecte A, empruntée exprès.
+   DEUX publics. Ronde : c'est la forme du public « clientèle », empruntée exprès.
    Toujours doublée d'un mot et d'une icône : WCAG 1.4.1, la couleur n'est jamais
    le seul canal. */
 .puce-statut {
@@ -1156,7 +1158,7 @@ body {
   --foyer-encre: var(--encre-bouton);
   --foyer-lisere: calc(var(--limite-ep) * 2);
 
-  /* L'ETEINT — une paire, nommee, la meme dans les deux dialectes et dans les
+  /* L'ETEINT — une paire, nommee, la meme dans les deux publics et dans les
      trois univers. Elle se mesure une fois : 3,63. */
   --eteint-fond: var(--neutre-e5);
   --eteint-encre: var(--neutre-e4);
@@ -1263,7 +1265,7 @@ body[data-surface="ambiante"] {
      ne peut PAS servir de limite, seulement d'aplat. */
   --limite-controle: var(--gris-500);
   --limite-ep: 1.5px;
-  --limite-ep-b: 2px;          /* le dialecte B est franc : le trait double */
+  --limite-ep-b: 2px;          /* le public « équipe » est franc : le trait double */
 
   /* Grille d'écran. ⚠ La largeur de colonne n'est pas une contrainte tranchée :
      c'est une valeur qui tourne. */
@@ -1309,7 +1311,7 @@ body[data-surface="ambiante"] {
 /* 9.4 PAVÉ NUMÉRIQUE — DIALECTE B, et c'est le canal 4 du mode assisté.
    « Compter par jetons, pastilles, incréments gros et tactiles plutôt que par
    saisie de nombres. » Ce n'est pas un clavier : c'est une grille de tuiles.
-   ⚠ N'EXISTE PAS en dialecte A : le public saisit au clavier de son téléphone,
+   ⚠ N'EXISTE PAS en public « clientèle » : le public saisit au clavier de son téléphone,
    avec `inputmode="numeric"`. */
 .pave-num {
   display: grid; grid-template-columns: repeat(3, minmax(var(--tuile-pas), 1fr));
@@ -1536,7 +1538,7 @@ html.au-clavier .controle-choix input:focus-visible {
 }
 .jeton-choix:active { background: var(--terre-e4); }
 .module-a:active, .puce-filtre:active { background: var(--univers-e4); }
-/* Le dialecte B est plat : il ne s'enfonce pas par une ombre, il descend d'un
+/* Le public « équipe » est plat : il ne s'enfonce pas par une ombre, il descend d'un
    cran et prend un lisere interieur. */
 .tuile:active { --tuile-fond: var(--univers-e1); filter: none;
                 box-shadow: inset 0 0 0 var(--foyer-lisere) var(--univers-e3); }
@@ -1576,8 +1578,9 @@ html.au-clavier .controle-choix input:focus-visible {
 /* ---------- 8. RÈGLES D'OR (rappel) ----------
    · LA CLASSE EST L'ÉCHELON, PAS LA TEINTE. Un échelon 1 porte n'importe quel
      échelon 5 : seize couples, tous au-dessus de 8,0.
-   · DEUX DIALECTES, UN SEUL PAR ÉCRAN. Traversent seuls : le logo, la palette,
-     la sémantique de statut, les polices, le code de confirmation.
+   · DEUX PUBLICS, UN SEUL PAR ÉCRAN. Traversent seuls : le logo, la palette,
+     la sémantique de statut, les polices, le code de confirmation, la forme
+     ronde de la pastille.
    · ACCESSIBILITÉ ≠ LITTÉRATIE. WCAG partout ; la littératie est une contrainte
      de POSTE, jamais un attribut de personne.
    · WCAG 1.4.1 : la couleur n'est jamais le seul canal — icône ou position.

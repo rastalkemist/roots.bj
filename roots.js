@@ -100,9 +100,15 @@
 
     input.addEventListener('blur', function () { attendUn = false; });
 
-    /* Le format dépend du pays : on repart d'un champ vide au changement. */
+    /* Le format dépend du pays : on repart d'un champ vide quand le pays est
+       choisi dans la liste. Un numero complet colle ou tape change aussi le
+       pays ; il doit alors rester dans le champ. */
+    var parListe = false;
+    input.addEventListener('open:countrydropdown', function () { parListe = true; });
+    input.addEventListener('close:countrydropdown', function () { setTimeout(function () { parListe = false; }, 0); });
     input.addEventListener('countrychange', function () {
       attendUn = false;
+      if (!parListe) return;
       input.value = '';
       if (surBenin(iti)) poser();
     });
