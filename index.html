@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-zq8VBJJwdYBKfEemUSbHzbOJ8W43mw9ygKAfrEr3tzU=' 'sha256-YZlvNxHe3+h+Z4Y4u7FN/2ZI+wSmf8NzkkzC9og7Q6g=' 'sha256-JknRG1HH4tI57NtWc2/nRK8/gIQHAulZvy3pkEzsR9k='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://xrqorebcgnixcbqqeoll.supabase.co; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-zq8VBJJwdYBKfEemUSbHzbOJ8W43mw9ygKAfrEr3tzU=' 'sha256-jzA5xE4gNMkd/Pj2QsX+aaxnsp6cCWxvs7AEY2UX3SQ=' 'sha256-JknRG1HH4tI57NtWc2/nRK8/gIQHAulZvy3pkEzsR9k='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://xrqorebcgnixcbqqeoll.supabase.co; manifest-src 'self'">
 <title>Roots Bénin - Terre-Mère, terre du futur</title>
 <meta name="description" content="Terre-Mère, terre du futur">
 <link rel="canonical" href="https://roots.bj/">
@@ -531,6 +531,7 @@
     <div class="ligne"><span data-t="rTotal">Total du séjour</span><span class="montant" id="rTotal"></span></div>
     <div class="ligne forte"><span data-t="rAcompte">Aujourd’hui, l’acompte</span><span class="montant" id="rAcompte"></span></div>
     <div class="ligne"><span data-t="rSolde">À l’arrivée</span><span class="montant" id="rSolde"></span></div>
+    <p class="consent" data-t="rRegle">Si tu annules au plus tard 14 jours avant l’arrivée, tout t’est rendu. Après, l’acompte reste au Roots.</p>
   </div>
 
   <button class="bouton-confirmer" id="btnSejour" disabled data-t="reserver">Réserver</button>
@@ -650,7 +651,7 @@
       agendaSansDate: 'Cette sortie n’a pas encore de date.',
       jusqua: function (n) { return n > 1 ? 'jusqu’à ' + n + ' personnes' : '1 personne'; },
       nuits: function (n) { return n > 1 ? n + ' nuits' : '1 nuit'; },
-      rTotal: 'Total du séjour', rAcompte: 'Aujourd’hui, l’acompte', rSolde: 'À l’arrivée',
+      rTotal: 'Total du séjour', rAcompte: 'Aujourd’hui, l’acompte', rSolde: 'À l’arrivée', rRegle: 'Si tu annules au plus tard 14 jours avant l’arrivée, tout t’est rendu. Après, l’acompte reste au Roots.',
       reserver: 'Réserver', onReserve: 'On réserve…',
       cestReserve: 'C’est réservé. On t’attend.',
       copier: 'Copier le code', garder: 'Garder en image',
@@ -756,7 +757,7 @@
       agendaSansDate: 'This outing has no date yet.',
       jusqua: function (n) { return n > 1 ? 'sleeps up to ' + n : 'sleeps 1'; },
       nuits: function (n) { return n > 1 ? n + ' nights' : '1 night'; },
-      rTotal: 'Stay total', rAcompte: 'Deposit due today', rSolde: 'At check-in',
+      rTotal: 'Stay total', rAcompte: 'Deposit due today', rSolde: 'At check-in', rRegle: 'Cancel at least 14 days before check-in and everything is refunded. After that, the deposit is kept.',
       reserver: 'Book', onReserve: 'Booking…',
       cestReserve: 'Booked. We’ll be waiting.',
       copier: 'Copy code', garder: 'Save as image',
@@ -1089,7 +1090,7 @@
   }
 
   /* Le triptyque affiche par ANTICIPATION la regle que la base applique :
-     nuits x prix de la nuit selon la duree, acompte de 30 %, arrondi au
+     nuits x prix de la nuit selon la duree, acompte de la moitie, arrondi au
      franc superieur.
      Ce que rend la porte fait foi et remplace ces valeurs a la confirmation —
      une promotion posee en base ne peut que faire baisser le montant. */
@@ -1099,7 +1100,7 @@
     $('recapSejour').classList.toggle('visible', !!ok);
     if (ok) {
       var total = Roots.db.prixDeLaNuit(sejour.logement, n) * n;
-      var acompte = Math.floor((total * 3 + 9) / 10);
+      var acompte = Math.floor((total + 1) / 2);
       $('rTotal').textContent = prix(total);
       $('rAcompte').textContent = prix(acompte);
       $('rSolde').textContent = prix(total - acompte);

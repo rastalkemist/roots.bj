@@ -726,7 +726,7 @@ window.Roots = window.Roots || {};
       });
     },
 
-    /* Le sejour. La porte calcule tout — total, acompte de 30 %, echeance de
+    /* Le sejour. La porte calcule tout — total, acompte de la moitie, echeance de
        la retenue — et rend ce qui fait foi : l'ecran n'anticipe qu'en lecture.
        Aucune adresse n'est transmise : une adresse sans consentement d'envoi
        n'est pas une donnee que l'ecran collecte. */

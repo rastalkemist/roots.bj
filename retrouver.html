@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-zq8VBJJwdYBKfEemUSbHzbOJ8W43mw9ygKAfrEr3tzU=' 'sha256-g2pAEURNWEjwF7CHtkgDTMorHqpN5barKHO6E3Im9cA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://xrqorebcgnixcbqqeoll.supabase.co; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-zq8VBJJwdYBKfEemUSbHzbOJ8W43mw9ygKAfrEr3tzU=' 'sha256-fMpKLstEQoJGnl1wG37ZqH9HwPBO4SG3pYM6xYoTLcU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://xrqorebcgnixcbqqeoll.supabase.co; manifest-src 'self'">
 <title>Mi Space | Retrouver ma réservation</title>
 <meta name="description" content="l’app pour NU">
 <meta property="og:type" content="website">
@@ -135,7 +135,7 @@
       annulee: 'Réservation annulée.',
       issues: {
         annulee: { titre: 'Réservation annulée', dit: 'C’est fait. Si tu as déjà réglé, l’équipe te recontacte au sujet du remboursement.' },
-        demande_transmise: { titre: 'Demande d’annulation transmise', dit: 'À moins de sept jours, une annulation se décide avec l’équipe : ta réservation est encore active et ta demande lui est transmise. Elle te répond.' }
+        demande_transmise: { titre: 'Demande d’annulation transmise', dit: 'Ta réservation est encore active, et ta demande est transmise à l’équipe, qui te répond. Pour un séjour, tout est rendu jusqu’à quatorze jours avant l’arrivée.' }
       },
       bAccueil: 'Retour à l’accueil',
       matin: 'Matinée', apres_midi: 'Après-m', journee: 'Journée',
@@ -177,7 +177,7 @@
       annulee: 'Booking cancelled.',
       issues: {
         annulee: { titre: 'Booking cancelled', dit: 'Your booking is cancelled. If you have already paid, the team will contact you about the refund.' },
-        demande_transmise: { titre: 'Cancellation request sent', dit: 'Within seven days of the date, cancellations are handled by the team. Your booking is still active and your request has been sent. The team will contact you.' }
+        demande_transmise: { titre: 'Cancellation request sent', dit: 'Your booking is still active and your request has been sent to the team, who will contact you. For a stay, everything is refunded up to fourteen days before check-in.' }
       },
       bAccueil: 'Back to home',
       matin: 'Morning', apres_midi: 'Afternoon', journee: 'Full day',
@@ -448,7 +448,8 @@
   function sommeDue(paquet) {
     var r = paquet.r;
     if (paquet.type === 'commande') return Number(r.total || 0);
-    if (paquet.type === 'logement') return Number(r.montant_acompte || 0);
+    /* L'acompte d'abord, puis le solde du sejour. */
+    if (paquet.type === 'logement') return r.statut_paiement === 'acompte_paye' ? Number(r.montant_total || 0) - Number(r.montant_acompte || 0) : Number(r.montant_acompte || 0);
     return Number(r.montant_total || 0);
   }
 
@@ -457,7 +458,7 @@
     duPaiement = null;
     cacher('erreurPayer');
 
-    var ouvert = r.statut_paiement === 'en_attente'
+    var ouvert = (r.statut_paiement === 'en_attente' || (paquet.type === 'logement' && r.statut_paiement === 'acompte_paye'))
       && sommeDue(paquet) > 0
       && r.statut !== 'annulee'
       && !r.lecture_seule
